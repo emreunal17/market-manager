@@ -193,6 +193,8 @@ input,select{font:inherit;color:var(--txt);background:var(--panel2);border:1px s
 .sw.on{border-color:#fff}
 .seg{display:flex;gap:4px;flex-wrap:wrap}
 .seg button{flex:1;font-size:12px;padding:6px 4px}
+#tabs button.lk,#mnav button.lk{opacity:.55}#tabs button.lk i::after,#mnav button.lk i::after{content:"🔒";position:absolute;font-size:9px;right:-6px;bottom:-4px;font-style:normal}#tabs button i,#mnav button i{position:relative}
+.lockc{text-align:center;padding:18px 14px}.lockc .lki{font-size:34px;margin-bottom:4px}.lockc p{font-size:12.5px;margin:6px 0 12px}
 #rsz button.short{opacity:.55}#rsz button.short.on{opacity:1}#rsz button em{display:block;font-style:normal;font-size:10px;color:var(--bad,#e05252)}
 .kv.budk{margin:8px 0;border:1.5px solid var(--line,#2a3a4c)}.kv.budk.ok{border-color:var(--ok,#2ecc71)}.kv.budk.no{border-color:var(--bad,#e05252)}.kv.budk>b{font-size:17px}
 #toasts{position:fixed;right:16px;top:70px;display:flex;flex-direction:column;gap:8px;z-index:60}
@@ -938,10 +940,16 @@ const tutOn = ()=>G&&G.tut&&!G.tut.done;
 const tutLock = ()=>tutOn()&&!G.tut.replay;           // ilk rehberde gelişmiş sistemler kapalı
 function tabVisible(k){
   if(!tutLock()) return true;
-  if(k==="rakip"||k==="gorev"||k==="yatirim") return false;
   if(k==="tedarik") return G.tut.i>=TUT.findIndex(x=>x.id==="ted");
   return true;
 }
+// v2.18: gelişmiş sekmeler rehberde gizlenmez, kilitli görünür (oyuncu nerede olduğunu bilsin)
+const tabLocked = k=>tutLock()&&(k==="rakip"||k==="gorev"||k==="yatirim");
+function sideLocked(){ const k=tab, n=TABS.find(t=>t[0]===k)[1], i=n.indexOf(" "), left=TUT.length-G.tut.i;
+  const what={yatirim:"bölge depoları, bina satın alma ve kendi mağazanı inşa etme",rakip:"rakip zincirler ve pazar payı",gorev:"günlük görevler ve ödüller"}[k];
+  return `${pageHead(n.slice(0,i),n.slice(i+1))}<div class="card lockc"><div class="lki">🔒</div><b>Bu bölüm rehber bitince açılır</b>
+    <p class="mut">Burada ${what} var. İlk mağazanı kurarken kafa karıştırmasın diye rehber boyunca kilitli. Rehberde <b>${left}</b> adım kaldı.</p>
+    <div class="row" style="justify-content:center;gap:8px"><button class="pri" data-a="tutskip">Rehberi atla ve aç</button></div></div>`; }
 function tutAct(a,v){ if(!tutOn()) return; const f=G.tut.f;
   if(a==="staff") f.staff=1; if(a==="deliv") f.deliv=1; if(a==="view") f.view=1; if(a==="places") f.places=1; }
 function tutCheck(){
@@ -1255,7 +1263,7 @@ const dkey = (p,d)=>p+"-"+d;
 
 /* ========== DURUM ========== */
 let G = null;
-const APP_VER = "2.18.0";
+const APP_VER = "2.18.1";
 /* ========== SES VE MÜZİK (v2.1) ==========
    Tüm sesler Web Audio ile tarayıcıda üretilir (ses dosyası yok). Oyunun rastgele sayı üretecine (rnd) DOKUNMAZ:
    ses Math.random kullanır, böylece simülasyon sonuçları sesten etkilenmez. Ayarlar cihaza özeldir (ucharf_audio). */
@@ -2117,7 +2125,7 @@ function renderHeader(){
 const tabBadge=k=>!!((k==="gorev"&&G&&questReady())||(k==="rakip"&&G&&(G.wars&&G.wars.length||G.offer))||(k==="sube"&&G&&(G.poach||G.stores.some(s=>storeAlerts(s).some(a=>a[0]==="bad")))));
 const tabLabel=(k,n)=>n+(tabBadge(k)?" 🔴":"");
 function renderTabs(){ $("#tabs").innerHTML=TABS.filter(([k])=>tabVisible(k)).map(([k,n])=>{ const i=n.indexOf(" ");
-    return `<button data-a="tab" data-v="${k}" class="${tab===k?"on":""}" title="${n.slice(i+1)}"><i style="--ic:${TAB_COL[k]}">${ICO(k)||n.slice(0,i)}</i><span>${n.slice(i+1)}</span>${tabBadge(k)?"<u></u>":""}</button>`; }).join(""); renderMnav(); }
+    return `<button data-a="tab" data-v="${k}" class="${tab===k?"on":""}${tabLocked(k)?" lk":""}" title="${n.slice(i+1)}${tabLocked(k)?" (rehber bitince açılır)":""}"><i style="--ic:${TAB_COL[k]}">${ICO(k)||n.slice(0,i)}</i><span>${n.slice(i+1)}</span>${tabBadge(k)?"<u></u>":""}</button>`; }).join(""); renderMnav(); }
 /* ---- mobil: alt menü (Harita + sekmeler), harita/panel geçişi ---- */
 const isMob=()=>MOBQ.matches||PHONEQ.matches;
 const isPhone=()=>PHONEQ.matches;
@@ -2126,7 +2134,7 @@ function setView(v){ mview=v; document.body.dataset.view=v; renderMnav(); if(v==
 function renderMnav(){
   const on=k=>k==="map"?mview==="map":(mview==="panel"&&tab===k);
   $("#mnav").innerHTML=[["map","🗺️ Harita"],...TABS.filter(([k])=>!G||tabVisible(k))].map(([k,n])=>{const i=n.indexOf(" ");
-    return `<button data-a="${k==="map"?"mview":"tab"}" data-v="${k}" class="${on(k)?"on":""}${k!=="map"&&tabBadge(k)?" bdg":""}"><i style="--ic:${TAB_COL[k]}">${ICO(k)||n.slice(0,i)}</i>${n.slice(i+1)}</button>`;}).join("");
+    return `<button data-a="${k==="map"?"mview":"tab"}" data-v="${k}" class="${on(k)?"on":""}${k!=="map"&&tabBadge(k)?" bdg":""}${k!=="map"&&G&&tabLocked(k)?" lk":""}"><i style="--ic:${TAB_COL[k]}">${ICO(k)||n.slice(0,i)}</i>${n.slice(i+1)}</button>`;}).join("");
 }
 // dikey telefonda oyun durur (döngü "port" sınıfına bakar), yan çevrilince devam eder
 const rotBlocked=()=>document.documentElement.classList.contains("port");
@@ -2139,7 +2147,7 @@ function renderSide(){
   if(pressing) return;
   renderTabs();
   const el=$("#side"), st=el.scrollTop, ae=document.activeElement, fid=ae&&el.contains(ae)&&ae.id, sel=fid&&ae.selectionStart;
-  el.innerHTML = ({il:sideProv,sube:sideStores,finans:sideFin,isletme:sideBiz,yatirim:sideInv,tedarik:sideSupply,rakip:sideRivals,gorev:sideQuests,magaza:sideShop,basari:sideAch})[tab]();
+  el.innerHTML = tabLocked(tab)?sideLocked():({il:sideProv,sube:sideStores,finans:sideFin,isletme:sideBiz,yatirim:sideInv,tedarik:sideSupply,rakip:sideRivals,gorev:sideQuests,magaza:sideShop,basari:sideAch})[tab]();
   el.scrollTop=st;
   if(fid){ const f=document.getElementById(fid); if(f){ f.focus(); try{ f.setSelectionRange(sel,sel); }catch(_){} } }
   if(tab==="finans") drawChart();
@@ -2480,7 +2488,7 @@ function renderQA(){
     ${q("daysum",null,"📅","Gün raporu","dünün özeti")}
     ${q("qatab","sube","🏪","Şubeler",`${G.stores.length} şube`)}
     ${q("qatab","finans","📊","Finans","grafikler")}
-    ${tabVisible("gorev")?q("qatab","gorev","🎯","Görevler",questReady()?"ödül hazır!":"",false,questReady()?"hot":""):""}
+    ${tabVisible("gorev")&&!tabLocked("gorev")?q("qatab","gorev","🎯","Görevler",questReady()?"ödül hazır!":"",false,questReady()?"hot":""):""}
     ${q("save",null,"💾","Kaydet","")}
    </div>
    <h3>Dikkat isteyenler</h3>
@@ -4685,7 +4693,7 @@ document.addEventListener("click",e=>{
     case "newsall": modalKind="news"; $("#modal").innerHTML=`<div class="modal-bg" data-a="bgclose"><div class="modal"><h2>📰 Haberler<span class="spacer"></span><button class="sm" data-a="close">✕</button></h2>
       <div style="font-size:13px">${G.news.slice(0,60).map(n=>`<div style="padding:6px 0;border-bottom:1px solid var(--line)"><span class="mut">${dateStr(n.d)}</span> ${n.h}</div>`).join("")||'<p class="mut">Henüz haber yok.</p>'}</div></div></div>`; return;
     case "tutmin": G.tut.min=!G.tut.min; renderTut(); return;
-    case "tutskip": if(confirm("Rehber atlansın mı? Rakipler ve Görevler hemen açılır. İşletme → Oyun'dan yeniden başlatabilirsin.")){ G.tut.done=true; G.tut.skip=true; renderTut(); renderTabs(); save(); } return;
+    case "tutskip": if(confirm("Rehber atlansın mı? Yatırım, Rakipler ve Görevler hemen açılır. İşletme → Oyun'dan yeniden başlatabilirsin.")){ G.tut.done=true; G.tut.skip=true; renderTut(); renderAll(); save(); } return;
     case "tutreplay": G.tut={i:0,f:{},t0:G.day,done:false,replay:true}; toast("📘 Rehber yeniden başladı"); renderTut(); break;
     case "brandedit": showBrand(); return;
     case "cosuse": { const g=el.dataset.k; if(COS[g]&&COS[g].items[v]&&cosOwned(g,v)){ G.look={...look(),[g]:v}; save(); } break; }
