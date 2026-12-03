@@ -1541,7 +1541,7 @@ const dkey = (p,d)=>p+"-"+d;
 
 /* ========== DURUM ========== */
 let G = null;
-const APP_VER = "2.27.0";
+const APP_VER = "2.27.1";
 /* ========== SES VE MÜZİK (v2.1) ==========
    Tüm sesler Web Audio ile tarayıcıda üretilir (ses dosyası yok). Oyunun rastgele sayı üretecine (rnd) DOKUNMAZ:
    ses Math.random kullanır, böylece simülasyon sonuçları sesten etkilenmez. Ayarlar cihaza özeldir (ucharf_audio). */
@@ -3655,6 +3655,8 @@ function showBrand(){
     if(ch) pushNews(`🏷️ Markanız artık <b>${esc(b)}</b>.`);
     closeModal(); save(); renderAll(); toast("🏷️ Marka kimliği güncellendi"); };
 }
+// v2.27.1: menüden sekme değişince açık pencere (şube ekranı vb.) kapanır; zorunlu pencereler kalır
+function navClose(){ if(["store","view","daysum","news","places","rent","capital","color","profile","qa","away"].includes(modalKind)) closeModal(); }
 function closeModal(){modalKind=null;openStoreId=null;$("#modal").innerHTML="";}
 /* ---- v2.6: kurulum, demirbaş ve sipariş bölümleri ---- */
 const fixValue = s=>Object.keys(FIX).reduce((a,k)=>a+(fxN(s,k)?fixUnit(k,s.fx[k].l)*s.fx[k].n:0),0);
@@ -5270,8 +5272,8 @@ document.addEventListener("click",e=>{
   switch(a){
     case "speed": speed=+v; if(speed) LASTSP=speed; break;
     case "run": speed=speed?0:(LASTSP||1); break;
-    case "inb": { const A=inboxItems(), X=A[+v]; if(!X) return; INB.sel=X.id; INB.seen.add(X.id); if(tab!=="gelen"){ tab="gelen"; if(isMob()) setView("panel"); } break; }
-    case "tab": tab=v; if(isMob()) setView("panel"); break;
+    case "inb": { const A=inboxItems(), X=A[+v]; if(!X) return; INB.sel=X.id; INB.seen.add(X.id); if(tab!=="gelen"){ tab="gelen"; navClose(); if(isMob()) setView("panel"); } break; }
+    case "tab": tab=v; navClose(); if(isMob()) setView("panel"); break;
     case "selp": selected=+v; tab="il"; if(isMob()) setView("panel"); break;
     case "mview": setView(v); break;
     case "mute": SND.toggle(); break;
