@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Market Menajer · oyun sunucusu (v2.2)
+"""Market Manager · oyun sunucusu (v2.2)
 
 Yalnızca Python standart kütüphanesi kullanır (ek kurulum yok).
 - Oyunu (index.html) sunar
@@ -58,7 +58,7 @@ PW_MIN, PW_MAX = 6, 128
 TOKEN_TTL = 60 * 60 * 24 * 30              # 30 gün
 PBKDF2_ITER = 200_000
 SAVE_VERSIONS = {1, 2, 3}                  # istemcinin kabul edilen kayıt sürümleri
-VERSION = "2.16.3"
+VERSION = "2.17.0"
 EMAIL_RE = re.compile(r"^[^@\s]{1,64}@[^@\s]+\.[^@\s]{2,}$")
 AVATARS = 24                               # istemcideki AVATARS listesinin uzunluğu
 CLIENTLOG_MAX = 1_000_000                  # istemci hata kaydı dosyası üst sınırı (bayt), aşınca .1'e döner
@@ -305,7 +305,7 @@ def summarize(save):
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "MarketMenajer/" + VERSION
+    server_version = "MarketManager/" + VERSION
 
     # ---- yardımcılar
     def _ip(self):
@@ -641,7 +641,7 @@ def make_server(host, port, state_dir, payments="off", config=None, store_sandbo
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Market Menajer oyun sunucusu")
+    ap = argparse.ArgumentParser(description="Market Manager oyun sunucusu")
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=int(os.environ.get("PORT", 8765)))
     ap.add_argument("--state", default=os.environ.get("UCHARF_STATE_DIR", str(ROOT / "state")))
@@ -653,7 +653,7 @@ def main():
     a = ap.parse_args()
     srv = make_server(a.host, a.port, Path(a.state), a.payments, store_sandbox=a.store_sandbox,
                       google_sandbox=a.google_sandbox)
-    print(f"Market Menajer sunucusu: http://{a.host}:{a.port}  (veri: {a.state}, ödeme: {srv.eco.pay_mode}, "
+    print(f"Market Manager sunucusu: http://{a.host}:{a.port}  (veri: {a.state}, ödeme: {srv.eco.pay_mode}, "
           f"mağazalar: {', '.join(srv.eco.stores) or 'kapalı'})")
     if "fake" in srv.eco.stores:
         print("UYARI: TEST mağaza modu açık — herkes ücretsiz elmas alabilir. Yayında kullanmayın.")

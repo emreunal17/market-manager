@@ -1,4 +1,4 @@
-"""Market Menajer logo v2 — detailed game-style logo, all text converted to paths."""
+"""Market Manager logo v2 — detailed game-style logo, all text converted to paths."""
 import os, sys, math, random
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
@@ -198,7 +198,7 @@ def ext_text(p, key, d, depth, ext, outline, ow, grad):
 def wordmark(p, cx, y1, size=230):
     defs, body = [], []
     d1, w1 = tpath("MARKET", BLACK, size, cx, y1, spacing=10, anchor="middle")
-    d2, w2 = tpath("MENAJER", BLACK, size, cx, y1 + size * 0.86, spacing=10, anchor="middle")
+    d2, w2 = tpath("MANAGER", BLACK, size, cx, y1 + size * 0.86, spacing=10, anchor="middle")
     cap = size * 0.70
     defs.append(lg(p + "wht", [("0", "#ffffff"), (".55", "#e6f4ff"), ("1", "#9fd3f5")]))
     defs.append(f'<clipPath id="{p}w1clip"><rect x="0" y="{y1-cap-4}" width="5000" height="{cap*0.42}"/></clipPath>')
@@ -240,7 +240,7 @@ icon_defs += f'<clipPath id="{p}clip"><rect x="0" y="0" width="1024" height="102
 icon_body = (f'<g clip-path="url(#{p}clip)"><rect width="1024" height="1024" fill="url(#{p}bg)"/>{rays(512, 430, 18, 1200, .06)}'
              f'<g transform="translate(-43 -5) scale(1.05)">{art(p)}</g></g>'
              f'<rect x="6" y="6" width="1012" height="1012" rx="220" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="8"/>')
-open(os.path.join(OUT, "market-menajer-ikon.svg"), "w", encoding="utf-8").write(svg(1024, 1024, icon_defs, icon_body))
+open(os.path.join(OUT, "market-manager-ikon.svg"), "w", encoding="utf-8").write(svg(1024, 1024, icon_defs, icon_body))
 
 # ---------- SQUARE (full-bleed, for iOS) + MASKABLE (art inside 80% safe zone) ----------
 def square_icon(p, k, tx, ty):
@@ -249,8 +249,8 @@ def square_icon(p, k, tx, ty):
          f'<g transform="translate({tx} {ty}) scale({k})">{art(p)}</g>')
     return svg(1024, 1024, d, b)
 
-open(os.path.join(OUT, "market-menajer-ikon-kare.svg"), "w", encoding="utf-8").write(square_icon("q", 1.05, -43, -5))
-open(os.path.join(OUT, "market-menajer-ikon-maskable.svg"), "w", encoding="utf-8").write(square_icon("m", .80, 512 - 529 * .80, 512 - 512 * .80 - 6))
+open(os.path.join(OUT, "market-manager-ikon-kare.svg"), "w", encoding="utf-8").write(square_icon("q", 1.05, -43, -5))
+open(os.path.join(OUT, "market-manager-ikon-maskable.svg"), "w", encoding="utf-8").write(square_icon("m", .80, 512 - 529 * .80, 512 - 512 * .80 - 6))
 
 # ---------- MAIN LOGO (stacked) ----------
 def stacked(p, dark):
@@ -264,8 +264,8 @@ def stacked(p, dark):
     body += f'<g transform="translate(186 -150) scale(1.2)">{art(p)}</g>' + wb
     return svg(W, H, d, body)
 
-open(os.path.join(OUT, "market-menajer-logo.svg"), "w", encoding="utf-8").write(stacked("s", False))
-open(os.path.join(OUT, "market-menajer-logo-koyu.svg"), "w", encoding="utf-8").write(stacked("k", True))
+open(os.path.join(OUT, "market-manager-logo.svg"), "w", encoding="utf-8").write(stacked("s", False))
+open(os.path.join(OUT, "market-manager-logo-koyu.svg"), "w", encoding="utf-8").write(stacked("k", True))
 
 # ---------- HORIZONTAL ----------
 def horizontal(p, dark):
@@ -279,15 +279,15 @@ def horizontal(p, dark):
     body += f'<g transform="translate(20 -20) scale(.78)">{art(p)}</g>' + wb
     return svg(W, H, d, body)
 
-open(os.path.join(OUT, "market-menajer-logo-yatay.svg"), "w", encoding="utf-8").write(horizontal("h", False))
-open(os.path.join(OUT, "market-menajer-logo-yatay-koyu.svg"), "w", encoding="utf-8").write(horizontal("y", True))
+open(os.path.join(OUT, "market-manager-logo-yatay.svg"), "w", encoding="utf-8").write(horizontal("h", False))
+open(os.path.join(OUT, "market-manager-logo-yatay-koyu.svg"), "w", encoding="utf-8").write(horizontal("y", True))
 
-html = """<!DOCTYPE html><meta charset="utf-8"><title>Market Menajer logo v2</title>
+html = """<!DOCTYPE html><meta charset="utf-8"><title>Market Manager logo v2</title>
 <style>body{margin:0;padding:24px;background:#3a4654;font-family:Segoe UI;color:#cfd8e3;display:grid;gap:22px;justify-items:center}
 img{max-width:100%;border-radius:18px}.chk{background:repeating-conic-gradient(#e9edf1 0 25%,#fff 0 50%) 0 0/24px 24px;border-radius:18px}
 .row{display:flex;gap:22px;flex-wrap:wrap;justify-content:center;align-items:end}</style>
-<img src="market-menajer-logo-koyu.svg" width="760">
-<div class="row"><img class="chk" src="market-menajer-logo.svg" width="380"><img src="market-menajer-ikon.svg" width="300"><img src="market-menajer-ikon.svg" width="120"><img src="market-menajer-ikon.svg" width="60"></div>
-<img src="market-menajer-logo-yatay-koyu.svg" width="900"><img class="chk" src="market-menajer-logo-yatay.svg" width="900">"""
+<img src="market-manager-logo-koyu.svg" width="760">
+<div class="row"><img class="chk" src="market-manager-logo.svg" width="380"><img src="market-manager-ikon.svg" width="300"><img src="market-manager-ikon.svg" width="120"><img src="market-manager-ikon.svg" width="60"></div>
+<img src="market-manager-logo-yatay-koyu.svg" width="900"><img class="chk" src="market-manager-logo-yatay.svg" width="900">"""
 open(os.path.join(OUT, "onizleme.html"), "w", encoding="utf-8").write(html)
 print("ok")

@@ -1,5 +1,5 @@
-# MARKET MENAJER – Market Zinciri Simülasyonu
-**Oyun Tasarım Belgesi (GDD) · v2.16 · Aralık 2026** · *(eski çalışma adı: Üç Harf)*
+# MARKET MANAGER – Market Zinciri Simülasyonu
+**Oyun Tasarım Belgesi (GDD) · v2.17 · Aralık 2026** · *(eski adlar: Üç Harf, Market Menajer)*
 
 ---
 
@@ -391,6 +391,7 @@ Oyun tamamen ücretsiz bitirilebilir olmalı (**pay‑to‑win değil, pay‑for
 | v2.15 ✅ | **Görsel yenileme:** Harita: Türkiye dışı artık deniz değil — Karadeniz/Marmara, Ege ve Akdeniz yaklaşık kıyı poligonlarıyla mavi (dalga deseni), komşu ülkeler gri kara (Bulgaristan, Yunanistan, Gürcistan, Ermenistan, İran, Irak, Suriye adları; Kıbrıs), kıyıda parıltı, kara gölgesi, kuzeybatıdan ışıklı kabartma ve tane dokusu, kesik çizgili enlem/boylam ağı ve etiketleri, deniz adları, pusula (yakınlaşınca söner), seçili il parlar, ilin üstüne gelince aydınlanır. Mağaza içi: 60'lık büyük karolar (dama tonu, taş dokusu, derz parlaması), marka renkli ana koridor ve yön okları, kasa bölgesi zemini, kuyruk bariyerleri, kasalar arası atıştırmalık standları, soğuk dolap yoksa arka duvarda kuru gıda rafları, boş reyon yerlerinde palet kampanya adaları (Yeni ürün / % Fırsat), raf kenarı ışık-gölge, insanlar %12 büyük ve konturlu. Kartlara hafif degrade ve gölge. |
 | v2.16 ✅ | **Hesap penceresi yenilendi:** marka başlığı (logo, kırmızı-mavi ışıltılı ızgara), Kayıt ol / Giriş yap kaydırmalı sekme, avantaj rozetleri (bulut kayıt, liderlik, sermaye paketleri), simgeli giriş alanları, parolayı göster/gizle, parola gücü çubuğu, özel onay kutusu, degrade ana düğme, "Hesapsız dene" ayrı düğme; alçak ekranda (yatay telefon) sıkı düzen. İlk Render yayını: market-menajer.onrender.com. |
 | v2.16.1 ✅ | Hesap penceresi kaydırma çubuğu olmadan ekrana sığar: daha sıkı ölçüler, kısa ekranlarda açıklama/rozetler gizlenir, yatay telefonda iki sütunlu düzen (solda marka + Hesapsız dene, sağda form). |
+| v2.17 ✅ | Oyunun adı **Market Manager** oldu (logo, ikonlar, uygulama adı, yasal sayfalar); adres market-manager.onrender.com, GitHub deposu market-manager. İç kimlikler (ucharf_* kayıt anahtarları) değişmedi. |
 
 ## 9. Dosyalar
 - `index.html` — oyun (tek dosya). Dosyadan açılırsa çevrimdışı çalışır; bulut özellikleri kapalıdır.

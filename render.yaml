@@ -1,8 +1,8 @@
-# Render Blueprint — Market Menajer
+# Render Blueprint — Market Manager
 # Sadece Python standart kütüphanesi kullanılır; kurulacak paket yok.
 services:
   - type: web
-    name: market-menajer
+    name: market-manager
     runtime: python
     plan: free               # DİKKAT: free planda kalıcı disk yok; state/ (hesaplar, cüzdanlar) her yeniden başlatmada sıfırlanır
     region: frankfurt

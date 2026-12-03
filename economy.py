@@ -1,4 +1,4 @@
-"""Market Menajer · sunucu tarafı ekonomi (v0.5, mağaza satın almaları v1.2)
+"""Market Manager · sunucu tarafı ekonomi (v0.5, mağaza satın almaları v1.2)
 
 - Elmas cüzdanı: bakiye yalnızca sunucuda tutulur; her hareket `ledger` tablosuna yazılır.
 - Elmas kazanımı: başarım (her biri bir kez), günlük giriş, ödüllü reklam (günde sınırlı).

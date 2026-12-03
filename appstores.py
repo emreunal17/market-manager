@@ -1,4 +1,4 @@
-"""Market Menajer · uygulama mağazası satın alma doğrulaması (v1.2)
+"""Market Manager · uygulama mağazası satın alma doğrulaması (v1.2)
 
 Mağaza sürümlerinde (Google Play / App Store) elmas paketleri mağazanın kendi ödeme sistemiyle satılır.
 Oyun satın almadan sonra mağazanın verdiği kimliği (Play: purchaseToken, Apple: transactionId) sunucuya yollar;

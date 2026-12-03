@@ -1,4 +1,4 @@
-# Market Menajer – Mobil sürüm (v1.0)
+# Market Manager – Mobil sürüm (v1.0)
 
 Oyun bir **PWA** (yüklenebilir web uygulaması) olarak çalışır: telefonda tam ekran açılır,
 ana ekrana eklenir, **yalnızca yatay ekranda** oynanır (dik tutulunca "yan çevir" ekranı çıkar), internet yokken de oynanır (kayıt telefonda durur; bulut kaydı bağlantı gelince devam eder).
@@ -44,7 +44,7 @@ Fiyatları mağaza konsolunda belirle; oyun mağazanın yerel fiyatını göster
 2. Bubblewrap'te **Play Billing** özelliğini aç (`twa-manifest.json` → `"features": {"playBilling": {"enabled": true}}`), yeniden derle.
 3. Google Cloud'da bir **servis hesabı** oluştur, JSON anahtarını indir; Play Console → *Kullanıcılar ve izinler*'de bu hesaba
    "Finansal verileri görüntüleme" ve "Siparişleri yönetme" izni ver.
-4. Sunucu ortam değişkenleri: `UCHARF_PLAY_PACKAGE=com.ornek.marketmenajer`, `UCHARF_PLAY_SERVICE_ACCOUNT=/gizli/yol/servis.json`
+4. Sunucu ortam değişkenleri: `UCHARF_PLAY_PACKAGE=com.ornek.marketmanager`, `UCHARF_PLAY_SERVICE_ACCOUNT=/gizli/yol/servis.json`
    (JSON dosyasını depoya/zip'e koyma).
 5. Test: Play Console'da lisans test kullanıcısı ekle; bu hesapların satın almaları ücretsizdir ve sunucuda "test" olarak işaretlenir.
 
@@ -62,7 +62,7 @@ iOS için yerel bir kabuk gerekir (ör. WKWebView veya Capacitor). Kabuk `https:
 
 Sunucu ortam değişkenleri: `UCHARF_APPLE_BUNDLE_ID`, `UCHARF_APPLE_ISSUER_ID`, `UCHARF_APPLE_KEY_ID`,
 `UCHARF_APPLE_KEY_FILE` (App Store Connect → *Users and Access → Integrations → In-App Purchase* anahtarı, .p8),
-`UCHARF_APPLE_ENV=production`. Ürün kimlikleri farklıysa (ör. `com.ornek.marketmenajer.gems50`) `UCHARF_APPLE_PRODUCT_PREFIX=com.ornek.marketmenajer.`.
+`UCHARF_APPLE_ENV=production`. Ürün kimlikleri farklıysa (ör. `com.ornek.marketmanager.gems50`) `UCHARF_APPLE_PRODUCT_PREFIX=com.ornek.marketmanager.`.
 
 ### Test
 `python server.py --store-sandbox` → oyunu `?src=twa` veya `?src=ios` ile aç: gerçek mağaza bulunamazsa sahte

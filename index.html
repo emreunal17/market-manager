@@ -11,8 +11,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Market Menajer">
-<title>Market Menajer – Market Zinciri Simülasyonu</title>
+<meta name="apple-mobile-web-app-title" content="Market Manager">
+<title>Market Manager – Market Zinciri Simülasyonu</title>
 <style>
 :root{--bg:#0e1620;--panel:#152230;--panel2:#1c2c3d;--line:#2a3d52;--txt:#e7eef5;--mut:#8ea3b7;--acc:#e63946;--ok:#2ec27e;--warn:#f5a524;--bad:#ff5d5d;--sea:#0c2033;--land:#24394d;--gem:#57c7ff}
 *{box-sizing:border-box}
@@ -522,7 +522,7 @@ setLayoutClass();
   </aside>
 </main>
 <footer id="news" data-a="newsall" title="Tüm haberler"></footer>
-<div id="rotate"><div class="ph">📱</div><b style="font-size:18px">Telefonunu yan çevir</b><span class="mut">Market Menajer telefonda yatay ekranda oynanır.</span></div>
+<div id="rotate"><div class="ph">📱</div><b style="font-size:18px">Telefonunu yan çevir</b><span class="mut">Market Manager telefonda yatay ekranda oynanır.</span></div>
 <div id="toasts"></div>
 <div id="modal"></div>
 
@@ -1136,7 +1136,7 @@ const dkey = (p,d)=>p+"-"+d;
 
 /* ========== DURUM ========== */
 let G = null;
-const APP_VER = "2.16.3";
+const APP_VER = "2.17.0";
 /* ========== SES VE MÜZİK (v2.1) ==========
    Tüm sesler Web Audio ile tarayıcıda üretilir (ses dosyası yok). Oyunun rastgele sayı üretecine (rnd) DOKUNMAZ:
    ses Math.random kullanır, böylece simülasyon sonuçları sesten etkilenmez. Ayarlar cihaza özeldir (ucharf_audio). */
@@ -3063,7 +3063,7 @@ function showStart(msg){
   let brand="", color=COLORS[0];
   const hasSave=!!localStorage.getItem(SAVE_KEY);
   $("#modal").innerHTML=`<div class="modal-bg"><div class="modal">
-   <h2>🛒 Market Menajer <span class="pill">v${APP_VER}</span></h2>
+   <h2>🛒 Market Manager <span class="pill">v${APP_VER}</span></h2>
    <p class="mut" style="margin-top:0">Kendi indirim marketini kur: dükkân kirala, demirbaş al, ürün sipariş et, aç ve Türkiye'nin 81 iline yayıl.</p>
    <h3>Market adın</h3>
    <div class="row" style="flex-wrap:wrap"><input id="bn" class="brandin" maxlength="16" placeholder="Örn. Bereket" autocomplete="off"><span id="bnerr" class="mut" style="font-size:12px">2–16 karakter</span></div>
@@ -4250,7 +4250,7 @@ function showAuth(fromStart,done){
      <div class="ahero">
        <div class="ahbg"></div>
        ${guest?"":`<button class="sm axb" id="acx" title="Kapat">✕</button>`}
-       <img class="alogo2${lgA?(lgA=false,""):" still"}" src="icons/logo.webp" alt="Market Menajer" width="720" height="230">
+       <img class="alogo2${lgA?(lgA=false,""):" still"}" src="icons/logo.webp" alt="Market Manager" width="720" height="230">
        <h2>${reg?"Zincirini kurmaya başla":"Tekrar hoş geldin"}</h2>
        <p>${reg?"Hesap aç, oyunun buluta kaydedilsin; her cihazdan kaldığın yerden devam et.":"E-posta (ya da eski kullanıcı adın) ve parolanla giriş yap."}</p>
      </div>
@@ -4621,7 +4621,7 @@ const STANDALONE=matchMedia("(display-mode: standalone)").matches||navigator.sta
 const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 let installEvt=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;if(G&&tab==="isletme")renderSide();});
-window.addEventListener("appinstalled",()=>{installEvt=null;toast("📲 Market Menajer ana ekrana eklendi");});
+window.addEventListener("appinstalled",()=>{installEvt=null;toast("📲 Market Manager ana ekrana eklendi");});
 async function installApp(){ if(!installEvt) return; installEvt.prompt(); try{await installEvt.userChoice;}catch(e){} installEvt=null; renderSide(); }
 function installCard(){
   if(STANDALONE||STORE_APP) return "";
