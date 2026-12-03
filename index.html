@@ -541,6 +541,13 @@ html.phone .snav{top:-12px}
 html.phone.port #rotate{display:flex;position:fixed;inset:0;z-index:200;background:var(--bg);flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:30px}
 #rotate .ph{font-size:64px;animation:rot 2.2s ease-in-out infinite}
 @keyframes rot{0%,20%{transform:rotate(0)}50%,80%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+.entgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.entb{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:9px 10px;border-radius:12px;font-size:13px;line-height:1.3}
+.entb small{color:var(--mut);font-size:11.5px;font-weight:400}
+.entb.on{outline:2px solid var(--acc,#4dabf7);background:rgba(77,171,247,.12)}
+.entb.lk{opacity:.55;cursor:not-allowed;filter:grayscale(.6)}
+.entb .pill.ok{background:#2ec27e33;color:#7ee2a8}
+@media (max-width:640px){.entgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -672,9 +679,9 @@ const INC_OVR = {34:1.3,6:1.2,35:1.2,41:1.15,48:1.2,7:1.1,26:1.1,16:1.1,59:1.08,
    Her ilçede yerel marketler (G.rivals) + üç kurgusal zincirin şubeleri (G.rc). Müşteri payı çekicilik ağırlığıyla bölünür:
    sizin şubeniz A, yerel market 1, zincir şubesi pow (fiyat savaşındaysa ×WAR_X). */
 const CHAINS = {
-  TAM:{n:"TAM Market",col:"#f59f00",st:"Ucuzcu",d:"Düşük fiyat, büyükşehir odaklı. Fiyat savaşına en istekli zincir.",pow:1.15,open:3,aggr:1.0,war:0.30,pref:P=>Math.pow(P.pop/1e6,0.6)},
-  KAR:{n:"KAR Market",col:"#339af0",st:"Yaygın",d:"Her ilçeye küçük şube; Anadolu'da güçlü. En hızlı büyüyen zincir.",pow:1.0,open:5,aggr:0.8,war:0.12,pref:P=>1.3/P.inc},
-  DEM:{n:"DEM Market",col:"#cc5de8",st:"Kaliteli",d:"Büyük, bakımlı mağazalar; yüksek gelirli iller. Nadiren fiyat kırar.",pow:1.3,open:2,aggr:0.6,war:0.05,pref:P=>Math.pow(P.inc,3)},
+  TAM:{n:"Ucuzcan Market",sn:"Ucuzcan",col:"#f59f00",st:"Ucuzcu",d:"Düşük fiyat, büyükşehir odaklı. Fiyat savaşına en istekli zincir.",pow:1.15,open:3,aggr:1.0,war:0.30,pref:P=>Math.pow(P.pop/1e6,0.6)},
+  KAR:{n:"Mahallem Market",sn:"Mahallem",col:"#339af0",st:"Yaygın",d:"Her ilçeye küçük şube; Anadolu'da güçlü. En hızlı büyüyen zincir.",pow:1.0,open:5,aggr:0.8,war:0.12,pref:P=>1.3/P.inc},
+  DEM:{n:"Gurmeland",sn:"Gurmeland",col:"#cc5de8",st:"Kaliteli",d:"Büyük, bakımlı mağazalar; yüksek gelirli iller. Nadiren fiyat kırar.",pow:1.3,open:2,aggr:0.6,war:0.05,pref:P=>Math.pow(P.inc,3)},
 };
 const CH_IDS = Object.keys(CHAINS);
 /* ========== ŞUBE MÜDÜRLERİ (v1.6) ==========
@@ -737,18 +744,18 @@ const BAYRAM = [["2027-03-10","Ramazan Bayramı"],["2027-05-17","Kurban Bayramı
 (function(){ const r0=BAYRAM.filter(b=>b[1].startsWith("Ramazan")).pop()[0];
   const at=(base,days)=>{const x=new Date(base.getTime()+days*864e5);return new Date(x.getFullYear(),x.getMonth(),x.getDate());};
   for(let n=1;n<=31;n++){const r=at(r0,n*354.37); BAYRAM.push([r,"Ramazan Bayramı"],[at(r,68),"Kurban Bayramı"]);} })();
-const SPEEDS = [0,6000,3000,1500,750];   // ms / gün (v2.14: ▶ 1 gün = 6 sn, 1 ay ≈ 3 dk; ▶▶ ×2, ×4, ×8)
+const SPEEDS = [0,12000,6000,3000,1500];   // ms / gün (v2.23: ▶ 1 gün = 12 sn, 1 ay ≈ 6 dk; ▶▶ ×2, ×4, ×8)
 
 /* ========== ÜRÜN KATEGORİLERİ (v0.2) ==========
    share  : sepetteki pay   margin : brüt marj (Normal fiyatta)
    traffic: müşteri çekme gücü   rate : stok tükenme hızı   perish: günlük bozulma (fire)  */
 const CATS = [
-  {k:"temel",   n:"Temel Gıda",           ic:"🍞", d:"Ekmek, un, makarna, yağ, bakliyat, şeker", share:0.30,margin:0.13,traffic:0.35,rate:1.0,must:1},
-  {k:"sut",     n:"Süt & Kahvaltılık",    ic:"🥛", d:"Süt, peynir, yumurta, zeytin, yoğurt",      share:0.18,margin:0.17,traffic:0.20,rate:1.1,perish:0.05},
-  {k:"et",      n:"Et & Şarküteri",       ic:"🥩", d:"Tavuk, kıyma, sucuk — soğuk reyon gerekir",  share:0.14,margin:0.20,traffic:0.12,rate:1.1,perish:0.07,cold:1},
-  {k:"icecek",  n:"İçecek & Atıştırmalık",ic:"🥤", d:"Su, gazlı içecek, çay, cips, çikolata",     share:0.15,margin:0.24,traffic:0.10,rate:1.0},
-  {k:"temizlik",n:"Temizlik & Bakım",     ic:"🧴", d:"Deterjan, şampuan, kâğıt ürünleri",        share:0.13,margin:0.22,traffic:0.10,rate:0.7},
-  {k:"aktuel",  n:"Aktüel Ürünler",       ic:"📦", d:"Haftalık ev, mutfak ve elektronik fırsatları",share:0.10,margin:0.28,traffic:0.15,rate:1.6,noPL:1},
+  {k:"temel",   kdv:0.01,n:"Temel Gıda",           ic:"🍞", d:"Ekmek, un, makarna, yağ, bakliyat, şeker", share:0.30,margin:0.13,traffic:0.35,rate:1.0,must:1},
+  {k:"sut",     kdv:0.01,n:"Süt & Kahvaltılık",    ic:"🥛", d:"Süt, peynir, yumurta, zeytin, yoğurt",      share:0.18,margin:0.17,traffic:0.20,rate:1.1,perish:0.05},
+  {k:"et",      kdv:0.01,n:"Et & Şarküteri",       ic:"🥩", d:"Tavuk, kıyma, sucuk — soğuk reyon gerekir",  share:0.14,margin:0.20,traffic:0.12,rate:1.1,perish:0.07,cold:1},
+  {k:"icecek",  kdv:0.10,n:"İçecek & Atıştırmalık",ic:"🥤", d:"Su, gazlı içecek, çay, cips, çikolata",     share:0.15,margin:0.24,traffic:0.10,rate:1.0},
+  {k:"temizlik",kdv:0.20,n:"Temizlik & Bakım",     ic:"🧴", d:"Deterjan, şampuan, kâğıt ürünleri",        share:0.13,margin:0.22,traffic:0.10,rate:0.7},
+  {k:"aktuel",  kdv:0.20,n:"Aktüel Ürünler",       ic:"📦", d:"Haftalık ev, mutfak ve elektronik fırsatları",share:0.10,margin:0.28,traffic:0.15,rate:1.6,noPL:1},
 ];
 const CAT = Object.fromEntries(CATS.map(c=>[c.k,c]));
 const SLOTS = [4,5,6,6,6];                       // seviyeye göre reyon sayısı
@@ -760,6 +767,60 @@ const stockF = v=>v>=25?1:0.3+0.7*v/25;
    Oyuncu boş bir dükkân kiralar (depozito + tadilat), demirbaş alır (raf, dolap, kasa, fırın), tedarikçilere ilk
    siparişi verir ve mağazayı açar. Demirbaşlar zemin alanı kaplar ve 3 seviyeye geliştirilir.
    Kira, kiralama anındaki m² fiyatına (s.ri, enflasyonsuz) bağlanır; sonra enflasyonla artar. */
+/* ========== VERGİ SİSTEMİ (v2.23) ==========
+   Türkiye 2026 mevzuatına göre sadeleştirilmiş. Raf fiyatları KDV dahildir.
+   KDV: temel gıda, süt ve et %1, içecek & atıştırmalık (karma) %10, temizlik ve aktüel %20 (genel oran).
+        Hesaplanan KDV (satış) − indirilecek KDV (mal alışı + elektrik, nakliye %20) aylık ödenir; eksi çıkarsa devreden KDV olur.
+   Şahıs şirketi: gelir vergisi artan oranlı tarife (ücret dışı gelir, 2026): %15 / %20 / %27 / %35 / %40; dilimler enflasyonla güncellenir.
+        Sahibin Bağ-Kur primi aylık ödenir ve kazançtan düşülür.
+   Limited / Anonim: kurumlar vergisi %25 (yurt içi asgari kurumlar vergisi %10, ilk 3 yıl muaf). Şimdilik kapalı.
+   Geçici vergi: 1., 2. ve 3. çeyrek sonunda o yılın birikmiş kazancı üzerinden (şahıs %15, şirket %25); 4. çeyrek yok.
+   Yıllık beyan: Mart sonunda geçen yılın vergisi hesaplanır, ödenen geçici vergi mahsup edilir, fazlası iade edilir.
+   Zarar: sonraki yıllara devreder (5 yıl). Kira sözleşmesinde %0,189 damga vergisi. Maaşlara SGK işveren payı dahildir. */
+const ENT = {
+  sahis:{n:"Şahıs Şirketi",ic:"👤",d:"Tek sahipli işletme. Kuruluşu ucuz ve hızlı. Kâr, artan oranlı gelir vergisine tabi (%15–%40). Sahip Bağ-Kur primi öder.",gv:0.15},
+  ltd:  {n:"Limited Şirket",ic:"🏢",d:"En az 50 bin ₺ sermaye. Kâr düz %25 kurumlar vergisine tabi; kâr payı dağıtılırsa %15 stopaj.",gv:0.25,lock:1},
+  as:   {n:"Anonim Şirket",ic:"🏛️",d:"En az 250 bin ₺ sermaye. %25 kurumlar vergisi; halka arz ve büyük kredilere kapı açar.",gv:0.25,lock:1},
+};
+const GV_BR = [[190e3,0.15],[400e3,0.20],[1e6,0.27],[5.3e6,0.35],[Infinity,0.40]];   // 2026 ücret dışı gelir tarifesi
+const BAGKUR = 9800;            // aylık Bağ-Kur primi (2026, indirimli), enflasyonla artar
+const EXP_KDV = 0.20, DAMGA_KIRA = 0.00189, KURUMLAR = 0.25, ASGARI_KV = 0.10;
+const entOf = ()=>ENT[G.ent]||ENT.sahis;
+function gvTax(base){ let t=0, lo=0; for(const [hi,r] of GV_BR){ const h=hi*G.infl; if(base>lo) t+=(Math.min(base,h)-lo)*r; lo=h; if(base<=h) break; } return Math.max(0,t); }
+function yearTax(base,gross,age){   // base: zarar mahsubu sonrası matrah
+  if((G.ent||"sahis")==="sahis") return gvTax(base);
+  const kv=Math.max(0,base)*KURUMLAR; return age<3?kv:Math.max(kv,Math.max(0,gross)*ASGARI_KV); }
+function initTax(){ return {y:dateOf(G.day).getFullYear(),yp:0,gv:0,dev:0,loss:[],prev:null,paid:0,lastY:null}; }
+const effRate = base=>base>0?yearTax(base,base,9)/base:0;
+function taxMonth(nd){   // monthEnd'de, ay kapanmadan önce
+  const T=G.tax, c=G.cur; let tax=0, refund=0;
+  // KDV
+  let net=(c.kdvO||0)-(c.kdvI||0)-T.dev; let kdv=0;
+  if(net>0){ kdv=net; T.dev=0; } else T.dev=-net;
+  c.kdv=kdv;
+  // Bağ-Kur (şahıs)
+  if((G.ent||"sahis")==="sahis"&&G.stores.length){ const bk=BAGKUR*G.infl; c.bk=bk; tax+=bk; }
+  // ay kazancı vergi matrahına (KDV ve Bağ-Kur sonrası)
+  T.yp += (c.net||0)-kdv-(c.bk||0);
+  const m=nd.getMonth();
+  if(m===3||m===6||m===9){   // çeyrek sonu: geçici vergi
+    const due=Math.max(0,T.yp*entOf().gv-T.gv);
+    if(due>0){ T.gv+=due; tax+=due; pushNews(`🧾 ${m/3}. çeyrek <b>geçici vergi</b> ödendi: ${money(due)} (bu yılki kazanç ${moneyK(T.yp)} × %${Math.round(entOf().gv*100)}).`); } }
+  if(m===0){   // yıl kapandı: beyana hazırla
+    T.prev={y:T.y,yp:T.yp,gv:T.gv}; T.y=nd.getFullYear(); T.yp=0; T.gv=0; }
+  if(m===3&&T.prev){   // Mart sonu: yıllık beyanname
+    const P=T.prev; let base=P.yp;
+    T.loss=(T.loss||[]).filter(l=>P.y-l.y<=5);
+    if(base>0){ for(const l of T.loss){ const u=Math.min(l.a,base); l.a-=u; base-=u; } T.loss=T.loss.filter(l=>l.a>0); }
+    else if(base<0) T.loss.push({y:P.y,a:-base});
+    const age=P.y-dateOf(0).getFullYear(), yt=yearTax(Math.max(0,base),P.yp,age), diff=yt-P.gv;
+    T.lastY={y:P.y,yp:P.yp,base:Math.max(0,base),tax:yt,gv:P.gv,diff};
+    if(diff>0) tax+=diff; else refund=-diff;
+    pushNews(`📑 <b>${P.y} yıllık beyannamesi</b>: kazanç ${money(P.yp)}, vergi ${money(yt)}${P.gv?`, geçici vergi mahsubu ${money(P.gv)}`:""}. ${diff>0?`Ödenen: <b>${money(diff)}</b>`:diff<0?`İade: <b>${money(-diff)}</b>`:"Ek ödeme yok."}`);
+    T.prev=null; }
+  const out=kdv+tax-refund; G.cash-=out; c.tax=(c.tax||0)+out; c.net-=out; G.totalProfit-=out; T.paid+=out;
+  if(kdv>0) pushNews(`🧾 Aylık <b>KDV beyannamesi</b>: ${money(kdv)} ödendi.${T.dev>0?` Devreden KDV: ${money(T.dev)}.`:""}`);
+}
 const START_CASH = 2e6;                  // yeni oyunda başlangıç sermayesi
 const DEPOSIT_M = 2;                     // depozito (aylık kira katı)
 const FITOUT_M2 = 900;                   // tadilat + tabela, ₺/m² × il kira endeksi
@@ -1282,7 +1343,7 @@ const dkey = (p,d)=>p+"-"+d;
 
 /* ========== DURUM ========== */
 let G = null;
-const APP_VER = "2.21.0";
+const APP_VER = "2.23.0";
 /* ========== SES VE MÜZİK (v2.1) ==========
    Tüm sesler Web Audio ile tarayıcıda üretilir (ses dosyası yok). Oyunun rastgele sayı üretecine (rnd) DOKUNMAZ:
    ses Math.random kullanır, böylece simülasyon sonuçları sesten etkilenmez. Ayarlar cihaza özeldir (ucharf_audio). */
@@ -1400,7 +1461,8 @@ function newGame(brand,color,logo=null){   // v2.6: şubesiz başlar; oyuncu ön
        x8:false,aktUntil:-1,adUntil:-1,negDays:0,news:[],nextId:1,lastLogin:todayStr(),totalRev:0,over:false,
        season:null,seasonLog:[],seasonWins:0,seasonIds:{},dayCat:[],qp:{day:"",c:{}},
        rc:{},wars:[],offer:null,shareHist:[],warsWon:0,acqs:0,cands:[],poach:null,mgrHired:0,
-       tut:{i:0,f:{},t0:0,done:false}};
+       tut:{i:0,f:{},t0:0,done:false},ent:"sahis"};
+  G.tax=initTax();
   for(const p of PLATES) PROV[p].districts.forEach((D,i)=>{
     G.rivals[dkey(p,i)] = Math.max(1,Math.round(D.pop/9000*(0.7+rand()*0.6)));
   });
@@ -1409,7 +1471,7 @@ function newGame(brand,color,logo=null){   // v2.6: şubesiz başlar; oyuncu ön
   selected = (CL.me&&CL.me.profile&&CL.me.profile.city)||34; tab="il"; speed=0;
   save();
 }
-function newMonth(){return {rev:0,gross:0,rent:0,wage:0,log:0,other:0,fire:0,net:0,cust:0,cat:{}};}
+function newMonth(){return {rev:0,gross:0,rent:0,wage:0,log:0,other:0,fire:0,net:0,cust:0,cat:{},kdvO:0,kdvI:0,kdv:0,tax:0};}
 function todayStr(){const d=new Date();return d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate();}
 
 function addStore(p,d,mode,lvl=1){   // mode "rent": boş kiralık dükkân (kurulum aşaması) · aksi halde döşeli/hazır şube
@@ -1421,10 +1483,27 @@ function addStore(p,d,mode,lvl=1){   // mode "rent": boş kiralık dükkân (kur
   G.stores.push(s);
   return s;
 }
+/* ---- v2.22: genişleme kuralı ----
+   İlk şube her yere açılır. Sonra yeni bir il ancak (1) şubeniz/inşaatınız olan bir ile kara sınırıyla komşuysa
+   VE (2) o ilin bölgesinde bölge deposu kurulmuşsa açılır. Şubeniz olan ilin diğer ilçelerine her zaman açılabilir.
+   Komşuluk, il sınırlarının ortak kenarlarından çıkarıldı. */
+const PNB = Object.fromEntries("1:31.33.38.46.51.80 2:21.27.44.46.63 3:15.20.26.32.42.43.64 4:13.25.36.49.65.76 5:19.55.60.66 6:14.18.26.40.42.68.71 7:15.32.33.42.48.70 8:25.53.75 9:20.35.45.48 10:16.17.35.43.45 11:14.16.26.43.54 12:21.23.24.25.49.62 13:4.49.56.65.72 14:6.11.18.26.54.67.78.81 15:3.7.20.32.48 16:10.11.41.43.54.77 17:10.22.59 18:6.14.19.37.71.78 19:5.18.37.55.57.66.71 20:3.9.15.45.48.64 21:2.12.23.44.47.49.63.72 22:17.39.59 23:12.21.24.44.62 24:12.23.25.28.29.44.58.62.69 25:4.8.12.24.36.49.53.69.75 26:3.6.11.14.42.43 27:2.31.46.63.79.80 28:24.29.52.58.61 29:24.28.61.69 30:65.73 31:1.27.80 32:3.7.15.42 33:1.7.42.51.70 34:41.59 35:9.10.45 36:4.25.75.76 37:18.19.57.74.78 38:1.46.50.51.58.66 39:22.59 40:6.50.66.68.71 41:16.34.54.77 42:3.6.7.26.32.33.51.68.70 43:3.10.11.16.26.45.64 44:2.21.23.24.46.58 45:9.10.20.35.43.64 46:1.2.27.38.44.58.80 47:21.56.63.72.73 48:7.9.15.20 49:4.12.13.21.25.72 50:38.40.51.66.68 51:1.33.38.42.50.68 52:28.55.58.60 53:8.25.61.69 54:11.14.16.41.81 55:5.19.52.57.60 56:13.47.65.72.73 57:19.37.55 58:24.28.38.44.46.52.60.66 59:17.22.34.39 60:5.52.55.58.66 61:28.29.53.69 62:12.23.24 63:2.21.27.47 64:3.20.43.45 65:4.13.30.56.73 66:5.19.38.40.50.58.60.71 67:14.74.78.81 68:6.40.42.50.51 69:24.25.29.53.61 70:7.33.42 71:6.18.19.40.66 72:13.21.47.49.56 73:30.47.56.65 74:37.67.78 75:8.25.36 76:4.36 77:16.41 78:14.18.37.67.74 79:27 80:1.27.31.46 81:14.54.67".split(" ").map(e=>{ const [p,l]=e.split(":"); return [+p,l.split(".").map(Number)]; }));
+const inProv = p=>G.stores.some(s=>s.p===p)||(G.proj||[]).some(x=>x.p===p);
+function canOpenIn(p){
+  if(!G.stores.length&&!(G.proj||[]).length) return {ok:true};
+  if(inProv(p)) return {ok:true,same:true};
+  const nb=(PNB[p]||[]).some(inProv), dep=!!((PROV[p].reg) in G.depots);
+  if(nb&&dep) return {ok:true};
+  const near=[...new Set(G.stores.map(s=>s.p))].flatMap(q=>PNB[q]||[]).filter(q=>!inProv(q));
+  return {ok:false,nb,dep,why:!nb?`${PROV[p].name}, şubelerinizin olduğu illere komşu değil. Zincir komşu illerden adım adım yayılır.`
+    :`${REGIONS[PROV[p].reg]} bölgesinde bölge deposu yok. Önce 🏢 İşletme sekmesinden ${REGIONS[PROV[p].reg]} deposunu kurun.`,
+    near:[...new Set(near)]};
+}
 function rentShop(p,d,lvl){
   const q=rentQuote(p,d,lvl), first=!G.stores.length;
-  if(storeAt(p,d)||projAt(p,d)||G.cash<budgetOf(p,d,lvl)||!canBranch().ok) return null;   // v2.18: açılış bütçesi tamamen karşılanmalı
+  if(storeAt(p,d)||projAt(p,d)||G.cash<budgetOf(p,d,lvl)||!canBranch().ok||!canOpenIn(p).ok) return null;   // v2.18: açılış bütçesi tamamen karşılanmalı
   G.cash-=q.up; G.cur.other+=q.fit; G.cur.net-=q.fit;     // depozito kasadan çıkar ama gider değildir
+  const dv=q.rent*12*DAMGA_KIRA; G.cash-=dv; G.cur.tax=(G.cur.tax||0)+dv; G.cur.net-=dv;   // v2.23: kira sözleşmesi damga vergisi
   const s=addStore(p,d,"rent",lvl); s.dep=q.dep/G.infl; G.bx={rev:0,profit:0,day:G.day};
   SND.play("kaching");
   pushNews(first?`🔑 İlk dükkân kiralandı: <b>${placeName(p,d)} / ${PROV[p].name}</b>, ${SIZE_M2[lvl-1]} m². Sırada demirbaş ve ürün siparişi var.`
@@ -1448,7 +1527,7 @@ const mgrPay = m=>WAGE*G.wageIdx*0.9*(1+0.25*(m.l-1))*Math.pow(1.3,m.r||0);   //
 const rentOf = s=>s.own?0:(s.ri??360*PROV[s.p].rentF*(PROV[s.p].districts[s.d].belde?BELDE_RENT:1))*250*RENT_M[s.lvl-1]*G.infl;
 const BELDE_RENT = 0.6;   // beldede kira ilçe kirasının %60'ı
 const BELDE_REACH = 3;   // belde marketi çevre köylere de hizmet verir: müşteri havzası belde nüfusunun 3 katı
-const hasDepot = reg=>!!G.depots[reg];
+const hasDepot = reg=>!!((reg) in G.depots);
 const loanLimit = ()=>(3e6+G.stores.length*1e6)*G.infl;
 const provStores = p=>G.stores.filter(s=>s.p===p);
 const ownedProvs = ()=>new Set(G.stores.map(s=>s.p)).size;
@@ -1501,13 +1580,13 @@ function simDay(){
     const ikF = 1+0.10*mL(s,"ik"), staffCap = s.staff*170*ikF;
     cust = Math.min(cust,cap,staffCap);
     const basketBase = BASKET*G.infl*P.inc*(1+0.1*(fxN(s,"et")?1:0)+0.08*s.up.otopark)/BASE_SHARE;
-    let rev=0,gross=0,fire=0,minSt=100;
+    let rev=0,gross=0,fire=0,minSt=100,kO=0,kI=0;
     const c=G.cur;
     for(const cat of on){
       const cs=s.cats[cat.k], sm=seasonMult(cat.k,date,akt), fx=fixNeed(cat.k), fl=FXL(s,fx)||1;
       const r = cust*basketBase*cat.share*sm*stockF(cs.stock)*(fx==="raf"?1:COLD_SALE[fl-1]);
       const m = catMargin(cat,s.price,akt);
-      rev+=r; gross+=r*m; cs.rev=r;
+      rev+=r; gross+=r*m; cs.rev=r; kO+=r*cat.kdv/(1+cat.kdv); kI+=r*(1-m)*cat.kdv/(1+cat.kdv);
       c.cat[cat.k]=(c.cat[cat.k]||0)+r; dayCat[cat.k]=(dayCat[cat.k]||0)+r/seasonMult(cat.k,date,akt,true);
       cs.stock = Math.max(0, cs.stock - cust/cap*28*cat.rate*sm*(fx==="raf"?RAF_R[fl-1]:1));
       if(cat.perish) fire += r*cat.perish*(s.delivery-1)*(FXL(s,fx)?COLD_FIRE[fl-1]:1)*(1-m)*(1-0.15*mL(s,"lojistik"));
@@ -1527,6 +1606,7 @@ function simDay(){
     (s.h=s.h||[]).push([Math.round(rev),Math.round(profit),Math.round(cust),Math.round(s.sat*1000)/1000]); if(s.h.length>30) s.h.shift();
     s.mRev+=rev; s.mProfit+=profit; s.total+=profit;
     if(s.mgr) mgrXp(s, profit>0?2:1);
+    c.kdvO=(c.kdvO||0)+kO; c.kdvI=(c.kdvI||0)+kI+(util-upkeepOf(s)/30+truck+log)*EXP_KDV/(1+EXP_KDV);
     c.rev+=rev;c.gross+=gross;c.rent+=rent;c.wage+=wage;c.log+=log+truck;c.other+=util;c.fire+=fire;c.net+=profit;c.cust+=cust;
     dayRev+=rev; dayProfit+=profit; daySat+=s.sat; dayCust+=cust;
   }
@@ -1561,6 +1641,7 @@ function simDay(){
 }
 
 function monthEnd(nd){
+  if(G.tax) taxMonth(nd);
   const c=G.cur; G.months.push({label:AYLAR[(nd.getMonth()+11)%12]+" "+(nd.getMonth()===0?nd.getFullYear()-1:nd.getFullYear()),...c});
   if(G.months.length>24) G.months.shift();
   G.cur=newMonth();
@@ -1901,12 +1982,13 @@ document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==
 function save(){ if(G&&!OFFLINE) G.seen=Date.now(); try{localStorage.setItem(SAVE_KEY,JSON.stringify({G,rng:rngState}));}catch(e){} }
 function load(){ try{const o=JSON.parse(localStorage.getItem(SAVE_KEY));if(o&&o.G&&o.G.v>=1&&o.G.v<=3){G=o.G;rngState=o.rng;migrate();return true;}}catch(e){} return false; }
 function migrate(){ // eski kayıtları güncel yapıya taşı
+  if(!G.tax){ G.ent=G.ent||"sahis"; G.tax=initTax(); pushNews("🆕 v2.23: <b>Vergi sistemi</b> geldi! KDV (gıdada %1), gelir vergisi (%15–%40), geçici vergi ve Bağ-Kur artık ödeniyor. Ayrıntılar 📊 Finans sekmesinde."); }
   if(!G.qp) G.qp={day:"",c:{}};
   if(!G.bx){ G.bx={rev:0,profit:0,day:G.day}; if(G.stores.length) pushNews("🆕 v2.14: Yeni şube açmak artık planlı: <b>son şubeden bu yana</b> ciro, kâr, süre ve memnuniyet hedefleri var; aynı anda tek kurulum yürür. Yeni 🏗️ <b>Yatırım</b> sekmesi: şube binalarını satın alın, arsa alıp kendi mağazanızı inşa edin, güneş paneli kurun."); }
   if(!G.cands){ G.cands=[]; G.poach=null; G.mgrHired=0;
     pushNews("🆕 v1.6: <b>Şube müdürleri</b> geldi! Şube ekranından uzman bir müdür atayın; deneyim kazandıkça seviye atlar. 👔"); }
   if(!G.rc){ G.rc={}; G.wars=[]; G.offer=null; G.shareHist=[]; G.warsWon=0; G.acqs=0; initChains();
-    pushNews("🆕 v1.4: <b>Rakip zincirler</b> sahnede! 🟧 TAM, 🟦 KAR ve 🟪 DEM Market şube açıyor, fiyat savaşı başlatıyor ve şube satıyor. ⚔️ Rakipler sekmesine bakın."); }
+    pushNews("🆕 v1.4: <b>Rakip zincirler</b> sahnede! 🟧 Ucuzcan, 🟦 Mahallem ve 🟪 Gurmeland şube açıyor, fiyat savaşı başlatıyor ve şube satıyor. ⚔️ Rakipler sekmesine bakın."); }
   if(G.rc){ const n=initNewDistricts(); if(n) pushNews(`🆕 Haritaya <b>${n} yeni yer</b> eklendi: artık 81 ilin tüm ilçelerinde ve beldelerinde şube açabilirsiniz. 🗺️🏘️`); }
   if(!G.seasonLog){ G.season=null; G.seasonLog=[]; G.seasonWins=0; G.seasonIds={}; G.dayCat=[];
     pushNews("🆕 v1.1: <b>Sezon etkinlikleri</b> geldi! 🌙 Ramazan, 🎒 Okula Dönüş ve 🎄 Yılbaşı. Takvim ve hedefler 🏢 İşletme sekmesinde."); }
@@ -2014,7 +2096,7 @@ function buildMap(){
     if(!c){tip.style.display="none";return;}
     const P=PROV[c.dataset.p];const n=provStores(P.plate).length;
     const pr=G&&mapMode==="rival"&&mapShares?mapShares[P.plate]:null, ht=G&&mapMode==="heat"?heatTip(P.plate):"";
-    tip.innerHTML=`<b>${P.plate} · ${P.name}</b><br>${fmt(P.pop)} kişi · ${REGIONS[P.reg]}<br>${n?`<span style="color:var(--ok)">${n} şubeniz var</span>`:"Şubeniz yok"}${pr?`<br>Pay: siz ${pct(pr.me)} · ${CH_IDS.map(c=>`${c} ${pct(pr[c])}`).join(" · ")} · yerel ${pct(pr.loc)}`:""}${ht}`;
+    tip.innerHTML=`<b>${P.plate} · ${P.name}</b><br>${fmt(P.pop)} kişi · ${REGIONS[P.reg]}<br>${n?`<span style="color:var(--ok)">${n} şubeniz var</span>`:G&&G.stores.length&&!canOpenIn(P.plate).ok?`🔒 ${canOpenIn(P.plate).nb?"Bölge deposu gerekli":"Komşu ilde şubeniz yok"}`:G&&G.stores.length?`<span style="color:var(--gem)">✅ Şube açılabilir</span>`:"Şubeniz yok"}${pr?`<br>Pay: siz ${pct(pr.me)} · ${CH_IDS.map(c=>`${c} ${pct(pr[c])}`).join(" · ")} · yerel ${pct(pr.loc)}`:""}${ht}`;
     const r=$("#mapwrap").getBoundingClientRect();tip.style.display="block";
     let lx=e.clientX-r.left+14, ty=e.clientY-r.top+10; const tw=tip.offsetWidth, th=tip.offsetHeight;
     if(lx+tw>r.width-6) lx=Math.max(4,e.clientX-r.left-tw-14); if(ty+th>r.height-6) ty=Math.max(4,e.clientY-r.top-th-10);
@@ -2082,13 +2164,14 @@ function updateMap(){
   const HD=ht?heatData():null;
   $("#legend").innerHTML=ht?`🔥 ${heatK==="fir"?"Fırsat: yerel marketlerdeki müşteri":"Dünkü ciro"}<br><span class="mut">az</span><span class="hg"></span><span class="mut">çok</span>
       <span class="seg hk"><button class="${heatK==="fir"?"on":""}" data-a="heatk" data-v="fir">Fırsat</button><button class="${heatK==="ciro"?"on":""}" data-a="heatk" data-v="ciro">Ciro</button></span>`
-    :rv?`Rakip haritası: ildeki lider${[["me",G.color,esc(G.brand)],...CH_IDS.map(c=>[c,CHAINS[c].col,CHAINS[c].n.split(" ")[0]])].map(([,col,n])=>`<i style="background:${col}"></i>${n}`).join("")}`
-    :`<i style="background:var(--brand,#e63946)"></i>Şubeniz var<i style="background:var(--gem);border-radius:2px"></i>Bölge deposu<span title="Rakip zincir şubeleri yakınlaşınca il adlarının altında görünür">${CH_IDS.map(c=>`<i style="background:${CHAINS[c].col};border-radius:50%;width:8px;height:8px"></i>${c}`).join("")}</span><span class="lgreg">${Object.keys(REGIONS).map(r=>`<i style="background:${REG_COL[r]}"></i>${REGIONS[r].replace(" Anadolu"," A.")}`).join("")}</span>`;
+    :rv?`Rakip haritası: ildeki lider${[["me",G.color,esc(G.brand)],...CH_IDS.map(c=>[c,CHAINS[c].col,CHAINS[c].sn])].map(([,col,n])=>`<i style="background:${col}"></i>${n}`).join("")}`
+    :`<i style="background:var(--brand,#e63946)"></i>Şubeniz var<i style="background:var(--gem);border-radius:2px"></i>Bölge deposu<span title="Rakip zincir şubeleri yakınlaşınca il adlarının altında görünür">${CH_IDS.map(c=>`<i style="background:${CHAINS[c].col};border-radius:50%;width:8px;height:8px"></i>${CHAINS[c].sn}`).join("")}</span><span class="lgreg">${Object.keys(REGIONS).map(r=>`<i style="background:${REG_COL[r]}"></i>${REGIONS[r].replace(" Anadolu"," A.")}`).join("")}</span>`;
   document.querySelectorAll("#map .prov").forEach(c=>{const p=+c.dataset.p;const n=provStores(p).length;
     if(ht){ const v=HD.raw[p].n; c.setAttribute("fill",v>0?heatCol(v):"#22303e"); c.setAttribute("fill-opacity",v>0?(0.55+v*0.4).toFixed(2):"0.55"); }
     else if(rv){ const pr=mapShares[p], L=provLeader(pr), col=L==="me"?G.color:L==="loc"?"#5b7690":CHAINS[L].col;
       c.setAttribute("fill",col); c.setAttribute("fill-opacity",(0.45+Math.min(0.5,pr[L])).toFixed(2)); }
-    else { c.setAttribute("fill",n?G.color:shade(REG_COL[PROV[p].reg],(hsh(p,5)-0.5)*0.28));c.setAttribute("fill-opacity",n?"0.95":"0.62"); }   // v2.19: il başına hafif ton farkı
+    else { const lk=!n&&G.stores.length&&!canOpenIn(p).ok;   // v2.22: açılamayan iller soluk
+      c.setAttribute("fill",n?G.color:shade(REG_COL[PROV[p].reg],(hsh(p,5)-0.5)*0.28));c.setAttribute("fill-opacity",n?"0.95":lk?"0.3":"0.62"); }   // v2.19: il başına hafif ton farkı
     c.classList.toggle("has",!!n);});
   $("#selp").setAttribute("d",selected&&TRGEO[selected]?TRGEO[selected]:"");
   let L="";
@@ -2195,16 +2278,16 @@ const PVF={p:0,sort:"fir",t:"all",q:"",n:12};
 const popS = n=>n>=1e6?(n/1e6).toFixed(n>=1e7?1:2).replace(".",",")+" milyon":n>=1e4?fmt(Math.round(n/1e3))+" bin":fmt(n);
 const xS = v=>"×"+v.toFixed(2).replace(".",",");
 function rivChips(k){ const o=G.rc[k]||{};
-  return `<span class="rv" title="Yerel market sayısı">🏪 ${G.rivals[k]||0}</span>`+CH_IDS.filter(c=>o[c]).map(c=>`<span class="rv" style="--c:${CHAINS[c].col}" title="${CHAINS[c].n}: ${o[c]} şube">${c} ${o[c]}</span>`).join(""); }
+  return `<span class="rv" title="Yerel market sayısı">🏪 ${G.rivals[k]||0}</span>`+CH_IDS.filter(c=>o[c]).map(c=>`<span class="rv" style="--c:${CHAINS[c].col}" title="${CHAINS[c].n}: ${o[c]} şube">${CHAINS[c].sn} ${o[c]}</span>`).join(""); }
 function provShares(p){ let pr={me:0,loc:0}, pp=0; CH_IDS.forEach(c=>pr[c]=0);
   PROV[p].districts.forEach((D,i)=>{const r=districtShares(p,i); for(const x in pr) pr[x]+=r[x]*D.pop; pp+=D.pop;}); for(const x in pr) pr[x]/=pp||1; return pr; }
 function provShareBar(p){
-  const pr=provShares(p), items=[["me",G.color,esc(G.brand)],...CH_IDS.map(c=>[c,CHAINS[c].col,c]),["loc","#5b7690","Yerel"]];
+  const pr=provShares(p), items=[["me",G.color,esc(G.brand)],...CH_IDS.map(c=>[c,CHAINS[c].col,CHAINS[c].sn]),["loc","#5b7690","Yerel"]];
   return `<h3>İlde pazar payı</h3><div class="card">${shareBar(pr)}
     <div class="lg2">${items.map(([k,col,n])=>`<span class="${k==="me"?"me":""}"><i style="background:${col}"></i>${n} <b>${pctS(pr[k])}</b></span>`).join("")}</div></div>`;
 }
 function sideProv(){
-  const p=selected, P=PROV[p], B=canBranch(), mine=G.stores.filter(s=>s.p===p);
+  const p=selected, P=PROV[p], B0=canBranch(), EX=canOpenIn(p), B=EX.ok?B0:{ok:false}, mine=G.stores.filter(s=>s.p===p);
   if(PVF.p!==p){ PVF.p=p; PVF.q=""; PVF.n=12; }
   const nB=P.districts.filter(D=>D.belde).length;
   let L=distOrder(p).map((i,o)=>({p,i,D:P.districts[i],o})).filter(x=>!storeAt(p,x.i));
@@ -2218,7 +2301,7 @@ function sideProv(){
         <div class="dm"><span title="Nüfus">👥 ${popS(x.D.pop)}</span><span title="İşyeri kirası (aylık, m² başına)">🏠 ${fmt(m2Price(p,x.i)*G.infl)} ₺/m²</span></div>
         <div class="dm">${rivChips(k)}</div></div>
       <div class="fz" title="Fırsat: rakip başına düşen nüfus (bu ildeki en iyi yere göre)"><span><i style="width:${Math.max(5,f*100).toFixed(0)}%;background:${heatCol(Math.sqrt(f))}"></i></span><small>Fırsat</small></div>
-      <button class="sm ${B.ok?"pri":""}" data-a="open" data-p="${p}" data-d="${x.i}" ${B.ok?"":"disabled"} title="${B.ok?"Kirala ya da inşa et":"Yeni şube hedefleri henüz tamamlanmadı"}">${B.ok?"Seç":"🔒"}</button></div>`; }).join("");
+      <button class="sm ${B.ok?"pri":""}" data-a="open" data-p="${p}" data-d="${x.i}" ${B.ok?"":"disabled"} title="${B.ok?"Kirala ya da inşa et":EX.ok?"Yeni şube hedefleri henüz tamamlanmadı":EX.why}">${B.ok?"Seç":"🔒"}</button></div>`; }).join("");
   const more=L.length-PVF.n;
   const tile=(ic,l,v,t)=>`<div class="pst" title="${t}"><i>${ic}</i><div><small>${l}</small><b>${v}</b></div></div>`;
   const seg=(a,cur,opts)=>`<div class="seg">${opts.map(([v,n])=>`<button class="${cur===v?"on":""}" data-a="${a}" data-v="${v}">${n}</button>`).join("")}</div>`;
@@ -2230,6 +2313,7 @@ function sideProv(){
      ${tile("🏠","Kira endeksi",xS(P.rentF),"İşyeri kiraları; 1'den büyükse pahalı")}
      ${tile("💰","Açılış bütçesi","≈ "+moneyK(budgetOf(p,0,1)),"Merkez ilçede 250 m² şube: peşinat, demirbaş ve ilk sipariş")}
    </div>
+   ${EX.ok?"":expandCard(p,EX)}
    ${branchCard()}
    ${mine.length?`<h3>Bu ildeki şubeleriniz</h3><div class="card dlist">${mine.map(s=>{ const [st,why]=storeState(s), pf=s.t.profit||0;
       return `<div class="dist2 own"><span class="dot ${st}"></span><div class="n"><b>${placeName(s.p,s.d)}</b> <span class="pill">Sv${s.lvl}</span>
@@ -2246,6 +2330,14 @@ function sideProv(){
    <p class="mut ptip">💡 Fırsat çubuğu, rakip market başına düşen nüfusu gösterir. Büyükşehirlerde ciro yüksektir ama kira ve rekabet de yüksektir; aynı bölgedeki şubeler bir bölge deposunu paylaşır.</p>`;
 }
 
+function expandCard(p,EX){   // v2.22: bu ile neden açılamıyor, ne yapmalı
+  const P=PROV[p], dc=DEPOT_COST*G.infl, step=(ok,t)=>`<div class="row" style="gap:6px;font-size:12.5px"><span>${ok?"✅":"⬜"}</span><span style="flex:1">${t}</span></div>`;
+  const nbs=(PNB[p]||[]).map(q=>`<a href="#" data-a="selp" data-v="${q}" style="color:${inProv(q)?"var(--ok)":"var(--gem)"}">${PROV[q].name}</a>`).join(", ");
+  return `<div class="card brc"><b>🔒 Bu ile henüz şube açılamaz</b>
+    ${step(EX.nb,`Şubenizin olduğu bir ile komşu olmalı <small class="mut">(komşular: ${nbs})</small>`)}
+    ${step(EX.dep,`${REGIONS[P.reg]} bölge deposu kurulmalı`+(EX.dep?"":` <button class="sm ${G.cash>=dc?"pri":""}" data-a="depot" data-v="${P.reg}" ${G.cash<dc?"disabled":""}>🏭 Kur · ${moneyK(dc)}</button>`))}
+    ${EX.near&&EX.near.length?`<small class="mut">Şu an açılabilecek komşu iller: ${EX.near.filter(q=>((PROV[q].reg) in G.depots)).map(q=>PROV[q].name).join(", ")||"yok (önce bölge deposu gerekli)"}</small>`:""}</div>`;
+}
 let stSort="profit";
 function catBreakdown(){
   const cur=G.cur.cat||{}, prev=(G.months[G.months.length-1]||{}).cat||{};
@@ -2261,7 +2353,7 @@ function catBreakdown(){
 /* ---- rakipler (v1.4) ---- */
 const pctS=v=>"%"+(v*100).toFixed(v<0.1?(v<0.01?2:1):0).replace(".",",");
 function rivalLine(k){ const o=G.rc[k]||{};
-  return `${G.rivals[k]||0} yerel`+CH_IDS.filter(c=>o[c]).map(c=>` · <b style="color:${CHAINS[c].col}">${c} ${o[c]}</b>`).join(""); }
+  return `${G.rivals[k]||0} yerel`+CH_IDS.filter(c=>o[c]).map(c=>` · <b style="color:${CHAINS[c].col}">${CHAINS[c].sn} ${o[c]}</b>`).join(""); }
 function shareBar(pr){
   const parts=[["me",G.color],...CH_IDS.map(c=>[c,CHAINS[c].col]),["loc","#5b7690"]];
   return `<div style="display:flex;height:10px;border-radius:5px;overflow:hidden;background:#0003">${parts.map(([x,col])=>`<i title="${x==="me"?esc(G.brand):x==="loc"?"Yerel":CHAINS[x].n} ${pct(pr[x])}" style="width:${pr[x]*100}%;background:${col}"></i>`).join("")}</div>`;
@@ -2273,10 +2365,30 @@ function warBanner(W,s){
     <p class="mut" style="font-size:12px;margin:6px 0 0">${ok?"✅ Fiyatınız savaşa uygun; her gün direniş sayılıyor.":`Rakibin çekiciliği ×${String(WAR_X).replace(".",",")}. Fiyatı <b>Ucuz</b> veya <b>Çok ucuz</b> yaparsanız direniş sayılır (marj düşer).`} ${WAR_HOLD} güne ulaşırsanız rakip çekilir ve oradaki 2 şubesini kapatır; süre dolarsa ilçeye 2 şube daha açar.</p></div>`;
 }
 let rivalCache={day:-1};
+function taxCard(){ const T=G.tax; if(!T) return ""; const E=entOf(), c=G.cur, sah=(G.ent||"sahis")==="sahis";
+  const proj=T.yp+(c.net||0), est=yearTax(Math.max(0,proj),proj,9), m=dateOf(G.day).getMonth(), nq=[3,6,9].find(x=>x>m)||13;
+  const nextGV=nq>12?"Mart sonu (yıllık beyan)":["","","","Mart","","","Haziran","","","Eylül"][nq]+" sonu";
+  return `<h3>🧾 Vergiler <small class="mut" style="font-weight:400">${E.ic} ${E.n}</small></h3><div class="card" style="font-size:12.5px">
+   <div class="grid2">
+    <div class="kv"><small>Bu yılki vergi matrahı</small><b class="${proj>=0?"":"neg"}">${money(proj)}</b></div>
+    <div class="kv"><small>Tahmini yıllık vergi</small><b>${money(est)}</b><small class="mut"> efektif %${(effRate(Math.max(0,proj))*100).toFixed(1).replace(".",",")}</small></div>
+    <div class="kv"><small>Ödenen geçici vergi</small><b>${money(T.gv)}</b></div>
+    <div class="kv"><small>Devreden KDV</small><b>${money(T.dev)}</b></div>
+    <div class="kv"><small>Bu ay KDV (tahakkuk)</small><b>${money(Math.max(0,(c.kdvO||0)-(c.kdvI||0)-T.dev))}</b></div>
+    <div class="kv"><small>Sıradaki geçici vergi</small><b>${nextGV}</b></div>
+   </div>
+   <div style="margin-top:8px;line-height:1.55"><b>Oranlar</b><br>
+    • <b>KDV</b>: temel gıda, süt, et %1 · içecek & atıştırmalık %10 · temizlik, aktüel %20. Satıştaki KDV'den alıştaki KDV düşülür, ay sonunda fark ödenir.<br>
+    ${sah?`• <b>Gelir vergisi</b> (yıllık): ${GV_BR.map(([h,r],i)=>`%${r*100}${h<Infinity?` (${moneyK(h*G.infl)}'ye kadar)`:" (üstü)"}`).join(" · ")}<br>
+    • <b>Bağ-Kur</b>: ayda ≈ ${money(BAGKUR*G.infl)}`:`• <b>Kurumlar vergisi</b> %25 (asgari %10)`}<br>
+    • <b>Geçici vergi</b>: Mart, Haziran, Eylül sonunda birikmiş kazancın %${Math.round(E.gv*100)}'i; Mart sonunda yıllık beyanda mahsup edilir.<br>
+    • Kira sözleşmesinde %0,189 damga vergisi · Maaşlara SGK işveren payı dahil · Zarar 5 yıl devreder.</div>
+   ${T.lastY?`<div class="mut" style="margin-top:6px">Son beyan (${T.lastY.y}): kazanç ${money(T.lastY.yp)}, vergi ${money(T.lastY.tax)}, ${T.lastY.diff>=0?"ödenen "+money(T.lastY.diff):"iade "+money(-T.lastY.diff)}</div>`:""}
+   <div class="mut" style="margin-top:4px">Toplam ödenen vergi: <b>${money(T.paid)}</b></div></div>`; }
 function sideFin(){
   const c=G.cur;
   const months=[{label:"Bu ay",...c},...G.months.slice(-5).reverse()];
-  const line=(n,k,neg)=>`<tr><td>${n}</td>${months.map(m=>`<td class="${neg?"neg":""}">${money(neg?-m[k]:m[k])}</td>`).join("")}</tr>`;
+  const line=(n,k,neg)=>`<tr><td>${n}</td>${months.map(m=>`<td class="${neg?"neg":""}">${money(neg?-(m[k]||0):(m[k]||0))}</td>`).join("")}</tr>`;
   const mm=G.months[G.months.length-1];
   return pageHead("💹","Finans",`<span class="pill">${dateStr(G.day)}</span>`)+
    `<div class="pstats">${stTile("🧾","Bu ay ciro",moneyK(c.rev||0))}${stTile("📈","Bu ay net kâr",moneyK(c.net||0),(c.net||0)>=0?"pos":"neg")}
@@ -2286,9 +2398,10 @@ function sideFin(){
    <div class="card" style="padding:4px 8px;overflow-x:auto"><table style="min-width:${months.length*95+90}px">
    <tr><th></th>${months.map(m=>`<th>${m.label}</th>`).join("")}</tr>
    <tr><td>Müşteri</td>${months.map(m=>`<td>${fmt(m.cust)}</td>`).join("")}</tr>
-   ${line("Ciro","rev")}${line("Brüt kâr","gross")}${line("Kira","rent",1)}${line("Maaşlar","wage",1)}${line("Lojistik","log",1)}${line("Fire (bozulma)","fire",1)}${line("Elektrik/diğer","other",1)}
+   ${line("Ciro","rev")}${line("Brüt kâr","gross")}${line("Kira","rent",1)}${line("Maaşlar","wage",1)}${line("Lojistik","log",1)}${line("Fire (bozulma)","fire",1)}${line("Elektrik/diğer","other",1)}${line("Vergi + KDV + Bağ-Kur","tax",1)}
    <tr><td><b>Net kâr</b></td>${months.map(m=>`<td class="${m.net>=0?"pos":"neg"}"><b>${money(m.net)}</b></td>`).join("")}</tr>
    </table></div>
+   ${taxCard()}
    ${finWaterfall()}
    ${catBreakdown()}
    <div class="grid2" style="margin-top:10px">
@@ -2671,8 +2784,8 @@ function sideAch(){
 function sideBiz(){
   const lim=loanLimit();
   const aktCost=250e3*Math.sqrt(Math.max(1,G.stores.length))*G.infl, adCost=2e6*G.infl;
-  const RK=Object.keys(REGIONS), nd=RK.filter(r=>G.depots[r]).length;
-  const deps=RK.map(r=>{const n=G.stores.filter(s=>PROV[s.p].reg===r).length, dc=DEPOT_COST*G.infl, own=G.depots[r];
+  const RK=Object.keys(REGIONS), nd=RK.filter(r=>((r) in G.depots)).length;
+  const deps=RK.map(r=>{const n=G.stores.filter(s=>PROV[s.p].reg===r).length, dc=DEPOT_COST*G.infl, own=((r) in G.depots);
     return `<div class="dep ${own?"on":""}" style="--c:${REG_COL[r]}"><b>${REGIONS[r]}</b><small>${n} şube · ${PROV[REG_CENTER[r]].name}</small>
       ${own?`<span class="pill own">🏭 Kuruldu</span>`:`<button class="sm ${n?"pri":""}" data-a="depot" data-v="${r}" ${G.cash<dc?"disabled":""}>${moneyK(dc)}</button>`}</div>`;}).join("");
   const camp=(ic,n,d,until,a,cost)=>`<div class="upg ic"><span class="cic">${ic}</span><div class="n"><b>${n}</b><small>${d}</small></div>
@@ -2758,7 +2871,7 @@ function sellProp(s){ if(!s.own) return; const v=propValue(s)*0.97;
   G.cash+=v; s.own=null; s.ges=false; s.pv=0; s.dep=0;
   pushNews(`🔁 <b>${placeName(s.p,s.d)}</b> binası satıldı ve geri kiralandı: kasaya ${money(v)} girdi, aylık kira ${money(marketRent(s))}.`); }
 function startBuild(p,d,lvl){ const c=buildCost(p,d,lvl);
-  if(!G.stores.length||storeAt(p,d)||projAt(p,d)||G.cash<c||!canBranch().ok) return null;
+  if(!G.stores.length||storeAt(p,d)||projAt(p,d)||G.cash<c||!canBranch().ok||!canOpenIn(p).ok) return null;
   G.cash-=c; const pr={id:G.nextId++,p,d,lvl,start:G.day,end:G.day+buildDays(lvl),cost:c/G.infl};
   (G.proj=G.proj||[]).push(pr); G.bx={rev:0,profit:0,day:G.day}; SND.play("build");
   pushNews(`🏗️ <b>${placeName(p,d)} / ${PROV[p].name}</b> arsası alındı; ${SIZE_M2[lvl-1]} m² mağaza inşaatı başladı (${buildDays(lvl)} gün).`); return pr; }
@@ -2775,7 +2888,7 @@ const INVF={n:6};
 function sideInv(){
   const own=G.stores.filter(s=>s.own), rented=G.stores.filter(s=>!s.own), P=G.proj||[];
   const pv=own.reduce((a,s)=>a+propValue(s),0), save=own.reduce((a,s)=>a+marketRent(s)-upkeepOf(s),0);
-  const RK=Object.keys(REGIONS), nd=RK.filter(r=>G.depots[r]).length;
+  const RK=Object.keys(REGIONS), nd=RK.filter(r=>((r) in G.depots)).length;
   const projs=P.map(pr=>{ const tot=pr.end-pr.start, done=G.day-pr.start, f=clamp(done/tot,0,1);
     return `<div class="card invc"><div class="row"><span class="cic">🏗️</span><div style="flex:1;min-width:0"><b>${placeName(pr.p,pr.d)}</b> <small class="mut">${PROV[pr.p].name} · ${SIZE_M2[pr.lvl-1]} m²</small>
       <div class="mut" style="font-size:11.5px">${f<0.25?"Temel ve kaba inşaat":f<0.6?"Bina yükseliyor":f<0.9?"İç mekân ve cephe":"Son kontroller"} · ${pr.end-G.day} gün kaldı</div></div><b>%${Math.round(f*100)}</b></div>
@@ -2789,7 +2902,7 @@ function sideInv(){
       <div class="dm"><span>Değer <b>${moneyK(v)}</b></span><span class="${gain>=0?"pos":"neg"}">${gain>=0?"▲":"▼"} %${Math.abs(Math.round(gain*100))} reel</span><span title="Emlak vergisi + bakım">🧾 ${moneyK(upkeepOf(s))}/ay</span></div></div>
       ${s.ges?"":`<button class="sm" data-a="invges" data-v="${s.id}" ${G.cash<gesCost(s)?"disabled":""} title="Çatıya güneş enerjisi: elektrik ve diğer giderler −%40">☀️ ${moneyK(gesCost(s))}</button>`}
       <button class="sm" data-a="invsell" data-v="${s.id}" title="Binayı sat ve kiracı olarak kal">Sat</button></div>`; }).join("");
-  const deps=RK.map(r=>{const n=G.stores.filter(s=>PROV[s.p].reg===r).length, dc=DEPOT_COST*G.infl, on=G.depots[r];
+  const deps=RK.map(r=>{const n=G.stores.filter(s=>PROV[s.p].reg===r).length, dc=DEPOT_COST*G.infl, on=((r) in G.depots);
     return `<div class="dep ${on?"on":""}" style="--c:${REG_COL[r]}"><b>${REGIONS[r]}</b><small>${n} şube · ${PROV[REG_CENTER[r]].name}</small>
       ${on?`<span class="pill own">🏭 Kuruldu</span>`:`<button class="sm ${n?"pri":""}" data-a="depot" data-v="${r}" ${G.cash<dc?"disabled":""}>${moneyK(dc)}</button>`}</div>`;}).join("");
   const tc=TEAM_COST*G.infl, sub=t=>`<small class="mut" style="font-weight:400;text-transform:none;letter-spacing:0">${t}</small>`;
@@ -2919,8 +3032,8 @@ function showRent(p,i,back){
     const busy=!!(storeAt(p,i)||projAt(p,i)), canBuild=G.stores.length>0, bm=mode==="build"&&canBuild;
     const fits=l=>G.cash>=budgetOf(p,i,l), fitLv=[5,4,3,2,1].find(fits)||0;
     const bc=buildCost(p,i,lvl), bd=buildDays(lvl), bv=propBase(p,i,lvl)*G.infl, up=bv*PROP_UPKEEP;
-    const ok=B.ok&&!busy&&(bm?G.cash>=bc:G.cash>=bud);
-    const lock=!B.ok?`<p class="neg" style="font-size:12.5px">🔒 Yeni şube hedefleri henüz tamamlanmadı. İlerlemeyi 🏪 Şubeler sekmesinde görebilirsiniz.</p>`
+    const EX=canOpenIn(p), ok=B.ok&&EX.ok&&!busy&&(bm?G.cash>=bc:G.cash>=bud);
+    const lock=!EX.ok?`<p class="neg" style="font-size:12.5px">🔒 ${EX.why}</p>`:!B.ok?`<p class="neg" style="font-size:12.5px">🔒 Yeni şube hedefleri henüz tamamlanmadı. İlerlemeyi 🏪 Şubeler sekmesinde görebilirsiniz.</p>`
       :busy?`<p class="neg" style="font-size:12.5px">Bu yerde zaten şubeniz ya da inşaatınız var.</p>`:"";
     const body=bm?`<div class="grid2" style="margin:10px 0">
       <div class="kv"><small>Arsa bedeli</small><b>${money(bc*0.4)}</b></div>
@@ -3284,10 +3397,11 @@ function showPlaces(){
   const rows=L.slice(0,PLF.n).map(x=>{ const k=dkey(x.p,x.i), mine=storeAt(x.p,x.i);
     return `<tr class="plr" data-pl="${x.p}:${x.i}" style="cursor:pointer"><td><b>${x.D.belde?"🏘️ ":""}${esc(x.D.name)}</b><br><small class="mut">${x.D.belde?esc(PROV[x.p].districts[x.D.parent].name)+" / ":""}${PROV[x.p].name}</small></td>
       <td>${fmt(x.D.pop)}</td><td>${rivCount(k)}</td><td><b>${money(x.ri*G.infl)}</b></td><td>${money(x.ri*250*G.infl)}</td>
-      <td>${mine?`<span class="pill own">Şubeniz</span>`:`<button class="sm pri">Seç</button>`}</td></tr>`; }).join("");
+      <td>${mine?`<span class="pill own">Şubeniz</span>`:canOpenIn(x.p).ok?`<button class="sm pri">Seç</button>`:`<span class="pill" title="${esc(canOpenIn(x.p).why)}">🔒</span>`}</td></tr>`; }).join("");
   $("#modal").innerHTML=`<div class="modal-bg"><div class="modal" style="width:min(760px,98vw)">
    <h2>📋 Dükkân yeri seç<span class="spacer"></span><button class="sm" id="plx">${G.stores.length?"✕":"← Geri"}</button></h2>
    <p class="mut" style="margin-top:0;font-size:12.5px">İl, ilçe ve beldeler <b>işyeri m² kira fiyat endeksine</b> göre sıralı. Fiyatı il kira endeksi, yerin büyüklüğü (talep) ve belde indirimi belirler. Ucuz yerde kira düşük ama müşteri az; kalabalık yerde ciro yüksek ama kira ve rekabet de yüksek. <b>Müşteri potansiyeli</b> = nüfus ÷ rakip market sayısı.</p>
+   ${G.stores.length?`<p class="mut" style="font-size:12.5px">🔒 Yeni bir ile açmak için o il, şubenizin olduğu bir ile <b>komşu</b> olmalı ve bölgesinde <b>bölge deposu</b> kurulu olmalı. Kilitli yerlerde 🔒 görünür.</p>`:""}
    ${G.stores.length&&!B.ok?`<p class="neg" style="font-size:12.5px">🔒 Yeni şube şartı henüz tutmadı (🏪 Şubeler sekmesinde ilerlemeyi gör). Listeye göz atabilirsin.</p>`:""}
    <div class="row" style="flex-wrap:wrap;gap:6px"><select id="plp">${provOpts}</select>
     <select id="plt"><option value="all">İlçe + belde</option><option value="d" ${PLF.t==="d"?"selected":""}>Yalnız ilçeler</option><option value="b" ${PLF.t==="b"?"selected":""}>Yalnız beldeler</option></select>
@@ -3358,6 +3472,7 @@ function showStart(msg){
    <h3>Tabela rengi</h3><div class="row" id="sws">${COLORS.map((c,i)=>`<span class="sw ${i?"":"on"}" data-c="${c}" style="background:${c}"></span>`).join("")}</div>
    <h3>Logo <small class="mut" style="font-weight:400">(sonra İşletme → Görünüm bölümünden değiştirebilirsin)</small></h3><div id="lgwrap"></div>
    <div class="row" style="margin-top:6px"><span class="mut" style="font-size:12px">Önizleme:</span><span id="bprev"></span></div>
+   <h3>Şirket türü</h3><div class="entgrid">${Object.entries(ENT).map(([k,e])=>`<button class="entb ${k==="sahis"?"on":""} ${e.lock?"lk":""}" data-ent="${k}" ${e.lock?"disabled":""}><b>${e.ic} ${e.n}</b>${e.lock?`<span class="pill">🔒 Yakında</span>`:`<span class="pill ok">Seçildi</span>`}<small>${e.d}</small></button>`).join("")}</div>
    <div class="card" style="margin:12px 0 10px;font-size:13px">💰 Başlangıç sermayesi: <b>${money(START_CASH)}</b><br><span class="mut" style="font-size:12px">Sonraki adımlarda: sermaye paketleri → dükkân yeri (m² fiyat listesi) → kiralama → demirbaş → ürün siparişi → açılış.</span></div>
    <div class="row" style="flex-wrap:wrap"><button class="pri" id="go">Devam →</button>${hasSave?`<button id="cont">Bu cihazdaki oyuna devam et</button>`:""}</div>
    <div class="card" style="margin-top:12px">${!API_OK?`<span class="mut" style="font-size:12px">☁️ Bulut kaydı ve liderlik için oyunu sunucuyla açın (<code>python server.py</code>).</span>`
@@ -3377,7 +3492,7 @@ function showStart(msg){
     if(be){$("#bnerr").textContent=be;$("#bnerr").style.color="var(--warn)";return;}
     if(CL.token&&CL.online&&CL.rev>0&&!confirm("Bulutta kayıtlı bir oyununuz var. Yeni oyun onun üzerine yazılacak. Devam edilsin mi?")) return;
     if(hasSave&&!confirm("Bu cihazdaki oyun silinip yeni oyun başlasın mı?")) return;
-    newGame(brand,color,logo); showCapital();};
+    newGame(brand,color,logo); G.ent="sahis"; showCapital();};
   if($("#acct")) $("#acct").onclick=()=>showAuth(true);
   if($("#lout")) $("#lout").onclick=async()=>{await logout();showStart();};
   if($("#cloudc")) $("#cloudc").onclick=async()=>{const d=await cloudPull();
@@ -4011,7 +4126,7 @@ function vClock(x){ const h=todHour(), t=`${todName(h)} · ${todStr(h)}${speed==
 const TRK={list:[],last:0,pulses:[]};
 let PINPOS={}, PIN_K=1;
 function truckFrom(s){ const reg=PROV[s.p].reg;
-  if(G.depots&&G.depots[reg]){ const P=PROV[REG_CENTER[reg]]; return [P.x+P.r+7,P.y,"🏭 "+REGIONS[reg]+" deposu"]; }
+  if(G.depots&&((reg) in G.depots)){ const P=PROV[REG_CENTER[reg]]; return [P.x+P.r+7,P.y,"🏭 "+REGIONS[reg]+" deposu"]; }
   const hq=G.stores[0]; const q=PINPOS[hq.id]||[PROV[hq.p].x,PROV[hq.p].y]; return [q[0],q[1],"🏢 Merkez ("+PROV[hq.p].name+")"]; }
 function truckSpawn(s){
   if(typeof OFFLINE!=="undefined"&&OFFLINE||!G||!s) return;
@@ -4776,6 +4891,7 @@ document.addEventListener("click",e=>{
   switch(a){
     case "speed": speed=+v; break;
     case "tab": tab=v; if(isMob()) setView("panel"); break;
+    case "selp": selected=+v; tab="il"; if(isMob()) setView("panel"); break;
     case "mview": setView(v); break;
     case "mute": SND.toggle(); break;
     case "sndset": { const [k,n]=v.split(":"); SND.set(k,+n); SND.play(k==="sfx"?"coin":"tick"); break; }
@@ -4864,7 +4980,7 @@ document.addEventListener("click",e=>{
     case "invges": { const t=G.stores.find(x=>x.id===+v); if(t&&t.own&&!t.ges&&G.cash>=gesCost(t)){ G.cash-=gesCost(t); t.ges=true; SND.play("build"); pushNews(`☀️ <b>${placeName(t.p,t.d)}</b> çatısına güneş enerjisi santrali kuruldu: elektrik giderleri %40 azaldı.`); } break; }
     case "invteam": { const c=TEAM_COST*G.infl; if(!G.team&&G.cash>=c){ G.cash-=c; G.team=G.day; SND.play("kaching"); pushNews("👷 <b>Yeni mağaza proje ekibi</b> kuruldu: aynı anda 2 kurulum, daha kısa bekleme ve inşaat süreleri."); } break; }
     case "invmore": INVF.n+=10; break;
-    case "depot": { const c=DEPOT_COST*G.infl; if(G.cash>=c&&!G.depots[v]){G.cash-=c;G.depots[v]=G.day;qInc("upgrade");pushNews(`🚚 ${REGIONS[v]} bölge deposu hizmete girdi.`);checkAch();} break; }
+    case "depot": { const c=DEPOT_COST*G.infl; if(G.cash>=c&&!((v) in G.depots)){G.cash-=c;G.depots[v]=G.day;qInc("upgrade");pushNews(`🚚 ${REGIONS[v]} bölge deposu hizmete girdi.`);checkAch();} break; }
     case "scamp": { const S=activeSeason(), c=seasonCampCost(); if(S&&!S.camp&&G.cash>=c){ const D=SEASONS[S.id];
         G.cash-=c; G.cur.other+=c; G.cur.net-=c; S.camp=true; qInc("camp"); pushNews(`📣 ${D.ic} <b>${D.camp}</b> kampanyası başladı: ${D.key.map(k=>CAT[k].n).join(", ")} raflarda öne çıktı.`); } break; }
     case "akt": { const c=250e3*Math.sqrt(Math.max(1,G.stores.length))*G.infl; if(G.cash>=c){qInc("camp");G.cash-=c;G.cur.other+=c;G.cur.net-=c;G.aktUntil=G.day+2;pushNews(`🛍️ Aktüel ürünler raflarda! 3 gün boyunca kampanya.`);} break; }
