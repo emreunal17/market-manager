@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.ornek.ucharf",
+    "sha256_cert_fingerprints": ["AA:BB:...:FF  (Bubblewrap/Play Console'daki imza parmak izi)"]
+  }
+}]

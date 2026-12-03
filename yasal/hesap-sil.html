@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hesap silme – Market Menajer</title>
+<style>
+:root{--bg:#0e1620;--panel:#152230;--panel2:#1c2c3d;--line:#2a3d52;--txt:#e7eef5;--mut:#8ea3b7;--acc:#e63946;--gem:#57c7ff;--ok:#2ec27e;--bad:#ff5d5d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center}
+.c{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;max-width:440px;width:94vw;margin:20px 0}
+h1{font-size:21px;margin:0 0 8px}a{color:var(--gem)}.mut{color:var(--mut);font-size:13.5px}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 4px}
+input{width:100%;font:inherit;color:var(--txt);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px}
+button{font:inherit;border-radius:8px;padding:10px 14px;border:1px solid var(--bad);background:var(--bad);color:#fff;font-weight:700;cursor:pointer;width:100%;margin-top:16px}
+button:disabled{opacity:.5;cursor:not-allowed}
+ul{padding-left:20px;font-size:13.5px}
+.msg{margin-top:12px;font-size:14px}.msg.ok{color:var(--ok)}.msg.err{color:var(--bad)}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;margin-top:14px;color:var(--txt)}
+.chk input{width:auto;margin-top:3px}
+</style>
+</head>
+<body>
+<div class="c">
+<h1>🗑️ Market Menajer hesabını sil</h1>
+<p class="mut">Bu sayfadan Market Menajer hesabını ve hesaba bağlı tüm verileri kalıcı olarak silebilirsin. İstersen önce oyunda İşletme → Hesap &amp; bulut kaydı → <b>Verilerimi indir</b> ile bir kopya al.</p>
+<p class="mut" style="margin-bottom:4px"><b>Silinenler:</b></p>
+<ul class="mut" style="margin-top:0">
+<li>e-posta, kullanıcı adı, parola ve oyuncu profili</li>
+<li>bulut kaydı ve liderlik tablosundaki yerin</li>
+<li>elmasların, satın alınan kalıcı haklar, görev ve Sezon Kartı ilerlemesi</li>
+</ul>
+<p class="mut">Hesabını <b>Google ile</b> açtıysan parolan yoktur: oyunda İşletme → Hesap → <b>Hesabımı sil</b> ile silebilirsin.</p>
+<p class="mut"><b>Saklananlar:</b> satın alma kayıtları vergi mevzuatı gereği 10 yıl, kimliğinle ilişkisi kesilerek tutulur. Cihazındaki yerel oyun kaydı silinmez; onu oyunda "Yeni oyun" ile sıfırlayabilirsin.</p>
+<form id="f">
+<label for="n">E-posta ya da kullanıcı adı</label><input id="n" autocomplete="username" required minlength="3" maxlength="254">
+<label for="p">Parola</label><input id="p" type="password" autocomplete="current-password" required minlength="6" maxlength="128">
+<div class="chk"><input type="checkbox" id="ok" required><label for="ok" style="margin:0;color:var(--txt);font-size:13.5px">Silmenin kalıcı olduğunu, elmaslarımın ve satın aldıklarımın geri getirilemeyeceğini anlıyorum.</label></div>
+<button type="submit" id="b">Hesabımı kalıcı olarak sil</button>
+</form>
+<div class="msg" id="m" role="status"></div>
+<p class="mut" style="margin-top:18px">Parolanı unuttuysan <a href="mailto:[E-POSTA]">[E-POSTA]</a> adresine kullanıcı adınla yaz. · <a href="/gizlilik">Gizlilik</a> · <a href="/">Oyuna dön</a></p>
+</div>
+<script>
+document.getElementById("f").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const b=document.getElementById("b"), m=document.getElementById("m");
+  b.disabled=true; m.className="msg"; m.textContent="Siliniyor…";
+  try{
+    const r=await fetch("/api/account/delete",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({name:document.getElementById("n").value.trim(),password:document.getElementById("p").value})});
+    const d=await r.json().catch(()=>({}));
+    if(r.ok){ m.className="msg ok"; m.textContent="✅ Hesabın ve bağlı verilerin silindi."; document.getElementById("f").remove(); return; }
+    m.className="msg err"; m.textContent=d.error||"Silinemedi. Daha sonra tekrar dene.";
+  }catch(err){ m.className="msg err"; m.textContent="Sunucuya ulaşılamadı. İnternet bağlantını kontrol et."; }
+  b.disabled=false;
+});
+</script>
+</body></html>
