@@ -5,3 +5,5 @@ __pycache__/
 *.sqlite3*
 .env
 mobil/assetlinks.json
+state-test/
+.claude/
