@@ -102,29 +102,30 @@ th{color:var(--mut);font-weight:500}
 .kv b{font-variant-numeric:tabular-nums}
 footer{background:var(--panel);border-top:1px solid var(--line);padding:6px 14px;font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 footer b{color:var(--txt)}
-.modal.authm{width:min(420px,94vw);padding:0;overflow:hidden auto;border:1px solid #33506b;box-shadow:0 30px 80px #000b,0 0 0 1px #ffffff08 inset;background:linear-gradient(180deg,#172636,#132130)}
-.authm .ahero{position:relative;padding:26px 24px 18px;text-align:center;overflow:hidden;border-bottom:1px solid #ffffff0d}
+.modal.authm{width:min(420px,94vw);padding:0;overflow:hidden auto;scrollbar-width:none;max-height:calc(100dvh - 16px);border:1px solid #33506b;box-shadow:0 30px 80px #000b,0 0 0 1px #ffffff08 inset;background:linear-gradient(180deg,#172636,#132130)}
+.authm .ahero{position:relative;padding:18px 22px 14px;text-align:center;overflow:hidden;border-bottom:1px solid #ffffff0d}
 .authm .ahbg{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% -10%,#e6394655,transparent 60%),radial-gradient(80% 70% at 100% 0,#57c7ff33,transparent 60%),linear-gradient(160deg,#1f3247,#152230);z-index:0}
 .authm .ahbg::after{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(#000,transparent)}
 .authm .ahero>*:not(.ahbg){position:relative;z-index:1}
 .authm .axb{position:absolute!important;top:12px;right:12px;background:#0007;border-color:#ffffff22;border-radius:20px;padding:5px 12px;font-size:12.5px}
-.authm .alogo{width:58px;height:58px;border-radius:16px;box-shadow:0 8px 24px #e6394655,0 0 0 3px #ffffff14;display:block;margin:0 auto 8px}
+.authm .alogo{width:46px;height:46px;border-radius:13px;box-shadow:0 8px 24px #e6394655,0 0 0 3px #ffffff14;display:block;margin:0 auto 6px}
 .authm .abrand{font-size:11px;letter-spacing:2.2px;text-transform:uppercase;color:#ffb3b9;font-weight:700}
-.authm .ahero h2{display:block;margin:4px 0 6px;font-size:21px;font-weight:800;letter-spacing:-.2px;color:#fff}
-.authm .ahero p{margin:0 auto;max-width:320px;font-size:13px;line-height:1.45;color:#b8c8d8}
-.authm .abody{padding:18px 22px 20px}
-.authm .aseg{position:relative;display:grid;grid-template-columns:1fr 1fr;background:#0c1621;border:1px solid var(--line);border-radius:12px;padding:3px;margin-bottom:14px}
-.authm .aseg button{position:relative;z-index:1;background:none;border:0;padding:8px;font-weight:700;color:var(--mut);border-radius:9px;transition:color .2s}
+.authm .ahero h2{display:block;margin:3px 0 4px;font-size:19px;font-weight:800;letter-spacing:-.2px;color:#fff}
+.authm .ahero p{margin:0 auto;max-width:340px;font-size:12.5px;line-height:1.4;color:#b8c8d8}
+.authm .abody{padding:14px 20px 16px}
+.modal.authm::-webkit-scrollbar{display:none}
+.authm .aseg{position:relative;display:grid;grid-template-columns:1fr 1fr;background:#0c1621;border:1px solid var(--line);border-radius:12px;padding:3px;margin-bottom:10px}
+.authm .aseg button{position:relative;z-index:1;background:none;border:0;padding:7px;font-weight:700;color:var(--mut);border-radius:9px;transition:color .2s}
 .authm .aseg button.on{color:#fff}
 .authm .aseg i{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:9px;background:linear-gradient(135deg,#2a4258,#22374b);box-shadow:0 2px 8px #0006,0 0 0 1px #ffffff12 inset;transition:transform .25s cubic-bezier(.3,.7,.3,1)}
-.authm .aperk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:-2px 0 14px}
+.authm .aperk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 10px}
 .authm .aperk span{font-size:11.5px;padding:4px 9px;border-radius:20px;background:#ffffff0a;border:1px solid #ffffff12;color:#cfdbe6;white-space:nowrap}
-.authm .aor{display:flex;align-items:center;gap:10px;font-size:11.5px;color:var(--mut);margin:8px 0 12px}
+.authm .aor{display:flex;align-items:center;gap:10px;font-size:11.5px;color:var(--mut);margin:6px 0 8px}
 .authm .aor::before,.authm .aor::after{content:"";flex:1;height:1px;background:var(--line)}
-.authm form{display:flex;flex-direction:column;gap:10px}
+.authm form{display:flex;flex-direction:column;gap:8px}
 .authm .afield{position:relative;display:flex;align-items:center}
 .authm .afield .aic{position:absolute;left:13px;color:#7d93a8;pointer-events:none;transition:color .2s}
-.authm .afield input{width:100%;height:46px;padding:0 44px 0 42px;border-radius:12px;background:#0f1b27;border:1px solid #2c4258;transition:border-color .2s,box-shadow .2s,background .2s}
+.authm .afield input{width:100%;height:42px;padding:0 44px 0 42px;border-radius:12px;background:#0f1b27;border:1px solid #2c4258;transition:border-color .2s,box-shadow .2s,background .2s}
 .authm .afield input::placeholder{color:#6f8396}
 .authm .afield input:focus{outline:0;border-color:var(--gem);background:#11202e;box-shadow:0 0 0 4px #57c7ff22}
 .authm .afield:focus-within .aic{color:var(--gem)}
@@ -141,21 +142,34 @@ footer b{color:var(--txt)}
 .authm .acheck input:checked+b::after{content:"";width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
 .authm .acheck input:focus-visible+b{box-shadow:0 0 0 3px #57c7ff44}
 .authm .acheck a{color:var(--gem);text-decoration:none}.authm .acheck a:hover{text-decoration:underline}
-.authm .aerr{font-size:12.5px;min-height:16px;color:var(--bad)}
+.authm .aerr{font-size:12.5px;min-height:15px;color:var(--bad)}
 .authm .aerr.busy{color:var(--gem)}
-.authm .abtn{height:48px;border-radius:12px;font-size:15px;font-weight:800;letter-spacing:.2px;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#ff4d5a,#d62839);border:0;box-shadow:0 8px 22px #e6394655,0 1px 0 #ffffff33 inset;transition:transform .12s,box-shadow .2s,filter .2s}
+.authm .abtn{height:44px;border-radius:12px;font-size:15px;font-weight:800;letter-spacing:.2px;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#ff4d5a,#d62839);border:0;box-shadow:0 8px 22px #e6394655,0 1px 0 #ffffff33 inset;transition:transform .12s,box-shadow .2s,filter .2s}
 .authm .abtn:hover{filter:brightness(1.07);box-shadow:0 10px 28px #e6394677,0 1px 0 #ffffff33 inset}
 .authm .abtn:active{transform:translateY(1px)}
 .authm .abtn span{transition:transform .2s}.authm .abtn:hover span{transform:translateX(3px)}
-.authm .aguest{width:100%;margin-top:12px;padding:10px;border-radius:12px;background:transparent;border:1px dashed #36506a;color:#c7d5e2;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px}
+.authm .aguest{width:100%;margin-top:10px;padding:7px;border-radius:12px;background:transparent;border:1px dashed #36506a;color:#c7d5e2;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px}
 .authm .aguest:hover{background:#ffffff08;border-color:#4b6b8a}
 .authm .aguest small{font-weight:400;font-size:11px;color:var(--mut)}
 html.mob .modal.authm,html.phone .modal.authm{padding:0;width:100vw}
+@media (max-height:560px){html.mob .modal.authm,html.phone .modal.authm{width:min(800px,100vw);border-radius:16px 16px 0 0}}
 html.mob .authm .abody{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
-@media (max-height:560px){.authm .ahero{padding:12px 16px 10px;display:grid;grid-template-columns:auto 1fr;column-gap:12px;text-align:left;align-items:center}
-.authm .alogo{width:40px;height:40px;border-radius:11px;margin:0;grid-row:span 2}.authm .ahero h2{font-size:17px;margin:0}.authm .abrand{font-size:10px}
-.authm .ahero p,.authm .aperk{display:none}.authm .abody{padding:12px 16px 14px}.authm .aseg{margin-bottom:10px}.authm .afield input,.authm .abtn{height:42px}}
-html.phone .modal.authm{width:min(560px,100vw)}
+.authm .aperk2,.authm .aguest2{display:none}
+@media (max-height:700px){.authm .ahero p{display:none}.authm .alogo{width:38px;height:38px;border-radius:11px}}
+@media (max-height:640px){.authm .aperk1{display:none}.authm .ahero{padding:12px 20px 10px}}
+@media (max-height:560px){
+ .modal.authm{width:min(800px,96vw);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:stretch}
+ .authm .ahero{display:flex;flex-direction:column;justify-content:center;padding:16px 18px;border-bottom:0;border-right:1px solid #ffffff0d}
+ .authm .alogo{width:44px;height:44px}.authm .ahero h2{font-size:18px}
+ .authm .ahero p{display:block;font-size:12px}
+ .authm .aperk2{display:flex;margin:12px 0 0}.authm .aperk2 span{font-size:11px;padding:3px 8px}
+ .authm .aguest2{display:flex;margin-top:12px}.authm .abody .aguest,.authm .aperk1,.authm .apw{display:none}
+ .authm .abody{padding:12px 16px;display:flex;flex-direction:column;justify-content:center}
+ .authm .aseg{margin-bottom:8px}.authm .aseg button{padding:6px}.authm .aor{margin:4px 0 6px}
+ .authm form{gap:6px}.authm .afield input,.authm .abtn{height:38px}.authm .acheck{font-size:11.5px;line-height:1.35}
+ .authm .axb{top:8px;right:8px}
+}
+
 .modal-bg{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;z-index:50}
 .modal{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;width:min(560px,94vw);max-height:90vh;overflow:auto}
 .modal h2{display:flex;align-items:center;gap:8px}
@@ -1120,7 +1134,7 @@ const dkey = (p,d)=>p+"-"+d;
 
 /* ========== DURUM ========== */
 let G = null;
-const APP_VER = "2.16";
+const APP_VER = "2.16.1";
 /* ========== SES VE MÜZİK (v2.1) ==========
    Tüm sesler Web Audio ile tarayıcıda üretilir (ses dosyası yok). Oyunun rastgele sayı üretecine (rnd) DOKUNMAZ:
    ses Math.random kullanır, böylece simülasyon sonuçları sesten etkilenmez. Ayarlar cihaza özeldir (ucharf_audio). */
@@ -4238,10 +4252,12 @@ function showAuth(fromStart,done){
        <div class="abrand">Market Menajer</div>
        <h2>${reg?"Zincirini kurmaya başla":"Tekrar hoş geldin"}</h2>
        <p>${reg?"Hesap aç, oyunun buluta kaydedilsin; her cihazdan kaldığın yerden devam et.":"E-posta (ya da eski kullanıcı adın) ve parolanla giriş yap."}</p>
+       ${reg?`<div class="aperk aperk2"><span>☁️ Bulut kayıt</span><span>🏆 Liderlik tablosu</span><span>💎 Sermaye paketleri</span></div>`:""}
+       ${guest?`<button type="button" class="aguest aguest2">Hesapsız dene<small>İlerleme yalnızca bu cihazda kalır, satın alma yapılamaz</small></button>`:""}
      </div>
      <div class="abody">
       <div class="aseg" role="tablist"><button type="button" class="${reg?"on":""}" data-m="reg">Kayıt ol</button><button type="button" class="${reg?"":"on"}" data-m="login">Giriş yap</button><i style="transform:translateX(${reg?0:100}%)"></i></div>
-      ${reg?`<div class="aperk"><span>☁️ Bulut kayıt</span><span>🏆 Liderlik tablosu</span><span>💎 Sermaye paketleri</span></div>`:""}
+      ${reg?`<div class="aperk aperk1"><span>☁️ Bulut kayıt</span><span>🏆 Liderlik tablosu</span><span>💎 Sermaye paketleri</span></div>`:""}
       <div id="gbox" style="display:flex;flex-direction:column;align-items:center;margin:4px 0"></div>
       <div id="gor" class="aor" style="display:none"><span>veya e-posta ile</span></div>
       <form id="acf" autocomplete="on">
@@ -4266,7 +4282,7 @@ function showAuth(fromStart,done){
     if(reg) $("#acp").oninput=()=>{ const v=$("#acp").value; let k=v.length<6?(v?1:0):1+(v.length>=10)+(/[0-9]/.test(v)&&/[a-zA-ZçğıöşüÇĞİÖŞÜ]/.test(v)||/[^\w]/.test(v)?1:0);
       const cols=["#ff5d5d","#f5a524","#2ec27e"], names=["Çok kısa","Zayıf","Orta","Güçlü"];
       $$m(".apw i").forEach((x,i)=>x.style.background=i<k?cols[k-1]:""); $("#apwt").textContent=v?(v.length<6?names[0]:names[k]):"Parola gücü"; };
-    if($("#acguest")) $("#acguest").onclick=e=>{e.preventDefault(); localStorage.setItem(GUEST_KEY,"1"); showStart();};
+    $$m(".aguest").forEach(b=>b.onclick=e=>{e.preventDefault(); localStorage.setItem(GUEST_KEY,"1"); showStart();});
     const busy=t=>{ err.textContent=t; err.classList.add("busy"); };
     $("#acf").onsubmit=async e=>{ e.preventDefault();
       const id=$("#acn").value.trim(), password=$("#acp").value, accept=$("#acok").checked;
