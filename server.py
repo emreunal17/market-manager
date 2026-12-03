@@ -16,6 +16,7 @@ Yalnızca Python standart kütüphanesi kullanır (ek kurulum yok).
              python server.py --payments sandbox   (TEST ödeme sayfası; gerçek para alınmaz)
              python server.py --store-sandbox      (TEST Google Play/App Store satın alması; gerçek para alınmaz)
 Ortam değişkenleri: PORT, UCHARF_STATE_DIR (veritabanı klasörü), UCHARF_PAYMENTS (off|sandbox|iyzico)
+  Test hesabı: UCHARF_TEST_USER + UCHARF_TEST_PASS → her açılışta bu hesap hazırlanır, oturumu güncellemelerde düşmez.
   Google ile giriş: GOOGLE_CLIENT_ID (Google Cloud → OAuth istemci kimliği, Web uygulaması); boşsa düğme gizlenir.
              --google-sandbox / UCHARF_GOOGLE_SANDBOX=1: TEST Google girişi ("test:e-posta"), yayında kullanmayın.
   iyzico için: IYZICO_API_KEY, IYZICO_SECRET_KEY, IYZICO_MODE (live|boş=sandbox), UCHARF_PUBLIC_URL (https://…)
@@ -61,7 +62,7 @@ PW_MIN, PW_MAX = 6, 128
 TOKEN_TTL = 60 * 60 * 24 * 30              # 30 gün
 PBKDF2_ITER = 200_000
 SAVE_VERSIONS = {1, 2, 3}                  # istemcinin kabul edilen kayıt sürümleri
-VERSION = "2.17.1"
+VERSION = "2.18.0"
 EMAIL_RE = re.compile(r"^[^@\s]{1,64}@[^@\s]+\.[^@\s]{2,}$")
 AVATARS = 24                               # istemcideki AVATARS listesinin uzunluğu
 CLIENTLOG_MAX = 1_000_000                  # istemci hata kaydı dosyası üst sınırı (bayt), aşınca .1'e döner
@@ -108,6 +109,32 @@ class Store:
         CREATE UNIQUE INDEX IF NOT EXISTS users_email ON users(email) WHERE email IS NOT NULL;
         CREATE UNIQUE INDEX IF NOT EXISTS users_gsub ON users(google_sub) WHERE google_sub IS NOT NULL;""")
         self.db.commit()
+        self.tester = None                  # (uid, name, anahtar): yeniden başlatmalarda silinmeyen test hesabı
+
+    # ---- test hesabı (v2.18)
+    def ensure_tester(self, name, pw):
+        """UCHARF_TEST_USER / UCHARF_TEST_PASS ile tanımlanan hesabı her açılışta hazırlar (yoksa açar,
+        varsa parolasını ortam değişkenindeki parolayla eşitler). Bu hesabın oturum anahtarı veritabanına değil
+        parolaya bağlı imzaya dayanır; böylece ücretsiz planda veritabanı sıfırlansa bile oturum açık kalır."""
+        salt = secrets.token_bytes(16)
+        h = self._hash(pw, salt)
+        prof = json.dumps({"avatar": 0, "city": 34})
+        with self.lock:
+            row = self.db.execute("SELECT id FROM users WHERE name=?", (name,)).fetchone()
+            if row:
+                uid = row["id"]
+                self.db.execute("UPDATE users SET salt=?,hash=?,pwset=1,profile=COALESCE(profile,?) WHERE id=?",
+                                (salt, h, prof, uid))
+            else:
+                uid = self.db.execute("INSERT INTO users(name,salt,hash,created,profile,pwset) VALUES(?,?,?,?,?,1)",
+                                      (name, salt, h, time(), prof)).lastrowid
+            self.db.commit()
+        key = hashlib.sha256(("mm-test-session|" + name + "|" + pw).encode("utf-8")).digest()
+        self.tester = (uid, name, key)
+        return uid
+
+    def _tester_token(self):
+        return "t1." + hmac.new(self.tester[2], self.tester[1].encode("utf-8"), hashlib.sha256).hexdigest()
 
     # ---- hesap
     @staticmethod
@@ -180,6 +207,8 @@ class Store:
                 return False
 
     def new_session(self, uid):
+        if self.tester and uid == self.tester[0]:
+            return self._tester_token()
         token = secrets.token_urlsafe(32)
         with self.lock:
             self.db.execute("DELETE FROM sessions WHERE expires<?", (time(),))
@@ -191,6 +220,11 @@ class Store:
     def user_for(self, token):
         if not token:
             return None
+        if token.startswith("t1."):
+            if not self.tester or not hmac.compare_digest(token, self._tester_token()):
+                return None
+            with self.lock:
+                return self.db.execute("SELECT id,name,pwset FROM users WHERE id=?", (self.tester[0],)).fetchone()
         with self.lock:
             return self.db.execute(
                 "SELECT u.id,u.name,u.pwset FROM sessions s JOIN users u ON u.id=s.user_id "
@@ -656,6 +690,13 @@ def make_server(host, port, state_dir, payments="off", config=None, store_sandbo
     srv.log_path, srv.log_lock = state_dir / "client-errors.log", RLock()
     srv.google_id = str(cfg.get("GOOGLE_CLIENT_ID", "") or "").strip()
     srv.google_sandbox = bool(google_sandbox)
+    tu, tp = str(cfg.get("UCHARF_TEST_USER", "") or "").strip(), str(cfg.get("UCHARF_TEST_PASS", "") or "")
+    if tu or tp:
+        if USER_RE.match(tu) and PW_MIN <= len(tp) <= PW_MAX:
+            srv.store.ensure_tester(tu, tp)
+            print(f"Test hesabı hazır: {tu} (oturumu yeniden başlatmalarda korunur)")
+        else:
+            print("UYARI: UCHARF_TEST_USER/UCHARF_TEST_PASS geçersiz (ad 3-20 harf/rakam, parola en az 6 karakter); test hesabı açılmadı.")
     return srv
 
 

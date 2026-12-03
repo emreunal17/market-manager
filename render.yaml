@@ -15,6 +15,10 @@ services:
         value: "3.12.7"
       - key: UCHARF_PAYMENTS
         value: "off"
+      - key: UCHARF_TEST_USER
+        sync: false          # isteğe bağlı: test hesabı adı (Render panelinden girin)
+      - key: UCHARF_TEST_PASS
+        sync: false          # isteğe bağlı: test hesabı parolası (Render panelinden girin, koda yazmayın)
       - key: GOOGLE_CLIENT_ID
         sync: false          # isteğe bağlı: Google ile giriş için Render panelinden girin
     # Kalıcı veri için: plan: starter yapın ve şunları ekleyin:
