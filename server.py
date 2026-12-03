@@ -52,13 +52,16 @@ STATIC = {"/": ("index.html", "text/html; charset=utf-8"),
           "/gizlilik": ("yasal/gizlilik.html", "text/html; charset=utf-8"),
           "/kosullar": ("yasal/kosullar.html", "text/html; charset=utf-8"),
           "/hesap-sil": ("yasal/hesap-sil.html", "text/html; charset=utf-8")}
+# Oyunun eski adresi (Market Menajer) → yeni adres. /api/health hariç her istek kalıcı olarak yönlendirilir.
+OLD_HOSTS = {"market-menajer.onrender.com"}
+NEW_ORIGIN = os.environ.get("UCHARF_NEW_ORIGIN", "https://market-manager-62ql.onrender.com").rstrip("/")
 MAX_BODY = 2_000_000                       # kayıt boyutu üst sınırı (bayt)
 USER_RE = re.compile(r"^[A-Za-z0-9ÇĞİÖŞÜçğıöşü_.\-]{3,20}$")
 PW_MIN, PW_MAX = 6, 128
 TOKEN_TTL = 60 * 60 * 24 * 30              # 30 gün
 PBKDF2_ITER = 200_000
 SAVE_VERSIONS = {1, 2, 3}                  # istemcinin kabul edilen kayıt sürümleri
-VERSION = "2.17.0"
+VERSION = "2.17.1"
 EMAIL_RE = re.compile(r"^[^@\s]{1,64}@[^@\s]+\.[^@\s]{2,}$")
 AVATARS = 24                               # istemcideki AVATARS listesinin uzunluğu
 CLIENTLOG_MAX = 1_000_000                  # istemci hata kaydı dosyası üst sınırı (bayt), aşınca .1'e döner
@@ -344,8 +347,22 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, fmt, *args):     # parola/anahtar içermeyen kısa log
         print("%s %s" % (self._ip(), fmt % args))
 
+    def _moved(self, code):
+        """Eski alan adından gelen isteği yeni adrese yönlendirir; yönlendirdiyse True."""
+        host = (self.headers.get("Host") or "").split(":")[0].strip().lower()
+        if host not in OLD_HOSTS or urlsplit(self.path).path == "/api/health":
+            return False
+        self.send_response(code)
+        self.send_header("Location", NEW_ORIGIN + self.path)
+        self.send_header("Content-Length", "0")
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        return True
+
     # ---- yönlendirme
     def do_GET(self):
+        if self._moved(301):
+            return
         path = urlsplit(self.path).path
         if path in STATIC:
             fname, ctype = STATIC[path]
@@ -423,6 +440,8 @@ class Handler(BaseHTTPRequestHandler):
         self._html(200, SANDBOX_PAGE.format(name=escape(o["product"]), amount=escape(o["amount"]), body=body))
 
     def do_POST(self):
+        if self._moved(308):
+            return
         path = urlsplit(self.path).path
         eco = self.server.eco
         try:
