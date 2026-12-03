@@ -1276,7 +1276,7 @@ const dkey = (p,d)=>p+"-"+d;
 
 /* ========== DURUM ========== */
 let G = null;
-const APP_VER = "2.19.0";
+const APP_VER = "2.20.0";
 /* ========== SES VE MÜZİK (v2.1) ==========
    Tüm sesler Web Audio ile tarayıcıda üretilir (ses dosyası yok). Oyunun rastgele sayı üretecine (rnd) DOKUNMAZ:
    ses Math.random kullanır, böylece simülasyon sonuçları sesten etkilenmez. Ayarlar cihaza özeldir (ucharf_audio). */
@@ -3441,7 +3441,9 @@ function vUpdate(s,L,dt){
       for(const kk of keys){r-=CAT[kk].share;if(r<=0){k=kk;break;}}
       if(seen.has(k))continue; seen.add(k); pts.push(...shelfPath(L.sh[k])); }
     SND.play("door");
-    V.agents.push({x:95,y:585,pts,wait:0,st:"shop",shirt:SHIRTS[Math.floor(rnd()*SHIRTS.length)],items:0,pl:0,bub:null,bubT:0,serve:0});
+    const ag=rnd(), age=ag<0.1?"kid":ag<0.27?"old":"adult";   // v2.20: çocuk / yaşlı / yetişkin
+    V.agents.push({x:95,y:585,pts,wait:0,st:"shop",shirt:SHIRTS[Math.floor(rnd()*SHIRTS.length)],items:0,pl:0,bub:null,bubT:0,serve:0,
+      age,sp:age==="kid"?96:age==="old"?60:76+rnd()*16});
   }
   if(V.spawn>1) V.spawn=1;
   // kapanan kasanın kuyruğunu açık kasalara dağıt
@@ -3457,17 +3459,17 @@ function vUpdate(s,L,dt){
         (V.queues[k.i]=V.queues[k.i]||[]).push(a); a.st="queue"; a.k=k.i; continue;
       }
       const p=a.pts[0];
-      if(moveTo(a,p[0],p[1],dt)){ a.pts.shift();
+      if(moveTo(a,p[0],p[1],dt,a.sp||85)){ a.pts.shift();
         if(p[2]&&s.cats[p[2]]){ a.wait=0.7+rnd()*0.6;
           if(s.cats[p[2]].stock<8){a.bub="😞";a.bubT=1.6;a.miss=(a.miss||0)+1;}
           else {a.items++; if(rnd()<plShare(p[2])) a.pl++;} } }
     } else if(a.st==="queue"){
       const q=V.queues[a.k]||[], idx=q.indexOf(a), k=L.ks[a.k];
       if(!k||idx<0){a.st="shop";a.pts=[];continue;}
-      const there=moveTo(a,idx<=6?k.x:k.x-(idx-6)*15,424-Math.min(idx,6)*15,dt);
+      const there=moveTo(a,idx<=6?k.x:k.x-(idx-6)*15,424-Math.min(idx,6)*15,dt,a.sp||85);
       if(!(idx===0&&there)) a.qt=(a.qt||0)+dt;
       if(idx===0&&there){ a.serve+=dt;
-        if(a.serve>=SERVE_T*(tired?1.6:1)*(a.items?1:0.5)){ q.shift(); V.served++; (V.servedK=V.servedK||{})[a.k]=(V.servedK[a.k]||0)+1; SND.play(V.served%6?"scan":"coin"); a.st="leave";
+        if(a.serve>=SERVE_T*(tired?1.6:1)*(a.items?1:0.5)){ q.shift(); V.served++; (V.servedK=V.servedK||{})[a.k]=(V.servedK[a.k]||0)+1; SND.play(V.served%6?"scan":"coin"); a.st="leave"; if(a.items) a.bagd=1;
           const lx=k.x+Math.max(26,38*kasaSc(L)); a.pts=[[lx,468],[lx,505],[838,540],[838,590]]; if(idx===0&&q.length>7){a.bub="😤";a.bubT=1.2;} } }
       else if(idx>=6&&a.bubT<=0&&rnd()<dt*0.15){a.bub="⏳";a.bubT=1.4;}
     }
@@ -3759,7 +3761,11 @@ function vShelfImg(s,h){
 function vTraits(a,seed){ if(a.skin) return;
   const r=seed!=null?(i=>hsh(seed,i)):(()=>rnd());
   a.skin=SKIN[Math.floor(r(1)*SKIN.length)]; a.hair=HAIR[Math.floor(r(2)*HAIR.length)];
-  a.scarf=r(3)<0.22?SCARF[Math.floor(r(4)*SCARF.length)]:null; a.cart=r(5)<0.3; a.dir=-Math.PI/2; a.ph=0; }
+  a.scarf=r(3)<0.22?SCARF[Math.floor(r(4)*SCARF.length)]:null; a.cart=r(5)<0.3; a.dir=-Math.PI/2; a.ph=0;
+  if(a.age==="old"){ a.hair=["#c9c2b8","#e9ecef","#adb5bd"][Math.floor(r(6)*3)]; a.cart=r(5)<0.5; }
+  if(a.age==="kid"){ a.cart=false; a.scarf=null; }
+  a.hat=!a.scarf&&r(7)<0.16?["#1c7ed6","#e03131","#212529","#f08c00","#2f9e44"][Math.floor(r(8)*5)]:null;
+  a.stripe=r(9)<0.28?(r(10)<0.5?"#ffffff":"#1d2733"):null; a.sbag=a.age!=="kid"&&r(11)<0.2?["#6b4423","#212529","#9c36b5"][Math.floor(r(12)*3)]:null; }
 function vStep(a,now){
   if(a.lx==null){a.lx=a.x;a.ly=a.y;return;}
   const dx=a.x-a.lx, dy=a.y-a.ly, d=Math.hypot(dx,dy);
@@ -3770,7 +3776,7 @@ function vStep(a,now){
 function vPerson(x,a,o={}){
   const cx=a.x, cy=a.y, sw=Math.sin(a.ph||0)*(a.mv||0);
   x.fillStyle="rgba(0,0,0,.22)"; x.beginPath(); x.ellipse(cx+2.5,cy+3.5,10,7,0,0,7); x.fill();
-  x.save(); x.translate(cx,cy); x.rotate((a.dir??-Math.PI/2)+Math.PI/2); x.scale(1.3,1.3);
+  x.save(); x.translate(cx,cy); x.rotate((a.dir??-Math.PI/2)+Math.PI/2); { const k=a.age==="kid"?0.98:1.3; x.scale(k,k); }
   if((a.mv||0)>0.05){ const fs=Math.sin(a.ph||0)*4.2; x.fillStyle="#2b2f36";              // v2.19: adım atan ayaklar
     x.beginPath(); x.ellipse(-3.3,-fs,1.9,2.8,0,0,7); x.fill(); x.beginPath(); x.ellipse(3.3,fs,1.9,2.8,0,0,7); x.fill(); }
   if(o.cart){                                                       // alışveriş arabası önde
@@ -3784,16 +3790,22 @@ function vPerson(x,a,o={}){
   x.fillStyle=shade(shirt,-0.15); x.beginPath(); x.ellipse(-7.6,o.cart?-4:ay,2.6,4.4,0,0,7); x.fill(); x.beginPath(); x.ellipse(7.6,o.cart?-4:-ay,2.6,4.4,0,0,7); x.fill();
   x.fillStyle=a.skin||"#f1c8a0"; x.beginPath(); x.arc(-7.8,(o.cart?-8:ay-3.8),1.8,0,7); x.fill(); x.beginPath(); x.arc(7.8,(o.cart?-8:-ay-3.8),1.8,0,7); x.fill();
   // sepet (araba yoksa)
-  if(!o.cart&&o.items){ x.fillStyle=o.pl?G.color:"#d62828"; rr(x,8.5,-ay-1,6,6,1.5); x.fill(); x.strokeStyle="rgba(255,255,255,.6)"; x.lineWidth=.7; x.strokeRect(9.5,-ay,4,4); }
+  if(a.bagd&&!o.cart){ x.fillStyle="#fff"; rr(x,8.2,-ay-2,7,8,1.5); x.fill(); x.fillStyle=G.color; x.fillRect(8.2,-ay+1.5,7,2); x.strokeStyle="rgba(0,0,0,.3)"; x.lineWidth=.6; rr(x,8.2,-ay-2,7,8,1.5); x.stroke(); }   // v2.20: markalı poşet
+  else if(!o.cart&&o.items){ x.fillStyle=o.pl?G.color:"#d62828"; rr(x,8.5,-ay-1,6,6,1.5); x.fill(); x.strokeStyle="rgba(255,255,255,.6)"; x.lineWidth=.7; x.strokeRect(9.5,-ay,4,4); }
+  if(o.cart&&a.bagd){ x.fillStyle="#fff"; rr(x,-5.5,-23,11,7,1.5); x.fill(); x.fillStyle=G.color; x.fillRect(-5.5,-20.5,11,1.8); }
   // gövde (omuzlar)
   x.fillStyle=lgrad(x,-9,-5,9,5,[[0,shade(shirt,0.18)],[1,shade(shirt,-0.22)]]); x.beginPath(); x.ellipse(0,0.5,8.8,5.4,0,0,7); x.fill();
   x.strokeStyle="rgba(0,0,0,.45)"; x.lineWidth=1; x.stroke();
+  if(a.stripe&&!o.staff){ x.save(); x.beginPath(); x.ellipse(0,0.5,8.8,5.4,0,0,7); x.clip(); x.fillStyle=a.stripe; x.globalAlpha=.45; for(let yy=-5;yy<6;yy+=2.6) x.fillRect(-9,yy,18,1.1); x.restore(); }   // v2.20: çizgili tişört
+  if(a.sbag&&!o.staff){ x.strokeStyle=shade(a.sbag,0.3); x.lineWidth=1; x.beginPath(); x.moveTo(-6,-3.5); x.lineTo(5.5,4); x.stroke(); x.fillStyle=a.sbag; rr(x,-11.5,1,5.5,6,1.4); x.fill(); }   // omuz çantası
   x.fillStyle="rgba(255,255,255,.16)"; x.beginPath(); x.ellipse(-2,-1.2,5,2,0,0,7); x.fill();      // omuz parlaması
   if(o.staff){ x.fillStyle="rgba(255,255,255,.85)"; x.fillRect(-8,1.2,16,1.6); x.fillStyle="#ffd43b"; x.fillRect(-8,3,16,1.1); }
   // baş: üstten saç/başörtüsü, yüz yönüne doğru ten
   x.fillStyle=a.scarf||a.hair||"#2b1d14"; x.beginPath(); x.arc(0,-0.6,a.scarf?5:4.5,0,7); x.fill();
   x.fillStyle=a.skin||"#f1c8a0"; x.beginPath(); x.ellipse(0,-3.3,a.scarf?2.3:2.9,1.9,0,0,7); x.fill();
-  x.fillStyle="rgba(255,255,255,.18)"; x.beginPath(); x.arc(-1.4,-1,1.6,0,7); x.fill();
+  if(a.hat&&!o.staff){ x.fillStyle=shade(a.hat,-0.2); x.beginPath(); x.ellipse(0,-4.6,3.6,2,0,0,7); x.fill();   // v2.20: şapka (siperlik yüz yönünde)
+    x.fillStyle=a.hat; x.beginPath(); x.arc(0,-0.4,4.7,0,7); x.fill(); x.fillStyle="rgba(255,255,255,.25)"; x.beginPath(); x.arc(-1.3,-1.4,1.7,0,7); x.fill(); }
+  else { x.fillStyle="rgba(255,255,255,.18)"; x.beginPath(); x.arc(-1.4,-1,1.6,0,7); x.fill(); }
   x.restore();
 }
 function vLabel(x,cx,cy,txt,bg){
@@ -3861,6 +3873,10 @@ function vDraw(s,L){
       for(let i=-6;i<34;i+=6) x.fillRect(k.x-29+i+off,k.y-6,2,12);
       for(let i=0;i<3;i++){ x.fillStyle=["#e03131","#f08c00","#2f9e44"][(i+k.i)%3]; x.fillRect(k.x-26+((now/45+i*11)%28),k.y-3,5,6); } x.restore();
       if(Math.sin(now/90+k.i)>0){ x.strokeStyle="rgba(255,40,40,.9)"; x.lineWidth=1.2; x.beginPath(); x.moveTo(k.x+6,k.y); x.lineTo(k.x+14,k.y); x.stroke(); } }
+    if(busy&&q[0].items){ const pr=Math.min(1,q[0].serve/SERVE_T), n=Math.ceil(pr*6);   // v2.20: poşetleme
+      x.fillStyle="#fff"; rr(x,k.x+18.5,k.y-7.5,10,15,2); x.fill(); x.strokeStyle="rgba(0,0,0,.25)"; x.lineWidth=.6; x.stroke();
+      for(let i=0;i<n;i++){ x.fillStyle=i<q[0].pl*2?G.color:["#e03131","#f08c00","#2f9e44","#1971c2","#e9c46a","#7048e8"][(i+k.i)%6]; rr(x,k.x+19.8+(i%2)*4.4,k.y+3.5-Math.floor(i/2)*4.6,3.8,3.8,0.8); x.fill(); }
+      x.fillStyle=G.color; x.fillRect(k.x+18.5,k.y+5.5,10,2); }
     x.fillStyle=k.open?(busy?"#8ce99a":"#74c0fc"):"#495057"; rr(x,k.x+6,k.y+13,12,6,1); x.fill();
     // şerit lambası
     x.fillStyle=k.open?"#2f9e44":"#c92a2a"; x.beginPath(); x.arc(k.x-38,k.y-16,6.5,0,7); x.fill();
@@ -3880,6 +3896,7 @@ function vDraw(s,L){
   const pk=V.pick; if(pk){ const r=11+Math.sin(now/220)*1.5; x.save(); x.strokeStyle="#ffd43b"; x.lineWidth=2.5/Math.sqrt(cam.z); x.shadowColor="#ffd43b"; x.shadowBlur=8;
     x.beginPath(); x.ellipse(pk.x,pk.y+3,r,r*0.62,0,0,7); x.stroke(); x.restore(); }
   list.sort((p,q)=>p.y-q.y).forEach(p=>p.f());
+  x.drawImage(vLampFix(),0,0,900,600);   // v2.20: tavan lambaları
   // reyon tabelaları (tavandan asılı, insanların üstünde)
   for(const h of Object.values(L.sh)){
     const c=CAT[h.k], cs=s.cats[h.k], col=CAT_COL[h.k], txt=`${c.ic} ${c.n}`; x.font="bold 10.5px system-ui"; const w=x.measureText(txt).width+18, sx=h.x+h.w/2-w/2, sy=h.y-19;
@@ -3925,6 +3942,17 @@ function todLook(h){ let i=0; while(i<TOD_K.length-2&&h>TOD_K[i+1][0]) i++;
   const a=TOD_K[i], b=TOD_K[i+1], t=clamp((h-a[0])/(b[0]-a[0]),0,1), l=(p,q)=>p+(q-p)*t, lc=(p,q)=>p.map((v,j)=>l(v,q[j]));
   return {out:lc(a[1],b[1]),inn:lc(a[2],b[2]),lamp:l(a[3],b[3]),sun:l(a[4],b[4]),skew:l(a[5],b[5])}; }
 const rgba=c=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${c[3].toFixed(3)})`;
+function vLampFix(){   // v2.20: asma lineer armatürler (kuşbakışı, yarı saydam), gece açık ışıklı
+  const dark=vDark(), on=dark||todLook(todHour()).lamp>0.4, key=[on?1:0,VDPR()].join("|"); if(V.lfKey===key) return V.lf;
+  const [c,x]=mkCv(900,600);
+  for(let i=0;i<6;i++) for(let j=0;j<4;j++){ const lx=105+i*138, ly=95+j*118;
+    x.fillStyle="rgba(0,0,0,.16)"; rr(x,lx-17,ly+3,36,7,3.5); x.fill();                          // gölge
+    x.strokeStyle="rgba(60,70,80,.35)"; x.lineWidth=.8; x.beginPath(); x.moveTo(lx-12,ly-1); x.lineTo(lx-12,ly-6); x.moveTo(lx+12,ly-1); x.lineTo(lx+12,ly-6); x.stroke();   // askı telleri
+    x.fillStyle=lgrad(x,0,ly-3,0,ly+3,[[0,"#f1f3f5"],[1,"#adb5bd"]]); x.globalAlpha=.9; rr(x,lx-18,ly-3,36,6,3); x.fill();
+    x.fillStyle=on?"#fff3c4":"#e9ecef"; rr(x,lx-15,ly-1.2,30,2.4,1.2); x.fill(); x.globalAlpha=1;
+    if(on){ const g=x.createRadialGradient(lx,ly,1,lx,ly,22); g.addColorStop(0,"rgba(255,236,170,.45)"); g.addColorStop(1,"rgba(255,236,170,0)"); x.fillStyle=g; x.fillRect(lx-22,ly-22,44,44); } }
+  V.lf=c; V.lfKey=key; return c;
+}
 function vLamps(){ // gece tavan lambalarının sıcak parıltısı (önbellekli)
   if(V.lpKey===VDPR()) return V.lp;
   const [c,x]=mkCv(900,600); x.globalCompositeOperation="lighter";
