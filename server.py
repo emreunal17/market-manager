@@ -48,6 +48,7 @@ STATIC = {"/": ("index.html", "text/html; charset=utf-8"),
           "/icons/icon-512.png": ("icons/icon-512.png", "image/png"),
           "/icons/maskable-512.png": ("icons/maskable-512.png", "image/png"),
           "/icons/apple-touch-icon.png": ("icons/apple-touch-icon.png", "image/png"),
+          "/icons/logo.webp": ("icons/logo.webp", "image/webp"),
           "/gizlilik": ("yasal/gizlilik.html", "text/html; charset=utf-8"),
           "/kosullar": ("yasal/kosullar.html", "text/html; charset=utf-8"),
           "/hesap-sil": ("yasal/hesap-sil.html", "text/html; charset=utf-8")}
@@ -57,7 +58,7 @@ PW_MIN, PW_MAX = 6, 128
 TOKEN_TTL = 60 * 60 * 24 * 30              # 30 gün
 PBKDF2_ITER = 200_000
 SAVE_VERSIONS = {1, 2, 3}                  # istemcinin kabul edilen kayıt sürümleri
-VERSION = "2.16.2"
+VERSION = "2.16.3"
 EMAIL_RE = re.compile(r"^[^@\s]{1,64}@[^@\s]+\.[^@\s]{2,}$")
 AVATARS = 24                               # istemcideki AVATARS listesinin uzunluğu
 CLIENTLOG_MAX = 1_000_000                  # istemci hata kaydı dosyası üst sınırı (bayt), aşınca .1'e döner
