@@ -477,6 +477,12 @@ canvas#chart.fchart{height:190px;touch-action:pan-y;cursor:crosshair}
 .wfs g[data-a]:hover rect:last-of-type{opacity:1}
 /* v2.10 harita iğneleri + ısı haritası */
 #map .pin{cursor:pointer}
+#map .pinh{opacity:0;transform-box:fill-box;transform-origin:center;animation:pinh 2.8s ease-out infinite}
+@keyframes pinh{0%{opacity:.75;transform:scale(.5)}100%{opacity:0;transform:scale(2.2)}}
+#map .pin.gold .pinh{stroke:#ffd43b}
+#map .rdot text{fill:#dbe7f2;font-weight:800;paint-order:stroke;stroke:#0c2033;stroke-width:2px;font-family:system-ui,sans-serif;pointer-events:none}
+#map .rdot{cursor:help}
+@media (prefers-reduced-motion:reduce){#map .pinh{animation:none}}
 #map .troute{fill:none;stroke:#ffd43b;stroke-width:1.4;stroke-dasharray:4 4;vector-effect:non-scaling-stroke;pointer-events:none}
 #map .trk{pointer-events:none}
 #map .trkt{font-size:5px;font-weight:900;text-anchor:middle;font-family:system-ui,sans-serif;letter-spacing:-.2px}
@@ -1276,7 +1282,7 @@ const dkey = (p,d)=>p+"-"+d;
 
 /* ========== DURUM ========== */
 let G = null;
-const APP_VER = "2.20.0";
+const APP_VER = "2.21.0";
 /* ========== SES VE MÜZİK (v2.1) ==========
    Tüm sesler Web Audio ile tarayıcıda üretilir (ses dosyası yok). Oyunun rastgele sayı üretecine (rnd) DOKUNMAZ:
    ses Math.random kullanır, böylece simülasyon sonuçları sesten etkilenmez. Ayarlar cihaza özeldir (ucharf_audio). */
@@ -1997,7 +2003,7 @@ function buildMap(){
     h+=`<path class="prov" data-p="${p}" d="${TRGEO[p]}" fill="${REG_COL[P.reg]}"/>`;}
   h+=`</g>${mapDecorFront()}<path id="regb" d="${TRREGB}"/><g id="regl">${Object.entries(TRREGL).map(([r,[x,y]])=>`<text class="rlbl" x="${x}" y="${y}">${REGIONS[r].toLocaleUpperCase("tr-TR")}</text>`).join("")}</g>
   <path id="selp" d=""/><g id="depots"></g><g id="labels"></g>
-  <g id="trucks"></g><g id="pins"></g>`;
+  <g id="rdots"></g><g id="trucks"></g><g id="pins"></g>`;
   svg.innerHTML=h;
   for(const reg in REGIONS){const ps=PLATES.filter(p=>PROV[p].reg===reg);const top=ps.sort((a,b)=>PROV[b].pop-PROV[a].pop)[0];REG_CENTER[reg]=top;}
   svg.addEventListener("click",e=>{ if(Date.now()<MZ.noClick||e.target.closest(".pin")) return;
@@ -2077,7 +2083,7 @@ function updateMap(){
   $("#legend").innerHTML=ht?`🔥 ${heatK==="fir"?"Fırsat: yerel marketlerdeki müşteri":"Dünkü ciro"}<br><span class="mut">az</span><span class="hg"></span><span class="mut">çok</span>
       <span class="seg hk"><button class="${heatK==="fir"?"on":""}" data-a="heatk" data-v="fir">Fırsat</button><button class="${heatK==="ciro"?"on":""}" data-a="heatk" data-v="ciro">Ciro</button></span>`
     :rv?`Rakip haritası: ildeki lider${[["me",G.color,esc(G.brand)],...CH_IDS.map(c=>[c,CHAINS[c].col,CHAINS[c].n.split(" ")[0]])].map(([,col,n])=>`<i style="background:${col}"></i>${n}`).join("")}`
-    :`<i style="background:var(--brand,#e63946)"></i>Şubeniz var<i style="background:var(--gem);border-radius:2px"></i>Bölge deposu<span class="lgreg">${Object.keys(REGIONS).map(r=>`<i style="background:${REG_COL[r]}"></i>${REGIONS[r].replace(" Anadolu"," A.")}`).join("")}</span>`;
+    :`<i style="background:var(--brand,#e63946)"></i>Şubeniz var<i style="background:var(--gem);border-radius:2px"></i>Bölge deposu<span title="Rakip zincir şubeleri yakınlaşınca il adlarının altında görünür">${CH_IDS.map(c=>`<i style="background:${CHAINS[c].col};border-radius:50%;width:8px;height:8px"></i>${c}`).join("")}</span><span class="lgreg">${Object.keys(REGIONS).map(r=>`<i style="background:${REG_COL[r]}"></i>${REGIONS[r].replace(" Anadolu"," A.")}`).join("")}</span>`;
   document.querySelectorAll("#map .prov").forEach(c=>{const p=+c.dataset.p;const n=provStores(p).length;
     if(ht){ const v=HD.raw[p].n; c.setAttribute("fill",v>0?heatCol(v):"#22303e"); c.setAttribute("fill-opacity",v>0?(0.55+v*0.4).toFixed(2):"0.55"); }
     else if(rv){ const pr=mapShares[p], L=provLeader(pr), col=L==="me"?G.color:L==="loc"?"#5b7690":CHAINS[L].col;
@@ -2311,10 +2317,13 @@ function pinGlyph(){
   const t=esc([...G.brand].slice(0,G.brand.length<=3?3:2).join("")); return `<text class="pint" y="-14.5" font-size="${t.length>2?7.2:9}">${t}</text>`;
 }
 function pinSVG(x,y,k,o){
-  return `<g class="pin${o.sel?" sel":""}" data-a="${o.a}" data-v="${o.v}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(3)})"><title>${o.title}</title>
+  const lv=o.lv||1, kk=k*(o.n>1?1.08:0.88+0.07*lv), gold=lv>=4&&o.n===1;   // v2.21: büyük mağaza = büyük iğne
+  return `<g class="pin${o.sel?" sel":""}${gold?" gold":""}" data-a="${o.a}" data-v="${o.v}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${kk.toFixed(3)})"><title>${o.title}</title>
+    <ellipse class="pinh" cx="0" cy="0" rx="9" ry="3.2" fill="none" stroke="${G.color}" stroke-width="1.6"/>
     <ellipse cx="0" cy="0" rx="6" ry="2" fill="#0007"/>
     <path class="pino" d="M0 0C-2.5-5.5-11-10-11-18A11 11 0 1 1 11-18C11-10 2.5-5.5 0 0Z" fill="none" stroke="#0b1622" stroke-width="4.6"/>
-    <path d="M0 0C-2.5-5.5-11-10-11-18A11 11 0 1 1 11-18C11-10 2.5-5.5 0 0Z" fill="${G.color}" stroke="#fff" stroke-width="1.6"/>
+    <path d="M0 0C-2.5-5.5-11-10-11-18A11 11 0 1 1 11-18C11-10 2.5-5.5 0 0Z" fill="${G.color}" stroke="${gold?"#ffd43b":"#fff"}" stroke-width="${gold?2.2:1.6}"/>
+    <path d="M-7-24A9 9 0 0 1 4-27" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
     <circle cx="0" cy="-18" r="9.2" fill="#0003"/>${o.g}
     ${o.n>1?`<g transform="translate(9 -28)"><circle r="6.3" fill="#fff"/><text class="pinc" y="2.6">${o.n>99?"99+":o.n}</text></g>`
       :`<circle cx="8.6" cy="-26.6" r="3.6" fill="${ST_COL[o.st]}" stroke="#fff" stroke-width="1.2"/>`}</g>`;
@@ -2329,10 +2338,23 @@ function placePins(){
       h+=pinSVG(P.x,P.y,k,{a:"pinprov",v:p,n:ss.length,st,g,title:`${P.name}: ${ss.length} şube · dün kâr ${money(ss.reduce((a,s)=>a+(s.t.profit||0),0))} — yakınlaştır`}); continue; }
     const gap=31/sc;   // ekranda ~31 px aralık
     [...ss].sort((a,b)=>a.d-b.d).forEach((s,i)=>{ const r=i?gap*Math.sqrt(i)*0.8:0, an=i*2.39996, [st,why]=storeState(s), px=P.x+Math.cos(an)*r, py=P.y+Math.sin(an)*r*0.8; PINPOS[s.id]=[px,py];
-      h+=pinSVG(px,py,k,{a:"store",v:s.id,n:1,st,g,sel:openStoreId===s.id,
+      h+=pinSVG(px,py,k,{a:"store",v:s.id,n:1,st,g,lv:s.lvl,sel:openStoreId===s.id,
         title:`${placeName(s.p,s.d)} · Sv${s.lvl} — ${why}\nDün: ciro ${money(s.t.rev||0)} · kâr ${money(s.t.profit||0)} · ${fmt(s.t.cust||0)} müşteri`}); }); }
   el.innerHTML=h;
+  rivalDots(sc);
 }
+// v2.21: rakip zincirlerin bulunduğu illerde, il adının altında zincir renginde küçük noktalar (yakınlaşınca sayıyla)
+let RD_DAY=-1, RD_C=null;
+function rivalDots(sc){ const el=$("#rdots"); if(!el) return;
+  if(mapMode!=="me"||!G.rc){ el.innerHTML=""; return; }
+  if(RD_DAY!==G.day||!RD_C){ RD_C={}; for(const k in G.rc){ const p=+k.split("-")[0], o=G.rc[k], c=RD_C[p]=RD_C[p]||{}; for(const ch in o) c[ch]=(c[ch]||0)+o[ch]; } RD_DAY=G.day; }
+  const zin=MZ.w<MAPW/1.8; if(!zin){ el.innerHTML=""; return; }   // uzak görünümde kalabalık olmasın
+  const r=3.2/sc, gap=25/sc, lf=Math.min(10,(isMob()?11:10)/sc); let h="";
+  for(const p in RD_C){ const P=PROV[p], ids=CH_IDS.filter(c=>RD_C[p][c]); if(!ids.length) continue;
+    const y=P.y+3+(provStores(+p).length&&mapMode!=="rival"?lf*1.05:0)+7.5/sc, x0=P.x-(ids.length-1)*gap/2-4/sc;   // il adının altı
+    ids.forEach((c,j)=>{ const cx=x0+j*gap, n=RD_C[p][c];
+      h+=`<g class="rdot"><title>${CHAINS[c].n}: ${PROV[p].name} ilinde ${n} şube</title><circle cx="${cx.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="${CHAINS[c].col}" stroke="#0c2033" stroke-width="${(0.9/sc).toFixed(2)}"/>${zin?`<text x="${(cx+r*1.35).toFixed(1)}" y="${(y+r*0.9).toFixed(1)}" style="font-size:${(8.5/sc).toFixed(2)}px">${n}</text>`:""}</g>`; }); }
+  el.innerHTML=h; }
 
 /* ---- ısı haritası: fırsat (yerel marketlerdeki müşteri) ya da dünkü ciro ---- */
 let heatK="fir", heatVals=null, heatDay=-1;
