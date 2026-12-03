@@ -63,7 +63,7 @@ PW_MIN, PW_MAX = 6, 128
 TOKEN_TTL = 60 * 60 * 24 * 30              # 30 gün
 PBKDF2_ITER = 200_000
 SAVE_VERSIONS = {1, 2, 3}                  # istemcinin kabul edilen kayıt sürümleri
-VERSION = "2.26.0"
+VERSION = "2.26.1"
 EMAIL_RE = re.compile(r"^[^@\s]{1,64}@[^@\s]+\.[^@\s]{2,}$")
 AVATARS = 24                               # istemcideki AVATARS listesinin uzunluğu
 CLIENTLOG_MAX = 1_000_000                  # istemci hata kaydı dosyası üst sınırı (bayt), aşınca .1'e döner
@@ -478,7 +478,7 @@ class Handler(BaseHTTPRequestHandler):
             if f.is_file():
                 return self._send(200, ctype="application/json", body=f.read_bytes())
         if path == "/api/health":
-            return self._send(200, {"ok": True, "version": VERSION})
+            return self._send(200, {"ok": True, "version": VERSION, "persist": bool(getattr(self.server, "persist", False))})
         if path == "/api/leaderboard":
             return self._send(200, {"rows": self.server.store.leaderboard()})
         if path == "/api/league":
@@ -765,6 +765,7 @@ def make_server(host, port, state_dir, payments="off", config=None, store_sandbo
     state_dir.mkdir(parents=True, exist_ok=True)
     srv = ThreadingHTTPServer((host, port), Handler)
     srv.store = Store(state_dir / "ucharf.sqlite3")
+    srv.persist = state_dir.resolve() != (ROOT / "state").resolve() and not str(state_dir.resolve()).startswith(str(ROOT.resolve()))
     cfg = os.environ if config is None else config
     srv.eco = Economy(srv.store.db, srv.store.lock, payments, cfg,
                       stores=appstores.from_config(cfg, store_sandbox) if stores is None else stores)
@@ -789,7 +790,9 @@ def main():
     ap = argparse.ArgumentParser(description="Market Manager oyun sunucusu")
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=int(os.environ.get("PORT", 8765)))
-    ap.add_argument("--state", default=os.environ.get("UCHARF_STATE_DIR", str(ROOT / "state")))
+    # v2.26.1: Render kalıcı diski /var/data'ya bağlıysa ortam değişkeni olmasa da orası kullanılır
+    disk = Path("/var/data")
+    ap.add_argument("--state", default=os.environ.get("UCHARF_STATE_DIR") or (str(disk) if disk.is_dir() else str(ROOT / "state")))
     ap.add_argument("--payments", choices=["off", "sandbox", "iyzico"], default=os.environ.get("UCHARF_PAYMENTS", "off"))
     ap.add_argument("--store-sandbox", action="store_true", default=os.environ.get("UCHARF_STORE_SANDBOX") == "1",
                     help="TEST: sahte Google Play/App Store satın alması (gerçek para alınmaz, yayında kullanmayın)")
