@@ -29,6 +29,7 @@ import os
 import re
 import secrets
 import sqlite3
+from datetime import datetime, timedelta, timezone
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from pathlib import Path
 from threading import RLock
@@ -62,7 +63,7 @@ PW_MIN, PW_MAX = 6, 128
 TOKEN_TTL = 60 * 60 * 24 * 30              # 30 gün
 PBKDF2_ITER = 200_000
 SAVE_VERSIONS = {1, 2, 3}                  # istemcinin kabul edilen kayıt sürümleri
-VERSION = "2.25.0"
+VERSION = "2.26.0"
 EMAIL_RE = re.compile(r"^[^@\s]{1,64}@[^@\s]+\.[^@\s]{2,}$")
 AVATARS = 24                               # istemcideki AVATARS listesinin uzunluğu
 CLIENTLOG_MAX = 1_000_000                  # istemci hata kaydı dosyası üst sınırı (bayt), aşınca .1'e döner
@@ -107,7 +108,10 @@ class Store:
                 self.db.execute(f"ALTER TABLE users ADD COLUMN {c} {t}")
         self.db.executescript("""
         CREATE UNIQUE INDEX IF NOT EXISTS users_email ON users(email) WHERE email IS NOT NULL;
-        CREATE UNIQUE INDEX IF NOT EXISTS users_gsub ON users(google_sub) WHERE google_sub IS NOT NULL;""")
+        CREATE UNIQUE INDEX IF NOT EXISTS users_gsub ON users(google_sub) WHERE google_sub IS NOT NULL;
+        CREATE TABLE IF NOT EXISTS league(
+            week TEXT NOT NULL, user_id INTEGER NOT NULL, w0 REAL NOT NULL, w REAL NOT NULL, updated REAL NOT NULL,
+            PRIMARY KEY(week, user_id));""")
         self.db.commit()
         self.tester = None                  # (uid, name, anahtar): yeniden başlatmalarda silinmeyen test hesabı
 
@@ -256,6 +260,10 @@ class Store:
                 "worth=excluded.worth,day=excluded.day,ranked=excluded.ranked",
                 (uid, data, rev, time(), summary["brand"], summary["color"], summary["stores"],
                  summary["provinces"], summary["worth"], summary["day"], summary["ranked"]))
+            if summary["ranked"]:   # v2.26: haftalık lig — haftanın ilk kaydındaki değer başlangıçtır
+                self.db.execute("INSERT INTO league(week,user_id,w0,w,updated) VALUES(?,?,?,?,?) "
+                                "ON CONFLICT(week,user_id) DO UPDATE SET w=excluded.w,updated=excluded.updated",
+                                (league_week(), uid, summary["worth"], summary["worth"], time()))
             self.db.commit()
             return True, dict(rev=rev)
 
@@ -276,6 +284,41 @@ class Store:
             self.db.execute("DELETE FROM sessions WHERE user_id=?", (uid,))
             self.db.execute("DELETE FROM saves WHERE user_id=?", (uid,))
             self.db.execute("DELETE FROM users WHERE id=?", (uid,))
+
+    # ---- haftalık lig (v2.26)
+    def _league_rows(self, week, tier):
+        rows = self.db.execute(
+            "SELECT l.user_id,l.w0,l.w,u.name,u.profile,s.brand,s.color FROM league l JOIN users u ON u.id=l.user_id "
+            "LEFT JOIN saves s ON s.user_id=l.user_id WHERE l.week=?", (week,)).fetchall()
+        out = [dict(r) for r in rows if league_tier(r["w0"]) == tier]
+        for d in out:
+            d["growth"] = d["w"] - d["w0"]
+            prof = json.loads(d.pop("profile") or "null") or {}
+            d["avatar"] = prof.get("avatar", 0)
+        out.sort(key=lambda d: -d["growth"])
+        return out
+
+    def league(self, uid, claimed_fn):
+        wk, prev = league_week(), league_week(-1)
+        with self.lock:
+            me = self.db.execute("SELECT w0 FROM league WHERE week=? AND user_id=?", (wk, uid)).fetchone()
+            tier = league_tier(me["w0"]) if me else 0
+            rows = self._league_rows(wk, tier)
+            rank = next((i + 1 for i, d in enumerate(rows) if d["user_id"] == uid), None)
+            last = None
+            pm = self.db.execute("SELECT w0 FROM league WHERE week=? AND user_id=?", (prev, uid)).fetchone()
+            if pm:
+                pr = self._league_rows(prev, league_tier(pm["w0"]))
+                r = next((i + 1 for i, d in enumerate(pr) if d["user_id"] == uid), None)
+                g = next((d["growth"] for d in pr if d["user_id"] == uid), 0)
+                last = {"week": prev, "tier": league_tier(pm["w0"]), "rank": r, "of": len(pr),
+                        "gems": league_reward(r, g), "claimed": claimed_fn(uid, "league:" + prev)}
+        now = datetime.now(TR)
+        nxt = (now - timedelta(days=now.weekday())).replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=7)
+        pub = [{k: d[k] for k in ("name", "brand", "color", "avatar", "growth", "w")} | {"me": d["user_id"] == uid}
+               for d in rows[:20]]
+        return {"week": wk, "tier": tier, "tiers": LEAGUE_TIERS, "rows": pub, "rank": rank, "of": len(rows),
+                "joined": bool(me), "ends_in": int((nxt - now).total_seconds()), "rewards": LEAGUE_REWARDS, "last": last}
 
     def leaderboard(self, limit=25):
         with self.lock:
@@ -315,6 +358,34 @@ def verify_google(cred, client_id, sandbox, transport=None):
             or not info.get("sub")):
         return None
     return {"sub": str(info["sub"]), "email": str(info.get("email", "")).lower() or None}
+
+
+TR = timezone(timedelta(hours=3))
+LEAGUE_TIERS = [["Mahalle Ligi", 0], ["Şehir Ligi", 25e6], ["Bölge Ligi", 250e6], ["Ülke Ligi", 2.5e9]]
+LEAGUE_REWARDS = [[1, 30], [2, 20], [3, 12], [10, 6]]   # sıra ≤ n → elmas; büyüyen herkes en az 2
+
+
+def league_week(offset=0):
+    d = datetime.now(TR) + timedelta(weeks=offset)
+    y, w, _ = d.isocalendar()
+    return f"{y}-W{w:02d}"
+
+
+def league_tier(w0):
+    t = 0
+    for i, (_, lo) in enumerate(LEAGUE_TIERS):
+        if w0 >= lo:
+            t = i
+    return t
+
+
+def league_reward(rank, growth):
+    if not rank or growth <= 0:
+        return 0
+    for n, g in LEAGUE_REWARDS:
+        if rank <= n:
+            return g
+    return 2
 
 
 def summarize(save):
@@ -410,6 +481,9 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, {"ok": True, "version": VERSION})
         if path == "/api/leaderboard":
             return self._send(200, {"rows": self.server.store.leaderboard()})
+        if path == "/api/league":
+            u = self._user()
+            return u and self._send(200, self.server.store.league(u["id"], self.server.eco.has_ref))
         try:
             if path == "/api/wallet":
                 u = self._user()
@@ -598,6 +672,17 @@ class Handler(BaseHTTPRequestHandler):
                 if uid is None:
                     return self._err(401, "Kullanıcı adı veya parola hatalı.")
             return self._send(200, {"token": st.new_session(uid), **st.account(uid)})
+        if path == "/api/league/claim":
+            u = self._user()
+            if not u:
+                return
+            st = self.server.store
+            L = st.league(u["id"], eco.has_ref)["last"]
+            if not L or not L["gems"]:
+                return self._err(409, "Geçen haftadan alınacak lig ödülü yok.")
+            if not eco.grant(u["id"], L["gems"], "league", "league:" + L["week"]):
+                return self._err(409, "Bu haftanın lig ödülü zaten alındı.")
+            return self._send(200, {"gems": L["gems"], **eco.wallet(u["id"])})
         if path.startswith(("/api/cash/", "/api/wallet", "/api/gems", "/api/ads", "/api/orders", "/api/store/", "/api/quests/", "/api/pass/")):
             u = self._user()
             if not u:

@@ -197,6 +197,16 @@ class Economy:
         self.db.execute("UPDATE wallets SET gems=gems+? WHERE user_id=?", (delta, uid))
         return True
 
+    def has_ref(self, uid, ref):
+        with self.lock:
+            return self.db.execute("SELECT 1 FROM ledger WHERE user_id=? AND ref=?", (uid, ref)).fetchone() is not None
+
+    def grant(self, uid, gems, reason, ref):
+        """Sunucunun hesapladığı bir ödülü (ör. haftalık lig) bir kez verir."""
+        with self.lock, self.db:
+            self._ensure(uid)
+            return self._credit(uid, int(gems), reason, ref)
+
     def _ents(self, uid):
         return [r[0] for r in self.db.execute("SELECT name FROM entitlements WHERE user_id=? ORDER BY name", (uid,))]
 
