@@ -1835,7 +1835,8 @@ function regCover(){ const L=Object.keys(REGIONS).map(r=>{ const ps=PLATES.filte
   return {full:L.filter(x=>x.have>=x.n), best:L.slice().sort((a,b)=>b.have/b.n-a.have/a.n)[0]}; }
 function plReq(k,mode){ const v=volume(k), need=PL_REQ[mode], R=regCover(), out=[];
   if(v<need) out.push(`${need} şube gerekli (şu an ${v})`);
-  if(!R.full.length) out.push(`bir bölgenin bütün illerinde şube (en yakın: ${REGIONS[R.best.r]} ${R.best.have}/${R.best.n})`);
+  if(!R.full.length){ const miss=PLATES.filter(p=>PROV[p].reg===R.best.r&&!G.stores.some(s=>s.p===p)).map(p=>PROV[p].name);   // v2.52.1: eksik illeri adıyla göster
+    out.push(`bir bölgenin bütün illerinde şube (en yakın: ${REGIONS[R.best.r]} ${R.best.have}/${R.best.n}${miss.length&&miss.length<=4?` · eksik: <b>${miss.join(", ")}</b>`:""})`); }
   return out; }
 function plMonthly(k){ const P=G.pl[k]; let c=0; if(P.state===2&&P.m==="fason") c+=FASON_FEE*G.infl; if(P.m==="fab"||P.fb) c+=P.m==="fab"?FAB[k][0]*G.infl*FAB_OPEX:0; return c; }
 function plEst(k,mode){   // raf payı %50, Standart kalite varsayımıyla aylık ek kâr (yalnız marj farkı)
@@ -1977,7 +1978,7 @@ const GOALS = [   // [id, başlık, ipucu, sekme, ()=>[şu an, hedef], ödül (�
   ["lv4","Bir şubeyi 4. seviyeye büyüt","Büyük mağaza çok daha fazla müşteri ve ciro getirir.","sube",()=>[maxLvl(),4],1.2e6],
   ["p10","10 ilde şube","Farklı illerde olmak tek bir ildeki krizin etkisini azaltır.","il",()=>[ownedProvs(),10],1.5e6],
   ["reg","Bir bölgenin tüm illerinde şube","Özel marka için şart. Şubeler sekmesinde hangi illerin eksik olduğunu gör.","il",()=>{ const b=regCover().best; return [b.have,b.n]; },2e6],
-  ["s20","20 şubeye ulaş","20 şube ve tam bir bölge ile fason özel marka açılır.","sube",()=>[G.stores.length,20],2.5e6],
+  ["s20","20 şubeye ulaş","Fason özel marka için: o reyonu taşıyan 20 şube + bir bölgenin bütün illerinde şube.","sube",()=>[G.stores.length,20],2.5e6],
   ["pl1","İlk özel marka serini çıkar","Tedarik › Özel marka: fason üretimle başla, marj +5–8 puan.","tedarik",()=>[Object.values(G.pl).some(x=>x.state===2)?1:0,1],3e6],
   ["lv5","Bir şubeyi 5. seviyeye büyüt","En büyük mağaza: hipermarket.","sube",()=>[maxLvl(),5],3e6],
   ["dep3","3 bölge deposu","Her depo o bölgedeki tüm şubelerin sevkiyatını ucuzlatır.","yatirim",()=>[nDep(),3],3.5e6],
@@ -2354,7 +2355,7 @@ const dkey = (p,d)=>p+"-"+d;
 
 /* ========== DURUM ========== */
 let G = null;
-const APP_VER = "2.52.0";
+const APP_VER = "2.52.1";
 /* ========== SES VE MÜZİK (v2.1) ==========
    Tüm sesler Web Audio ile tarayıcıda üretilir (ses dosyası yok). Oyunun rastgele sayı üretecine (rnd) DOKUNMAZ:
    ses Math.random kullanır, böylece simülasyon sonuçları sesten etkilenmez. Ayarlar cihaza özeldir (ucharf_audio). */
@@ -4047,11 +4048,11 @@ function sideSupply(){
       const lock=r=>`<div class="mut" style="font-size:11px;margin-top:4px">🔒 ${r.join(" · ")}</div>`;
       const fabBox=`<div class="plo"><b>🏭 Kendi fabrikan</b><small>Yatırım ${moneyK(fc)} · inşaat ~${Math.round(FAB[c.k][1]/30)} ay · işletme ${moneyK(fc*FAB_OPEX)}/ay · marj +13–17 puan</small>
           <small>Bugünkü cironla ${est("fab")}${plEst(c.k,"fab")>0?` · geri dönüş ≈ ${Math.ceil(fc/plEst(c.k,"fab"))} ay`:""}</small>
-          ${P.fb?`<span class="pill">🏗️ İnşaat sürüyor · ${P.fb-G.day} gün</span>`:rB.length?lock(rB):`<button class="sm pri" data-a="plfab" data-v="${c.k}" ${G.cash<fc?"disabled":""}>Fabrika kur ${moneyK(fc)}</button>`}</div>`;
+          ${P.fb?`<span class="pill">🏗️ İnşaat sürüyor · ${P.fb-G.day} gün</span>`:rB.length?lock(rB):`<button class="sm pri" data-a="plfab" data-v="${c.k}" ${G.cash<fc?"disabled":""}>Fabrika kur ${moneyK(fc)}</button>${G.cash<fc?lock([`kasada ${moneyK(fc)} gerekli`]):""}`}</div>`;
       if(P.state===0) pl=`<div style="font-size:12px;margin-bottom:6px"><b>🏷️ Özel marka</b> <span class="mut">· iki yol var, karşılaştır:</span></div><div class="plg">
         ${P.fb?"":`<div class="plo"><b>🤝 Fason üretim</b><small>Kurulum ${moneyK(dev)} · ${PL_DEV_DAYS} gün · denetim ${moneyK(FASON_FEE*G.infl)}/ay · marj +5–8 puan</small>
           <small>Bugünkü cironla ${est("fason")}</small>
-          ${rF.length?lock(rF):`<button class="sm pri" data-a="pldev" data-v="${c.k}" ${G.cash<dev?"disabled":""}>Fason başlat ${moneyK(dev)}</button>`}</div>`}${fabBox}</div>
+          ${rF.length?lock(rF):`<button class="sm pri" data-a="pldev" data-v="${c.k}" ${G.cash<dev?"disabled":""}>Fason başlat ${moneyK(dev)}</button>${G.cash<dev?lock([`kasada ${moneyK(dev)} gerekli (şu an ${moneyK(G.cash)})`]):""}`}</div>`}${fabBox}</div>
         <div class="mut" style="font-size:11px;margin-top:5px">Tahmin: raf payı %50, Standart kalite, yalnız marj farkı.</div>`;
       else if(P.state===1) pl=`<div class="row"><span class="pill">🧪 Fason Ar-Ge sürüyor · ${P.ready-G.day} gün</span></div><div class="plg" style="margin-top:6px">${fabBox}</div>`;
       else { const qc=P.q<3?PL_Q_COST[P.q]*G.infl:0;
