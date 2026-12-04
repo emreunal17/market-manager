@@ -1383,15 +1383,15 @@ const STANCES = {
   sert:   {n:"Sert",   gain:2,  p:0.45,fail:-1}
 };
 const NEGO_CD = 30;                                       // aynı kategoride pazarlık bekleme süresi (gün)
-const PL_DEV = 6e6, PL_DEV_DAYS = 60, PL_Q_COST = [0,2e6,4e6];
+const PL_DEV = 4.2e6, PL_DEV_DAYS = 60, PL_Q_COST = [0,2e6,4e6];
 /* v2.37: özel marka iki yoldan kurulur.
    Fason: üretici firma senin markanla üretir. Kurulum = ambalaj/etiket tasarımı, laboratuvar analizleri, GS1 barkod,
-   ilk asgari sipariş taahhüdü (~6 Mn ₺). Aylık kalite denetimi + sözleşme yönetimi ~250 B ₺. Üretici kâr payını aldığı için marj kazancı sınırlı.
+   ilk asgari sipariş taahhüdü (~4,2 Mn ₺). Aylık kalite denetimi + sözleşme yönetimi ~175 B ₺. Üretici kâr payını aldığı için marj kazancı sınırlı.
    Fabrika: kendi tesisin. Orta ölçekli tesis yatırımı 250–520 Mn ₺ (2026 fiyatı; büyük entegre süt tesisleri 200 M$ düzeyinde),
    inşaat + makine kurulumu 10–13 ay; aylık işletme gideri (personel, enerji, bakım) yatırımın ~%1,1'i. Marj kazancı yüksek.
    Şart: hacim (o reyonu taşıyan şube sayısı) + bir bölgenin bütün illerinde en az 1 şube (dağıtım ağı). */
 const PL_REQ = {fason:20, fab:30};
-const FASON_FEE = 250e3;
+const FASON_FEE = 175e3;
 const FAB = {temel:[250e6,300],sut:[450e6,360],et:[520e6,390],icecek:[350e6,330],temizlik:[280e6,300]};   // [yatırım ₺, inşaat günü]
 const FAB_OPEX = 0.011;
 const plGain = k=>{ const P=G.pl[k]; return P.m==="fab"?0.13+0.02*(P.q-1):0.05+0.015*(P.q-1); };
@@ -1795,7 +1795,7 @@ const dkey = (p,d)=>p+"-"+d;
 
 /* ========== DURUM ========== */
 let G = null;
-const APP_VER = "2.37.3";
+const APP_VER = "2.37.5";
 /* ========== SES VE MÜZİK (v2.1) ==========
    Tüm sesler Web Audio ile tarayıcıda üretilir (ses dosyası yok). Oyunun rastgele sayı üretecine (rnd) DOKUNMAZ:
    ses Math.random kullanır, böylece simülasyon sonuçları sesten etkilenmez. Ayarlar cihaza özeldir (ucharf_audio). */
@@ -3995,7 +3995,7 @@ function stFix(s){
     ${full?`<span class="pill own">Var</span>`:`<button class="sm" data-a="upg" data-v="${k}" ${G.cash<c?"disabled":""}>${money(c)}</button>`}</div>`;}).join("");
   return fixSection(s)+`<h3 id="ss-inv">📐 Büyütme ve ekipman</h3>
    <div class="card">
-    <div class="upg"><div class="n"><b>Mağazayı büyüt ${s.lvl<5?`→ Sv${s.lvl+1} (${SIZE_M2[s.lvl]} m²)`:""}</b><small>Demirbaş alanı ${floorCap(s)} → ${s.lvl<5?Math.round(SIZE_M2[s.lvl]*FLOOR_USE):"max"} m², alan sınırı ${fmt(CAP[s.lvl-1]*1.45)} → ${s.lvl<5?fmt(CAP[s.lvl]*1.45):"max"} müşteri, ${s.own?"bina genişler (mülk değerine eklenir)":"kira artar"}</small></div>
+    <div class="upg"><div class="n"><b>Mağazayı büyüt ${s.lvl<5?`→ Sv${s.lvl+1} (${SIZE_M2[s.lvl]} m²)`:""}</b><small>${s.lvl<5?`Demirbaş alanı ${floorCap(s)} → ${Math.round(SIZE_M2[s.lvl]*FLOOR_USE)} m², alan sınırı ${fmt(CAP[s.lvl-1]*1.45)} → ${fmt(CAP[s.lvl]*1.45)} müşteri, ${s.own?"bina genişler (mülk değerine eklenir)":"kira artar"}`:`En büyük mağaza: demirbaş alanı ${floorCap(s)} m², alan sınırı ${fmt(CAP[s.lvl-1]*1.45)} müşteri`}</small></div>
      ${s.lvl<5?`<button class="sm pri" data-a="lvl" ${G.cash<lvlCost?"disabled":""}>${money(lvlCost)}</button>`:`<span class="pill own">Maksimum</span>`}</div>
     ${upg}</div>`;
 }
@@ -4060,7 +4060,9 @@ function storeAlerts(s){
   if(t.profit<0) a.push(["bad","📉","Zarar ediyor","giderlerin dökümüne bak",null]);
   if(t.need&&s.staff<t.need) a.push(["bad","👥","Eksik personel","personeli artır","ekip"]);
   if(s.sat<0.45) a.push(["bad","😠","Memnuniyet düşük","personel, stok ve fiyatı kontrol et","ekip"]);
-  if(cap&&t.cust>=cap*0.97) a.push(["warn","🚪","Kapasite dolu",kasaCap(s)<CAP[s.lvl-1]*1.45?"kasa ekle ya da geliştir":"mağazayı büyüt","fix"]);
+  if(cap&&t.cust>=cap*0.97){   // v2.37.5: yapılabilecek bir şey yoksa (en büyük mağaza, kasalar tam ve en üst seviyede) uyarı çıkmaz
+    const kasaOk=kasaCap(s)<CAP[s.lvl-1]*1.45&&(fxN(s,"kasa")<FIX.kasa.max||FXL(s,"kasa")<FIX.kasa.lv.length);
+    if(kasaOk) a.push(["warn","🚪","Kapasite dolu","kasa ekle ya da geliştir","fix"]); else if(s.lvl<5) a.push(["warn","🚪","Kapasite dolu","mağazayı büyüt","fix"]); }
   if(onCats(s).some(c=>!s.cats[c.k].inv)) a.push(["warn","📦","Sipariş bekleyen reyon","tedarikçiye sipariş ver","cat"]);
   if(minStock(s)<15) a.push(["warn","📦","Raf boşalıyor","sevkiyatı sıklaştır","sev"]);
   if(t.fire&&t.rev&&t.fire>t.rev*0.03) a.push(["warn","🗑️","Fire yüksek","sevkiyatı sıklaştır","sev"]);
@@ -4351,12 +4353,23 @@ let V=null;
 const rnd = Math.random;   // görsel rastgelelik oyun RNG'sini etkilemesin
 function vLayout(s){
   const sh={};
-  onCats(s).forEach((c,i)=>{const col=i%3,row=Math.floor(i/3),x=150+col*240,y=row?232:118;
-    sh[c.k]={k:c.k,x,y,w:180,h:58,cx:x+90,front:row?314:198,cor:x-30,row};});
+  const oc=onCats(s), G4=vGrid(oc.length);   // v2.37.5: 6'dan fazla reyonda 4 sütun (tekel eklenince 7. reyon üst üste biniyordu)
+  oc.forEach((c,i)=>{const [x,y,w,row]=G4.at(i);
+    sh[c.k]={k:c.k,x,y,w,h:58,cx:x+w/2,front:row?314:198,cor:x-30,row};});
   const n=kasaCount(s), open=staffRoster(s).filter(r=>r.role==="Kasiyer").length, ks=[];
   for(let i=0;i<n;i++) ks.push({i,x:220+(i+0.5)*(560/n),y:452,open:i<open});
   return {sh,ks,open};
 }
+function vGrid(n){ const cols=n>6?4:3, w=cols===4?150:180, st=cols===4?190:240, x0=cols===4?110:150;
+  return {cols,n:cols*2,w,at:i=>{const col=i%cols,row=Math.floor(i/cols)?1:0;return [x0+col*st,row?232:118,w,row];}}; }
+function vLotto(x){   // şans oyunları köşesi: çıkışın yanında bayi tezgâhı
+  const X=122,Y=444; x.save(); x.shadowColor="rgba(0,0,0,.35)"; x.shadowBlur=8; x.shadowOffsetX=3; x.shadowOffsetY=5;
+  x.fillStyle=shade(G.color,-0.35); rr(x,X,Y,84,40,5); x.fill(); x.restore();
+  x.fillStyle=lgrad(x,0,Y,0,Y+12,[[0,"#f1f3f5"],[1,"#ced4da"]]); rr(x,X+3,Y+3,78,12,3); x.fill();
+  x.fillStyle="#1b2733"; rr(x,X+8,Y+18,40,18,2); x.fill();
+  ["#ffd43b","#ff6b6b","#51cf66","#4dabf7","#cc5de8"].forEach((c,i)=>{ x.fillStyle=c; x.beginPath(); x.arc(X+14+i*7.5,Y+27,2.8,0,7); x.fill(); });
+  x.fillStyle="#2f9e44"; rr(x,X+54,Y+18,24,18,2); x.fill(); x.fillStyle="#fff"; x.font="bold 8px system-ui"; x.textAlign="center"; x.fillText("İDDAA",X+66,Y+30);
+  x.fillStyle="rgba(0,0,0,.55)"; rr(x,X+8,Y-15,68,13,6); x.fill(); x.fillStyle="#fff"; x.font="bold 8.5px system-ui"; x.fillText("🎟️ Şans Oyunları",X+42,Y-5.5); x.textAlign="left"; }
 function shelfPath(h){ return h.row===0
   ? [[h.cor,340],[h.cor,h.front],[h.cx,h.front,h.k],[h.cor,h.front],[h.cor,340]]
   : [[h.cx,340],[h.cx,h.front,h.k],[h.cx,340]]; }
@@ -4521,7 +4534,7 @@ function vCheckoutDecor(x,L){
 
 function vBg(s,L){
   const T=TH(), th=look().theme, dark=vDark(), cold=fxN(s,"et")||fxN(s,"sut");
-  const key=[th,s.lvl,s.up.otopark?1:0,fxN(s,"firin"),cold?1:0,Object.keys(L.sh).join(),L.ks.map(k=>k.open?1:0).join(""),s.id,G.color,G.brand,VDPR()].join("|");
+  const key=[th,s.lvl,s.up.otopark?1:0,fxN(s,"firin"),fxN(s,"sans"),cold?1:0,Object.keys(L.sh).join(),L.ks.map(k=>k.open?1:0).join(""),s.id,G.color,G.brand,VDPR()].join("|");
   if(V.bgKey===key) return V.bg;
   const [c,x]=mkCv(900,600,VQ());
   // --- dış alan: çim / kaldırım / otopark
@@ -4615,7 +4628,8 @@ function vBg(s,L){
     if(T.trim){ x.strokeStyle=T.trim; x.lineWidth=1.5; rr(x,h.x-4,h.y-2,h.w+8,h.h+4,4); x.stroke(); }
     x.fillStyle="rgba(255,255,255,.28)"; x.fillRect(h.x-2,h.y-2,h.w+4,1.5); x.fillStyle="rgba(0,0,0,.22)"; x.fillRect(h.x-2,h.y+h.h+0.5,h.w+4,1.5);
   }
-  for(let i=Object.keys(L.sh).length;i<6;i++) vIsland(x,150+(i%3)*240,i>=3?232:118,i);
+  { const GR=vGrid(Object.keys(L.sh).length); for(let i=Object.keys(L.sh).length;i<GR.n;i++){ const [X,Y,W]=GR.at(i); x.save(); x.translate(X,Y); x.scale(W/180,1); vIsland(x,0,0,i); x.restore(); } }
+  if(fxN(s,"sans")) vLotto(x);
   // --- kasa bankoları ve şeritler
   for(const k0 of L.ks){ const k={i:k0.i,x:0,y:0}; x.save(); x.translate(k0.x,k0.y); x.scale(kasaSc(L),1);
     x.strokeStyle="rgba(140,150,160,.8)"; x.lineWidth=2; x.beginPath(); x.moveTo(-34,-47); x.lineTo(-34,-12); x.stroke();
