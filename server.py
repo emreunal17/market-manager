@@ -40,6 +40,7 @@ from html import escape
 
 from economy import Economy, EcoError, SANDBOX_PAGE
 import appstores
+import metrics
 
 ROOT = Path(__file__).resolve().parent
 STATIC = {"/": ("index.html", "text/html; charset=utf-8"),
@@ -63,7 +64,7 @@ PW_MIN, PW_MAX = 6, 128
 TOKEN_TTL = 60 * 60 * 24 * 30              # 30 gün
 PBKDF2_ITER = 200_000
 SAVE_VERSIONS = {1, 2, 3}                  # istemcinin kabul edilen kayıt sürümleri
-VERSION = "2.49.0"
+VERSION = "2.50.1"
 EMAIL_RE = re.compile(r"^[^@\s]{1,64}@[^@\s]+\.[^@\s]{2,}$")
 AVATARS = 24                               # istemcideki AVATARS listesinin uzunluğu
 CLIENTLOG_MAX = 1_000_000                  # istemci hata kaydı dosyası üst sınırı (bayt), aşınca .1'e döner
@@ -112,6 +113,7 @@ class Store:
         CREATE TABLE IF NOT EXISTS league(
             week TEXT NOT NULL, user_id INTEGER NOT NULL, w0 REAL NOT NULL, w REAL NOT NULL, updated REAL NOT NULL,
             PRIMARY KEY(week, user_id));""")
+        self.db.executescript(metrics.SCHEMA)   # v2.50: anonim ölçüm
         self.db.commit()
         self.tester = None                  # (uid, name, anahtar): yeniden başlatmalarda silinmeyen test hesabı
 
@@ -477,6 +479,17 @@ class Handler(BaseHTTPRequestHandler):
             f = ROOT / "mobil" / "assetlinks.json"
             if f.is_file():
                 return self._send(200, ctype="application/json", body=f.read_bytes())
+        if path == "/olcum":
+            return self._send(200, ctype="text/html; charset=utf-8", body=metrics.PAGE.encode("utf-8"))
+        if path == "/api/metrics/report":
+            if not self.server.admin_key:
+                return self._err(404, "Ölçüm raporu kapalı: sunucuda UCHARF_ADMIN_KEY ayarlı değil.")
+            if not self.server.admin_limit.allow(self._ip()):
+                return self._err(429, "Çok fazla deneme. Biraz sonra tekrar dene.")
+            if not metrics.key_ok(self.server.admin_key, self.headers.get("X-Admin-Key", "")):
+                return self._err(403, "Anahtar yanlış.")
+            st = self.server.store
+            return self._send(200, {"report": metrics.report(st.db, st.lock), "persist": bool(getattr(self.server, "persist", False))})
         if path == "/api/health":
             return self._send(200, {"ok": True, "version": VERSION, "persist": bool(getattr(self.server, "persist", False))})
         if path == "/api/leaderboard":
@@ -572,6 +585,10 @@ class Handler(BaseHTTPRequestHandler):
         st = self.server.store
         if path == "/api/clientlog":
             return self._clientlog(body)
+        if path == "/api/metric":
+            if not self.server.metric_limit.allow(self._ip()):
+                return self._send(200, {"ok": False})
+            return self._send(200, {"ok": metrics.put(st.db, st.lock, body.get("aid"), body.get("m"))})
         if path == "/api/account/delete":
             # oturum anahtarı veya kullanıcı adı ile; her durumda parola tekrar istenir
             if not self.server.login_limit.allow(self._ip()):
@@ -773,6 +790,9 @@ def make_server(host, port, state_dir, payments="off", config=None, store_sandbo
     srv.login_limit = Limiter(10, 600)      # IP başına 10 dk'da 10 giriş denemesi
     srv.reg_limit = Limiter(5, 3600)        # IP başına saatte 5 hesap
     srv.log_limit = Limiter(20, 600)        # IP başına 10 dk'da 20 hata kaydı
+    srv.metric_limit = Limiter(60, 600)     # IP başına 10 dk'da 60 ölçüm (aynı ağdaki birkaç oyuncu)
+    srv.admin_limit = Limiter(10, 600)      # rapor anahtarı denemesi
+    srv.admin_key = str(cfg.get("UCHARF_ADMIN_KEY", "") or "").strip()
     srv.log_path, srv.log_lock = state_dir / "client-errors.log", RLock()
     srv.google_id = str(cfg.get("GOOGLE_CLIENT_ID", "") or "").strip()
     srv.google_sandbox = bool(google_sandbox)

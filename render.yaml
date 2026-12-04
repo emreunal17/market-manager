@@ -21,6 +21,8 @@ services:
         sync: false          # isteğe bağlı: test hesabı adı (Render panelinden girin)
       - key: UCHARF_TEST_PASS
         sync: false          # isteğe bağlı: test hesabı parolası (Render panelinden girin, koda yazmayın)
+      - key: UCHARF_ADMIN_KEY
+        sync: false          # isteğe bağlı: /olcum rapor sayfasının anahtarı (Render panelinden girin, koda yazmayın)
       - key: GOOGLE_CLIENT_ID
         sync: false          # isteğe bağlı: Google ile giriş için Render panelinden girin
     disk:

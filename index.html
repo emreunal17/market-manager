@@ -2340,7 +2340,7 @@ const dkey = (p,d)=>p+"-"+d;
 
 /* ========== DURUM ========== */
 let G = null;
-const APP_VER = "2.49.0";
+const APP_VER = "2.50.1";
 /* ========== SES VE MÜZİK (v2.1) ==========
    Tüm sesler Web Audio ile tarayıcıda üretilir (ses dosyası yok). Oyunun rastgele sayı üretecine (rnd) DOKUNMAZ:
    ses Math.random kullanır, böylece simülasyon sonuçları sesten etkilenmez. Ayarlar cihaza özeldir (ucharf_audio). */
@@ -3529,8 +3529,6 @@ function sideDesk(){ const c=G.cur||{}, L=G.months[G.months.length-1]||{}, worth
     <div style="flex:2 1 340px;min-width:0;display:flex;flex-direction:column;gap:14px">
      <section class="dk-c"><header><h2>Şubeler</h2><button data-a="tab" data-v="sube">Tümü</button></header>
       ${rows?`<div class="dkscr"><table><tr><th>Şube</th><th style="text-align:right">Ciro/gün</th><th style="text-align:right">Kâr/gün</th><th style="text-align:right">Durum</th></tr>${rows}</table></div>`:`<div class="pad mut">Henüz şuben yok. <a href="#" data-a="tab" data-v="il" style="color:var(--gem)">Haritadan bir il seç</a>.</div>`}</section>
-     <section class="dk-c"><header><h2>Gelen Kutusu</h2><button data-a="tab" data-v="gelen">Tümünü aç</button></header>
-      <div class="ibl" style="border:0;max-height:none">${inboxList(act.length?act:A,4)||`<div class="pad mut">Yeni mesaj yok.</div>`}</div></section>
     </div>
    </div>`; }
 // görüntüleme sırası: her ilçenin hemen altında kendi beldeleri
@@ -4128,7 +4126,9 @@ function sideBiz(){
    <div class="card">
     ${tutOn()?"":`<div class="upg ic"><span class="cic">📘</span><div class="n"><b>Rehber</b><small>Temel adımları yeniden göster (ödülsüz).</small></div><button class="sm" data-a="tutreplay">Yeniden başlat</button></div>`}
     <div class="upg ic" style="border:0"><span class="cic">🌙</span><div class="n"><b>Arka planda ilerleme</b><small>Oyun kapalıyken her ${OFF_MIN} dakika 1 gün işlenir (en fazla ${offCap()} gün${G.manager?"":"; Bölge Müdürü ile 60"}). Dönünce "Sen yokken" özeti gelir.</small></div>
-    <button class="sm ${G.offOn===false?"":"pri"}" data-a="offtoggle">${G.offOn===false?"Kapalı":"Açık"}</button></div></div>
+    <button class="sm ${G.offOn===false?"":"pri"}" data-a="offtoggle">${G.offOn===false?"Kapalı":"Açık"}</button></div>
+    <div class="upg ic" style="border:0"><span class="cic">📊</span><div class="n"><b>Anonim kullanım istatistiği</b><small>Oyunu geliştirmek için ilerleme sayıları (eğitim adımı, şube sayısı, oyun günü, oynama süresi) rastgele bir cihaz kimliğiyle gönderilir. Ad, e-posta, IP ve oyun kaydı gönderilmez.</small></div>
+    <button class="sm ${anonOff()?"":"pri"}" data-a="anontoggle">${anonOff()?"Kapalı":"Açık"}</button></div></div>
    <div class="row" style="gap:6px"><button class="sm" data-a="save">💾 Kaydet</button><span class="spacer"></span><button class="sm" data-a="reset">🔄 Yeni oyun</button></div>
    ${installCard()}`;
 }
@@ -6437,6 +6437,29 @@ function reportError(m,src,line,stack){
     body:JSON.stringify({v:APP_VER,m:String(m||""),s:String(src||"").replace(location.origin,""),l:line|0,st:String(stack||"").replace(new RegExp(location.origin,"g"),""),lay:document.documentElement.className})}).catch(()=>{}); }catch(e){}
 }
 window.addEventListener("error",e=>reportError(e.message,e.filename,e.lineno,e.error&&e.error.stack));
+// v2.50: anonim kullanım ölçümü. Rastgele cihaz kimliği + ilerleme sayıları gider; ad, e-posta, IP ve oyun kaydı gitmez.
+// İşletme › Oyun'dan kapatılabilir. Sunucu her cihazın yalnızca son görüntüsünü tutar.
+const ANON_KEY="ucharf_anon", ANON_OFF="ucharf_noanon";
+const anonOff=()=>{ try{ return localStorage.getItem(ANON_OFF)==="1"; }catch(e){ return false; } };
+const ANON=(()=>{ try{ const a=JSON.parse(localStorage.getItem(ANON_KEY)); if(a&&/^[a-z0-9]{8,32}$/.test(a.id)) return a; }catch(e){}
+  return {id:Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>(b%36).toString(36)).join(""),ses:0,min:0}; })();
+const anonSave=()=>{ try{ localStorage.setItem(ANON_KEY,JSON.stringify(ANON)); }catch(e){} };
+ANON.ses=(ANON.ses||0)+1; anonSave();
+const anonOK=()=>API_OK&&!anonOff()&&(!SANDBOX||/^(localhost|127\.0\.0\.1)$/.test(location.hostname));
+function anonSnap(){ const g=G, sp={}, cls=document.documentElement.classList;
+  const S=g&&g.stores||[], open=S.filter(s=>s.st!=="setup"), T=g&&g.tut, tdone=!T?S.length>0:(T.done||!!T.replay);
+  S.forEach(s=>{ if(s.spec) sp[s.spec]=(sp[s.spec]||0)+1; });
+  return {v:APP_VER, lay:cls.contains("phone")?"phone":cls.contains("mob")?"mob":"desk", li:CL.token?1:0, ses:ANON.ses, min:ANON.min||0,
+    g:g?1:0, ti:tdone?TUT.length:T?T.i:-1, td:tdone?1:0, st:S.length, op:open.length, pv:g?ownedProvs():0, gd:g?g.day:0,
+    fo:open.length?Math.min(...open.map(s=>s.opened??0)):-1, sp, sb:g&&g.str?Math.max(g.str.best||0,g.str.n||0):0, wc:g&&g.wkWon||0,
+    ipo:LEG&&LEG.runs?LEG.runs.length:0}; }
+let anonLast=0;
+function anonSend(force){ if(!anonOK()) return; const now=Date.now(); if(!force&&now-anonLast<60e3) return; anonLast=now;
+  try{ fetch("/api/metric",{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify({aid:ANON.id,m:anonSnap()})}).catch(()=>{}); }catch(e){} }
+setInterval(()=>{ if(!document.hidden){ ANON.min=(ANON.min||0)+1; anonSave(); } },60e3);
+setInterval(()=>anonSend(),5*60e3);
+setTimeout(()=>anonSend(true),15e3);
+document.addEventListener("visibilitychange",()=>{ if(document.hidden) anonSend(true); });
 window.addEventListener("unhandledrejection",e=>{const r=e.reason; reportError("unhandled: "+(r&&r.message||r),"",0,r&&r.stack);});
 
 async function loadLeaderboard(force){
@@ -6595,6 +6618,7 @@ document.addEventListener("click",e=>{
     case "price": s.price=+v; s.cp={}; break;
     case "spec": setSpec(s,v); break;
     case "streak": showStreak(); return;
+    case "anontoggle": try{ if(anonOff()) localStorage.removeItem(ANON_OFF); else localStorage.setItem(ANON_OFF,"1"); }catch(_){} toast(anonOff()?"📊 Anonim istatistik kapatıldı":"📊 Anonim istatistik açıldı"); break;
     case "mmore": showMore(); return;
     case "brx": BRX=!BRX; break;
     case "spx": { const id=+v; SPX.has(id)?SPX.delete(id):SPX.add(id); break; }
