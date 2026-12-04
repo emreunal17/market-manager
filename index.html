@@ -290,6 +290,8 @@ html.mob .runb,html.mob .crumb{display:none}
 .dk-c .pad{padding:12px 14px}
 .dk-c table{width:100%}
 .dk-c td,.dk-c th{padding:7px 10px}
+.dkscr{max-height:300px;overflow-y:auto;overscroll-behavior:contain}
+.dkscr th{position:sticky;top:0;background:var(--panel);z-index:1}
 .ibx{display:flex;flex-wrap:wrap;min-height:420px}
 .ibl{flex:1 1 270px;min-width:0;border-right:1px solid var(--line);max-height:68vh;overflow-y:auto}
 .ibl button{display:flex;align-items:flex-start;gap:10px;width:100%;padding:10px 14px;border:0;border-top:1px solid #ffffff0d;border-radius:0;background:transparent;text-align:left;color:var(--txt);cursor:pointer}
@@ -1795,7 +1797,7 @@ const dkey = (p,d)=>p+"-"+d;
 
 /* ========== DURUM ========== */
 let G = null;
-const APP_VER = "2.38.0";
+const APP_VER = "2.38.1";
 /* ========== SES VE MÜZİK (v2.1) ==========
    Tüm sesler Web Audio ile tarayıcıda üretilir (ses dosyası yok). Oyunun rastgele sayı üretecine (rnd) DOKUNMAZ:
    ses Math.random kullanır, böylece simülasyon sonuçları sesten etkilenmez. Ayarlar cihaza özeldir (ucharf_audio). */
@@ -2860,7 +2862,7 @@ function sideDesk(){ const c=G.cur||{}, L=G.months[G.months.length-1]||{}, worth
   const dep=Object.keys(G.depots||{}).length, share=natShare();
   const k=(l,v,sub,cl)=>`<div><small>${l}</small><b class="${cl||""}">${v}</b><small>${sub}</small></div>`;
   const A=inboxItems(), act=A.filter(x=>!x.news);
-  const rows=[...G.stores].sort((a,b)=>(b.t.rev||0)-(a.t.rev||0)).slice(0,8).map(st=>{ const [s2,why]=storeState(st);
+  const rows=[...G.stores].sort((a,b)=>(b.t.rev||0)-(a.t.rev||0)).map(st=>{ const [s2,why]=storeState(st);
     return `<tr data-a="store" data-v="${st.id}" style="cursor:pointer"><td><b>${placeName(st.p,st.d)}</b> <small class="mut">Sv${st.lvl}</small><br><small class="mut">${PROV[st.p].name}</small></td><td style="text-align:right">${moneyK(st.t.rev||0)}</td><td style="text-align:right" class="${(st.t.profit||0)>=0?"pos":"neg"}">${moneyK(st.t.profit||0)}</td><td style="text-align:right"><span class="pill" style="${s2==="ok"?"color:var(--ok)":s2==="bad"?"color:var(--bad)":"color:var(--warn)"}">${s2==="ok"?"İyi":why}</span></td></tr>`; }).join("");
   return `<div class="dk-h"><div><h1>Genel Bakış</h1><span class="mut">${esc(G.brand)} · ${G.stores.length} şube · ${ownedProvs()} il${dep?" · "+dep+" bölge deposu":""}</span></div></div>
    <div class="dk-k">
@@ -2874,7 +2876,7 @@ function sideDesk(){ const c=G.cur||{}, L=G.months[G.months.length-1]||{}, worth
       <div class="ibl" style="border:0;max-height:none">${inboxList(act.length?act:A,7)}</div></section>
     <div style="flex:2 1 340px;min-width:0;display:flex;flex-direction:column;gap:14px">
      <section class="dk-c"><header><h2>Şubeler</h2><button data-a="tab" data-v="sube">Tümü</button></header>
-      ${rows?`<div><table><tr><th>Şube</th><th style="text-align:right">Ciro/gün</th><th style="text-align:right">Kâr/gün</th><th style="text-align:right">Durum</th></tr>${rows}</table></div>`:`<div class="pad mut">Henüz şuben yok. <a href="#" data-a="tab" data-v="il" style="color:var(--gem)">Haritadan bir il seç</a>.</div>`}</section>
+      ${rows?`<div class="dkscr"><table><tr><th>Şube</th><th style="text-align:right">Ciro/gün</th><th style="text-align:right">Kâr/gün</th><th style="text-align:right">Durum</th></tr>${rows}</table></div>`:`<div class="pad mut">Henüz şuben yok. <a href="#" data-a="tab" data-v="il" style="color:var(--gem)">Haritadan bir il seç</a>.</div>`}</section>
      ${G.tax?`<section class="dk-c"><header><h2>Yaklaşan ödemeler</h2><button data-a="tab" data-v="finans">Finans</button></header><div class="pad">${taxCal()}</div></section>`:""}
     </div>
    </div>`; }
