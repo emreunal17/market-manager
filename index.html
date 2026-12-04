@@ -711,6 +711,84 @@ html.phone.port #rotate{display:flex;position:fixed;inset:0;z-index:200;backgrou
 .entb.lk{opacity:.55;cursor:not-allowed;filter:grayscale(.6)}
 .entb .pill.ok{background:#2ec27e33;color:#7ee2a8}
 @media (max-width:640px){.entgrid{grid-template-columns:1fr}}
+/* ========== v2.35: şube ekranları görsel yenileme ========== */
+body{font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button{transition:background-color .15s,border-color .15s,box-shadow .15s,transform .08s}
+button:active:not(:disabled){transform:translateY(1px)}
+button.pri{background:linear-gradient(180deg,#ef4b57,#d82f3c);border-color:#d82f3c;box-shadow:0 2px 10px #e6394630,0 1px 0 #ffffff2e inset}
+button.pri:hover:not(:disabled){background:linear-gradient(180deg,#f65a65,#e03543);border-color:#e03543}
+button.pri:disabled{background:#273748;border-color:#33475c;color:#93a6b8;box-shadow:none;opacity:.75}
+button.sm{border-radius:9px;min-height:30px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+button.ghost{background:#ffffff08}
+button.up{background:#57c7ff12;border-color:#57c7ff4d;color:#cdeeff}
+button.up:hover:not(:disabled){background:#57c7ff24;border-color:var(--gem)}
+button em{font-style:normal;font-weight:700;margin-left:4px;padding-left:7px;border-left:1px solid #ffffff2c;font-variant-numeric:tabular-nums;opacity:.95}
+#modal h3{font-size:14px;font-weight:800;color:var(--txt);letter-spacing:.15px;margin:20px 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#modal h3::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent);min-width:20px;order:9}
+#modal h3 .pill{font-weight:600}
+.pill{font-weight:600}
+.seg{background:#00000030;padding:3px;border-radius:11px;gap:3px;border:1px solid #ffffff0a}
+.seg button{border:0;background:transparent;border-radius:8px;padding:7px 6px;font-weight:600}
+.seg button:hover:not(:disabled):not(.on){background:#ffffff0d}
+.seg button.on{background:linear-gradient(180deg,#ef4b57,#d82f3c);color:#fff;box-shadow:0 2px 8px #e6394638}
+.seg button small{font-weight:500}.seg button.on small{color:#ffe1e4}
+/* demirbaş kartları */
+.fxg{grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:10px}
+.fxc{position:relative;padding:12px;border-radius:14px;gap:9px;background:linear-gradient(165deg,color-mix(in srgb,var(--fc,#57c7ff) 13%,transparent),transparent 52%),var(--panel2);border:1px solid var(--line);box-shadow:0 4px 16px #00000030}
+.fxc.own{border-color:color-mix(in srgb,var(--fc,#57c7ff) 38%,var(--line))}
+.fxc.none{border-style:dashed;opacity:1;background:var(--panel2)}
+.fxc.none .fxi{filter:saturate(.45);opacity:.8}
+.fxc:hover{border-color:color-mix(in srgb,var(--fc,#57c7ff) 60%,var(--line))}
+.fxh{display:flex;gap:11px;align-items:center}
+.fxc .fxi{width:52px;height:52px;border-radius:14px;background:color-mix(in srgb,var(--fc,#57c7ff) 16%,#0e1620);box-shadow:0 0 0 1px #ffffff12 inset}
+.fxt{flex:1;min-width:0}.fxt>b{display:block;font-size:15px;line-height:1.2;letter-spacing:.1px}
+.fxc .fxlv{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:11.5px;color:var(--gem);font-weight:600}
+.fxc .fxlv.off{color:var(--mut);font-weight:500}
+.fxc .pips i{width:8px;height:8px}
+.fxok{width:22px;height:22px;border-radius:50%;background:var(--ok);color:#06140c;display:grid;place-items:center;font-size:12px;font-weight:900;flex:none;align-self:flex-start;box-shadow:0 0 0 3px #2ec27e22}
+.fxst{display:flex;gap:6px;flex-wrap:wrap}
+.fxst span{display:flex;flex-direction:column;gap:1px;padding:5px 9px;border-radius:9px;background:#ffffff09;border:1px solid #ffffff0e;min-width:56px}
+.fxst small{font-size:9.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;font-weight:700}
+.fxst b{font-size:13px;font-variant-numeric:tabular-nums}
+.fxc .fxe{font-size:12.5px;line-height:1.45}
+.fxc .fxn{font-size:11.5px;line-height:1.4;color:#b8c7d5;padding:7px 9px;border-radius:9px;background:#57c7ff0c;border:1px dashed #57c7ff38}
+.fxc .fxn span{display:block;color:var(--gem);font-weight:700;font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:1px}
+.fxc .fxn.max{background:#2ec27e10;border:1px solid #2ec27e3a;color:#8fe3b8;font-weight:600}
+.fxf{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.fxf button{flex:1 1 auto;white-space:nowrap}
+.fxf button.sell{flex:0 0 auto;color:var(--mut)}
+.fxlock{flex:1;text-align:center;font-size:12px;color:var(--mut);padding:7px;border-radius:9px;background:#ffffff07;border:1px dashed var(--line)}
+/* reyon kartları */
+.catgrid{gap:10px}
+.catc{padding:12px;border-radius:14px;gap:6px;background:linear-gradient(165deg,color-mix(in srgb,var(--cc,#57c7ff) 14%,transparent),transparent 50%),var(--panel2);box-shadow:0 4px 16px #00000030}
+.catc:not(.off){border-color:color-mix(in srgb,var(--cc,#57c7ff) 32%,var(--line))}
+.catc.off{background:var(--panel2)}
+.cath{gap:10px}.catn{flex:1;font-size:14.5px;line-height:1.2}
+.catr{display:flex;flex-direction:column;align-items:flex-end;line-height:1.1}.catr small{font-size:9.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;font-weight:700}.catr b{font-size:16px;font-variant-numeric:tabular-nums}
+.catc .cpr{background:#00000030;padding:3px;border-radius:10px;gap:3px;border:1px solid #ffffff0a}
+.catc .cpr button{border:0;background:transparent;border-radius:7px;padding:5px 0;font-weight:600}
+.catc .cpr button:hover:not(.on){background:#ffffff0d}
+.catc .cpr button.on{background:var(--gem);color:#08131f;box-shadow:0 2px 8px #57c7ff40}
+.catc .cpr button.def{outline:1px dashed #ffffff40;outline-offset:-2px}
+.catc .stk .bar{height:9px}
+/* ekip */
+.crew{grid-template-columns:42px 1fr auto 78px;border:1px solid #ffffff0d;border-radius:12px;background:#ffffff05;margin:6px 0;padding:9px 10px}
+.crew:last-of-type{border-bottom:1px solid #ffffff0d}
+.crew .cic2{width:42px;height:42px;border-radius:12px;background:#ffffff0c;display:grid;place-items:center;font-size:20px}
+.crew .n b{font-size:14px}
+.crew .cc{background:#00000030;border-radius:99px;padding:3px;gap:4px;border:1px solid #ffffff0a}
+.crew .cc button{width:30px;height:30px;min-height:30px;padding:0;border-radius:50%;font-size:16px;border:0;background:#ffffff10}
+.crew .cc button:hover:not(:disabled){background:#ffffff1e}
+.crew .cc b{font-size:18px;min-width:26px;font-variant-numeric:tabular-nums}
+.crew.bad{background:#ff5d5d0e;border-color:#ff5d5d45}
+.crew.warn{border-color:#f5a52440}
+.roster .chip{background:#ffffff08;border-color:#ffffff12}
+/* sevkiyat */
+.rc{display:inline-block;min-width:30px;border-radius:6px;padding:2px 5px;font-weight:800;font-size:11px;line-height:1.3}
+.stkrow{margin:7px 0;gap:10px}.stkn{width:190px;font-size:12.5px;display:flex;align-items:center;gap:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stkrow .bar{height:9px}
+@media (max-width:640px){.crew{grid-template-columns:36px 1fr auto}.crew .cic2{width:36px;height:36px}.stkn{width:140px}.fxg{grid-template-columns:1fr 1fr}.fxc{padding:10px}.fxc .fxi{width:44px;height:44px}}
+@media (max-width:440px){.fxg{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1175,7 +1253,8 @@ const FIX = {
          d:"Milli Piyango, sayısal oyunlar ve iddaa bayiliği. En az 400 m² mağaza (Sv2) ve 25 m² ayrı alan ister; teminat yatırılır, onay ~20 gün sürer. Hasılattan %8 komisyon kazanırsın.",
          ef:["Müşterilerin ~%5'i kupon oynar","Oynayan +%30, müşteri +%2","Oynayan +%60, müşteri +%4"]},
 };
-const FIX_LV_COST = [1,1.6,2.6];         // seviyeye göre birim fiyat çarpanı (yeni alınan birim tipin seviyesinde gelir)
+const FIX_LV_COST = [1,1.6,2.6];
+const FIX_COL = {raf:"#4dabf7",sut:"#a8dcff",et:"#e5484d",kasa:"#ffd43b",firin:"#f28c28",tekel:"#a1887f",sans:"#2f9e44"};   // v2.35: kart vurgu rengi         // seviyeye göre birim fiyat çarpanı (yeni alınan birim tipin seviyesinde gelir)
 const KASA_T = [380,460,540], RAF_R = [1,0.85,0.72], COLD_FIRE = [0.6,0.45,0.32], COLD_SALE = [1,1.05,1.1], FIRIN_T = [0.08,0.11,0.14];
 const fxN = (s,k)=>s.fx&&s.fx[k]?s.fx[k].n:0;
 const FXL = (s,k)=>fxN(s,k)?s.fx[k].l:0;                 // 0 = yok
@@ -1689,7 +1768,7 @@ const dkey = (p,d)=>p+"-"+d;
 
 /* ========== DURUM ========== */
 let G = null;
-const APP_VER = "2.34.0";
+const APP_VER = "2.35.0";
 /* ========== SES VE MÜZİK (v2.1) ==========
    Tüm sesler Web Audio ile tarayıcıda üretilir (ses dosyası yok). Oyunun rastgele sayı üretecine (rnd) DOKUNMAZ:
    ses Math.random kullanır, böylece simülasyon sonuçları sesten etkilenmez. Ayarlar cihaza özeldir (ucharf_audio). */
@@ -1875,7 +1954,7 @@ const BELDE_RENT = 0.6;   // beldede kira ilçe kirasının %60'ı
 const BELDE_REACH = 3;   // belde marketi çevre köylere de hizmet verir: müşteri havzası belde nüfusunun 3 katı
 const hasDepot = reg=>!!((reg) in G.depots);
 const loanLimit = ()=>(3e6+G.stores.length*1e6)*G.infl;
-const provStores = p=>G.stores.filter(s=>s.p===p);
+const provStores = p=>G?G.stores.filter(s=>s.p===p):[];
 const ownedProvs = ()=>new Set(G.stores.map(s=>s.p)).size;
 
 /* ========== SİMÜLASYON ========== */
@@ -3873,10 +3952,10 @@ function stCat(s){
     if(cs.on) btn=c.must?`<span class="pill">Zorunlu</span>`:`<button class="sm" data-a="cat" data-v="${c.k}" title="${cs.inv?"Raftaki ürünler iade edilmez":""}">Kaldır</button>`;
     else if(!room){ const F=FIX[f], u=fixUnit(f,s.fx[f].l), fit=fxN(s,f)<F.max&&floorUsed(s)+F.m2<=floorCap(s);
       const u2=u+(c.fixed&&!s.tbel?tekBelge(s.p,s.d):0);
-      btn=`<button class="sm pri" data-a="catfx" data-v="${c.k}" ${!fit||G.cash<u2?"disabled":""} title="${fit?`${F.n} alınır ve reyon açılır`:"Zemin alanı yetmiyor: mağazayı büyüt ya da demirbaş sat"}">${fixGi(f,18)} ${f==="raf"?"Raf al ve aç":F.n+" al ve aç"} · ${money(u2)}</button>`; }
+      btn=`<button class="sm pri" data-a="catfx" data-v="${c.k}" ${!fit||G.cash<u2?"disabled":""} title="${fit?`${F.n} alınır ve reyon açılır`:"Zemin alanı yetmiyor: mağazayı büyüt ya da demirbaş sat"}">${fixGi(f,18)} ${f==="raf"?"Raf al ve aç":f==="tekel"?"Kabin al ve aç":"Dolap al ve aç"}<em>${money(u2)}</em></button>`; }
     else btn=`<button class="sm pri" data-a="cat" data-v="${c.k}">Reyonu aç</button>`;
     const sc=cs.stock<15?"var(--bad)":cs.stock<35?"var(--warn)":"var(--ok)";
-    return `<div class="catc ${cs.on?"":"off"}"><div class="row"><span class="cic" style="background:${CAT_COL[c.k]}2a">${catGi(c.k,34)}</span><b style="flex:1">${c.n}</b>${cs.on&&cs.inv?`<b style="font-size:16px">${money(cs.rev)}</b>`:""}</div>
+    return `<div class="catc ${cs.on?"":"off"}" style="--cc:${CAT_COL[c.k]}"><div class="row cath"><span class="cic" style="background:${CAT_COL[c.k]}2a">${catGi(c.k,34)}</span><b class="catn">${c.n}</b>${cs.on&&cs.inv?`<span class="catr"><small>Dün</small><b>${money(cs.rev)}</b></span>`:""}</div>
       <small class="mut">${c.d}</small>
       <div class="row" style="font-size:11.5px;margin:4px 0;flex-wrap:wrap;gap:2px 8px"><span>Marj <b>%${Math.round(m*100)}</b></span><span class="mut">Sepet payı %${Math.round(c.share*100)}</span>${plShare(c.k)?`<span class="mut">🏷️ özel marka %${plShare(c.k)*100}</span>`:""}${c.perish?'<span class="mut">❄ Bozulabilir</span>':""}</div>
       ${c.fixed?`<div class="mut" style="font-size:11px;margin:2px 0">🔒 Etiket fiyatı sabit · KDV %20 · ÖTV alış fiyatında${s.tbel?" · 📜 Satış belgesi var":` · 📜 Satış belgesi ${money(tekBelge(s.p,s.d))}`}<br>🔞 18 yaş altına satılmaz: kasada kimlik kontrolü${nearSchool(s)?`<br>🏫 Okula 100 m'den yakın: <b>alkol satılamaz</b>, yalnız sigara`:shiftOf(s).alc<0.999?`<br>🌙 22.00–06.00 alkol satılmaz: alkol açık saatlerin trafiğinin %${Math.round(shiftOf(s).alc*100)}'inde satılabiliyor`:"<br>🌙 22.00–06.00 alkol satışı yasak"}</div>`
@@ -3938,13 +4017,13 @@ function hoursPicker(s,compact){ const sh=shiftOf(s), n=needRoles(s,estCust(s)),
   return `<div class="card" style="margin-top:6px;font-size:12.5px">
     <div class="row" style="flex-wrap:wrap;gap:6px"><b style="width:64px">Açılış</b><div class="seg" style="flex:1">${OPEN_H.map(h=>b("o:"+h,fmtH(h),!sh.all&&sh.o===h)).join("")}</div></div>
     <div class="row" style="flex-wrap:wrap;gap:6px;margin-top:4px"><b style="width:64px">Kapanış</b><div class="seg" style="flex:1">${CLOSE_H.map(h=>b("c:"+h,fmtH(h),!sh.all&&sh.c===h)).join("")}${b("24","7/24",sh.all)}</div></div>
-    <div class="mut" style="margin-top:6px">⏰ <b>${sh.h}</b> · ${sh.H} saat açık · müşteri ${sh.tr>=1?"+":"−"}%${Math.abs(Math.round((sh.tr-1)*100))} (08–22'ye göre) · elektrik ×${sh.util.toFixed(2).replace(".",",")}${sh.night?` · gece zammı +%${(sh.night*100).toFixed(1).replace(".",",")}`:""}</div>
+    <div class="mut" style="margin-top:6px">⏰ <b>${sh.h}</b> · ${sh.H} saat açık · ${Math.abs(sh.tr-1)<0.005?"standart müşteri yoğunluğu":`müşteri ${sh.tr>=1?"+":"−"}%${Math.abs(Math.round((sh.tr-1)*100))} (08–22'ye göre)`} · elektrik ×${sh.util.toFixed(2).replace(".",",")}${sh.night?` · gece zammı +%${(sh.night*100).toFixed(1).replace(".",",")}`:""}</div>
     <div style="margin-top:4px">🗓️ <b>${P.length} vardiya</b>: ${P.map(p=>`${p.n} ${fmtH(p.a)}–${fmtH(p.b)}`).join(" · ")}</div>
     ${compact?`<div style="margin-top:4px">👥 Açılışta otomatik işe alınacak kadro: <b>${n.kas}</b> kasiyer, <b>${n.rey}</b> reyon görevlisi${n.kasap?`, <b>${n.kasap}</b> kasap`:""}</div>`:""}
     <div class="mut" style="margin-top:4px;font-size:11.5px">İş Kanunu: haftada 45 saat (6 gün × 7,5 saat + 1 saat mola), haftada 1 gün izin, yılda 14 gün ücretli izin. Her açık saatte en az 1 kasiyer ve 1 reyon görevlisi bulunur; saat değişince kadro yeniden hesaplanır.</div></div>`; }
 function rotaCard(s){ const R=rota(s), GN=["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"], ros=staffRoster(s), wk=Math.floor(G.day/7);
-  const col={S:"#ffd43b",A:"#f28c28",G:"#7048e8",T:"#2f9e44","İ":"#56687a"};
-  const cell=k=>`<td style="text-align:center;padding:2px"><span style="display:inline-block;min-width:22px;border-radius:5px;padding:1px 4px;font-weight:700;font-size:11px;background:${col[k]}${k==="İ"?"55":"33"};color:${k==="İ"?"var(--mut)":"inherit"}">${k}</span></td>`;
+  const col={S:"#ffd43b",A:"#ff922b",G:"#b197fc",T:"#51cf66","İ":"#56687a"};
+  const cell=k=>`<td style="text-align:center;padding:2px"><span class="rc" style="background:${col[k]}${k==="İ"?"22":"26"};color:${k==="İ"?"var(--mut)":col[k]}">${k==="İ"?"İzin":k}</span></td>`;
   const body=R.rows.map((x,j)=>`<tr><td style="white-space:nowrap;padding:2px 6px 2px 0">${ROLES[x.r].ic} ${ros[j]?ros[j].name:""}</td>${x.days.map(cell).join("")}<td class="mut" style="text-align:right;font-size:11px">${x.days.filter(d=>d!=="İ").length*LAW.day} sa</td></tr>`).join("");
   const gp=R.gaps.slice(0,3).map(([r,d,p])=>`${GN[d]} ${p.n.toLocaleLowerCase("tr")}: ${ROLES[r].n.toLocaleLowerCase("tr")} yok`).join(" · ");
   return `<div class="card" style="margin-top:8px;font-size:12px"><div class="row"><b>📅 Bu haftanın vardiya çizelgesi</b><span class="spacer"></span><span class="pill">${wk+1}. hafta · her hafta döner</span></div>
@@ -3955,7 +4034,7 @@ function rotaCard(s){ const R=rota(s), GN=["Pzt","Sal","Çar","Per","Cum","Cmt",
 function stSev(s){
   const P=PROV[s.p], t=s.t, truck=TRUCK*G.infl*(hasDepot(P.reg)?0.4:1)*(0.7+0.075*onCats(s).length);
   const bars=onCats(s).filter(c=>s.cats[c.k].inv).map(c=>{ const v=s.cats[c.k].stock, sc=v<15?"var(--bad)":v<35?"var(--warn)":"var(--ok)";
-    return `<div class="row" style="margin:4px 0"><span style="width:170px;font-size:12.5px">${catGi(c.k,18)} ${c.n}</span><div class="bar"><i style="width:${v}%;background:${sc}"></i></div><span style="width:38px;text-align:right;font-size:12px">${Math.round(v)}%</span></div>`; }).join("");
+    return `<div class="row stkrow"><span class="stkn">${catGi(c.k,20)} ${c.n}</span><div class="bar"><i style="width:${v}%;background:${sc}"></i></div><span style="width:38px;text-align:right;font-size:12px">${Math.round(v)}%</span></div>`; }).join("");
   return `<h3 id="ss-deliv" class="h3i">${gi("t_sev",20)} Tır sevkiyatı sıklığı</h3>
    <div class="seg">${[1,2,3,4].map(n=>`<button data-a="deliv" data-v="${n}" class="${s.delivery===n?"on":""}">${n===1?"Her gün":n+" günde bir"}<br><small>≈ ${money(truck*30/n)}/ay</small></button>`).join("")}</div>
    <div class="card" style="margin-top:8px;font-size:12.5px">
@@ -4051,19 +4130,24 @@ function fixSection(s){
     const roomOk=fu+F.m2<=fc, can=n<F.max&&roomOk;
     const used=k==="raf"||k==="sut"||k==="et"||k==="tekel"?catUsing(s,k):k==="kasa"&&s.st!=="setup"?1:0;
     const lotBlock=k==="sans"&&s.lvl<LOT.lvl, tem=k==="sans"&&!n?LOT.tem*G.infl:0;
-    const buy=n>=F.max?`<span class="pill own">${F.max>1?"En fazla":"Var"}</span>`
-      :lotBlock?`<span class="pill" title="Şans oyunları bayiliği için en az ${SIZE_M2[LOT.lvl-1]} m² mağaza gerekir">🔒 Sv${LOT.lvl}+ (${SIZE_M2[LOT.lvl-1]} m²)</span>`
-      :`<button class="sm ${n?"":"pri"}" data-a="fxbuy" data-v="${k}" ${!can||G.cash<unit+tem?"disabled":""} title="${roomOk?(tem?`Bayilik başvurusu: köşe ${money(unit)} + iade edilir teminat ${money(tem)}`:""):"Zemin alanı yetmiyor: mağazayı büyüt ya da demirbaş sat"}">${n?"+1 adet":"Satın al"} · ${money(unit+tem)}</button>`;
-    const upb=n&&l<3?`<button class="sm" data-a="fxup" data-v="${k}" ${G.cash<up(k)?"disabled":""} title="${F.lv[l]}: ${F.ef[l]}">⬆ Geliştir · ${money(up(k))}</button>`:"";
-    const sell=n>used?`<button class="sm" data-a="fxsell" data-v="${k}" title="1 adet sat (değerinin %40'ı): +${money(unit*0.4)}">1 sat</button>`:"";
-    const meta=n?`<span>Sahip <b>${n}</b>${F.max>1?` / ${F.max}`:""}</span>${k==="kasa"||k==="firin"||k==="sans"?"":`<span>Kullanımda <b>${used}</b></span>`}<span>${F.m2} m²/adet</span>${k==="sans"&&s.lot?`<span>${lotOn(s)?"✅ Bayilik aktif":`⏳ Onay: ${s.lot.r-G.day} gün`}</span>`:""}`
-      :`<span>Henüz yok</span><span>${F.m2} m²/adet</span>`;
-    return `<div class="fxc ${n?"":"none"}">
-      <div class="row" style="gap:10px"><span class="fxi">${fixGi(k,44)}</span><div style="flex:1;min-width:0"><b>${F.n}</b>
-        ${n?`<div class="fxlv">${F.lv[l-1]} · Seviye ${l}/3</div>`:""}<div class="fxmeta">${meta}</div></div></div>
+    const why=!roomOk?"Zemin alanı yetmiyor: mağazayı büyüt ya da demirbaş sat":G.cash<unit+tem?"Kasada yeterli para yok":"";
+    const buy=n>=F.max?""
+      :lotBlock?`<span class="fxlock" title="Şans oyunları bayiliği için en az ${SIZE_M2[LOT.lvl-1]} m² mağaza gerekir">🔒 En az ${SIZE_M2[LOT.lvl-1]} m² (Sv${LOT.lvl}) mağaza</span>`
+      :`<button class="sm ${n?"ghost":"pri"}" data-a="fxbuy" data-v="${k}" ${!can||G.cash<unit+tem?"disabled":""} title="${tem?`Bayilik başvurusu: köşe ${money(unit)} + iade edilir teminat ${money(tem)}. `:""}${why}">${n?"+ 1 adet":"Satın al"}<em>${money(unit+tem)}</em></button>`;
+    const upb=n&&l<3?`<button class="sm up" data-a="fxup" data-v="${k}" ${G.cash<up(k)?"disabled":""} title="${F.lv[l]}: ${F.ef[l]}">⬆ Geliştir<em>${money(up(k))}</em></button>`:"";
+    const sell=n>used?`<button class="sm ghost sell" data-a="fxsell" data-v="${k}" title="1 adet sat (değerinin %40'ı): +${money(unit*0.4)}">Sat</button>`:"";
+    const st=[["Adet",n?`${n}${F.max>1?` / ${F.max}`:""}`:"—"]];
+    if(n&&(k==="raf"||k==="sut"||k==="et"||k==="tekel")) st.push(["Kullanımda",used]);
+    st.push(["Alan",`${F.m2} m²`]);
+    if(k==="sans"&&s.lot) st.push(["Bayilik",lotOn(s)?"✅ Aktif":`⏳ ${s.lot.r-G.day} gün`]);
+    return `<div class="fxc ${n?"own":"none"}" style="--fc:${FIX_COL[k]||"#57c7ff"}">
+      <div class="fxh"><span class="fxi">${fixGi(k,40)}</span><div class="fxt"><b>${F.n}</b>
+        ${n?`<div class="fxlv"><span class="pips">${[1,2,3].map(i=>`<i class="${i<=l?"on":""}"></i>`).join("")}</span>${F.lv[l-1]}</div>`:`<div class="fxlv off">Henüz yok</div>`}</div>
+        ${n?`<span class="fxok" title="${F.max>1&&n>=F.max?"En fazla adet":"Sahipsin"}">✓</span>`:""}</div>
+      <div class="fxst">${st.map(([a,b])=>`<span><small>${a}</small><b>${b}</b></span>`).join("")}</div>
       <div class="fxe">${n?F.ef[l-1]:F.d}</div>
-      ${n&&l<3?`<div class="fxn mut">Sonraki seviye, ${F.lv[l]}: ${F.ef[l]}</div>`:""}
-      <div class="row" style="gap:4px;flex-wrap:wrap;justify-content:flex-end;margin-top:auto">${sell}${buy}${upb}</div></div>`; }).join("");
+      ${n&&l<3?`<div class="fxn"><span>Sonraki · ${F.lv[l]}</span>${F.ef[l]}</div>`:n?`<div class="fxn max">★ En üst seviye</div>`:""}
+      <div class="fxf">${sell}${buy}${upb}</div></div>`; }).join("");
   const need=s.st==="setup"&&Object.keys(plan.buy).length?`<div class="qset"><span style="flex:1;font-size:13px"><b>Açılış için eksik:</b> ${planText(plan)}</span><button class="pri" data-a="qfix" ${G.cash<plan.cost||!plan.room?"disabled":""}>Eksikleri al · ${money(plan.cost)}</button></div>`:"";
   return `<h3 id="ss-fix" class="h3i">${gi("t_fix",20)} Demirbaş <span class="pill">Günlük kapasite: ${fmt(cap)} müşteri</span></h3>
    ${need}
