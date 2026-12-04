@@ -1795,7 +1795,7 @@ const dkey = (p,d)=>p+"-"+d;
 
 /* ========== DURUM ========== */
 let G = null;
-const APP_VER = "2.37.5";
+const APP_VER = "2.38.0";
 /* ========== SES VE MÜZİK (v2.1) ==========
    Tüm sesler Web Audio ile tarayıcıda üretilir (ses dosyası yok). Oyunun rastgele sayı üretecine (rnd) DOKUNMAZ:
    ses Math.random kullanır, böylece simülasyon sonuçları sesten etkilenmez. Ayarlar cihaza özeldir (ucharf_audio). */
@@ -4353,15 +4353,16 @@ let V=null;
 const rnd = Math.random;   // görsel rastgelelik oyun RNG'sini etkilemesin
 function vLayout(s){
   const sh={};
-  const oc=onCats(s), G4=vGrid(oc.length);   // v2.37.5: 6'dan fazla reyonda 4 sütun (tekel eklenince 7. reyon üst üste biniyordu)
-  oc.forEach((c,i)=>{const [x,y,w,row]=G4.at(i);
-    sh[c.k]={k:c.k,x,y,w,h:58,cx:x+w/2,front:row?314:198,cor:x-30,row};});
+  // v2.38: sabit yerleşim. Arka sıra: kuru gıda (fırının önü) · süt · et (soğuk duvarın önü) · içecek;
+  // ön sıra: aktüel (girişin yanı) · temizlik · tekel (kasaya yakın). Reyon kapalıysa yerinde kampanya adası durur.
+  const used=new Set(); onCats(s).forEach(c=>{ let i=V_SLOT[c.k]; if(i==null||used.has(i)) i=[0,1,2,3,4,5,6,7].find(j=>!used.has(j)); used.add(i);
+    const [x,y,w,row]=vSlot(i); sh[c.k]={k:c.k,x,y,w,h:58,cx:x+w/2,front:row?314:198,cor:x-30,row,slot:i}; });
   const n=kasaCount(s), open=staffRoster(s).filter(r=>r.role==="Kasiyer").length, ks=[];
   for(let i=0;i<n;i++) ks.push({i,x:220+(i+0.5)*(560/n),y:452,open:i<open});
   return {sh,ks,open};
 }
-function vGrid(n){ const cols=n>6?4:3, w=cols===4?150:180, st=cols===4?190:240, x0=cols===4?110:150;
-  return {cols,n:cols*2,w,at:i=>{const col=i%cols,row=Math.floor(i/cols)?1:0;return [x0+col*st,row?232:118,w,row];}}; }
+const V_SLOT={temel:0,sut:1,et:2,icecek:3,aktuel:4,temizlik:5,tekel:6};
+const vSlot=i=>{ const col=i%4,row=i>=4?1:0; return [110+col*190,row?232:118,150,row]; };
 function vLotto(x){   // şans oyunları köşesi: çıkışın yanında bayi tezgâhı
   const X=122,Y=444; x.save(); x.shadowColor="rgba(0,0,0,.35)"; x.shadowBlur=8; x.shadowOffsetX=3; x.shadowOffsetY=5;
   x.fillStyle=shade(G.color,-0.35); rr(x,X,Y,84,40,5); x.fill(); x.restore();
@@ -4443,13 +4444,14 @@ function vUpdate(s,L,dt){
   V.agents=V.agents.filter(a=>!a.dead);
   // --- reyon görevlileri: stoğu en düşük rafa gidip dizer
   const crewN=staffRoster(s).filter(r=>r.role==="Reyon").length, ros=staffRoster(s).filter(r=>r.role==="Reyon");
-  while(V.crew.length<crewN) V.crew.push({x:80,y:120,pts:[],wait:rnd()*2});
+  while(V.crew.length<crewN) V.crew.push({x:850,y:112,pts:[],wait:rnd()*2});
   V.crew.length=crewN;
   V.crew.forEach((c,i)=>{c.name=ros[i].name;c.tired=ros[i].tired;
     if(c.wait>0){c.wait-=dt;return;}
     if(!c.pts.length){ if(!keys.length)return;
       const k=[...keys].sort((a,b)=>s.cats[a].stock-s.cats[b].stock)[Math.floor(rnd()*Math.min(2,keys.length))];
-      c.pts=[[80,340],...shelfPath(L.sh[k]).slice(0,-1).map(p=>[p[0]+8,p[1]+(p[2]?6:0),p[2]])]; c.job=k; return; }
+      const pv=c.job&&L.sh[c.job]?shelfPath(L.sh[c.job]):null, back=pv?pv.slice(pv.findIndex(p=>p[2])+1):[[850,124],[850,340]];   // v2.38: önce koridora dön, rafların içinden geçme
+      c.pts=[...back,...shelfPath(L.sh[k]).slice(0,-1).map(p=>[p[0]+8,p[1]+(p[2]?6:0),p[2]])]; c.job=k; return; }
     const p=c.pts[0]; if(moveTo(c,p[0],p[1],dt,70)){ c.pts.shift(); if(p[2]){c.wait=2.5+rnd()*2;c.bub="📦";c.bubT=2.5;} }
     if(c.bubT>0)c.bubT-=dt;
   });
@@ -4509,14 +4511,14 @@ function vIsland(x,X,Y,i){   // boş reyon yerinde kampanya adası (palet teşhi
   x.save(); x.shadowColor="rgba(0,0,0,.35)"; x.shadowBlur=4; x.shadowOffsetY=2; x.fillStyle="#e03131"; rr(x,X+90-w/2,Y-8,w,15,7.5); x.fill(); x.restore();
   x.fillStyle="#fff"; x.textAlign="center"; x.fillText(t,X+90,Y+2.6); x.textAlign="left";
 }
-function vWallShelf(x,T){   // soğuk dolap yoksa arka duvarda kuru gıda rafları
-  for(let i=0;i<9;i++){ const fx=262+i*64;
+function vWallShelf(x,T,x0,n){   // arka duvarda kuru gıda rafları
+  for(let i=0;i<n;i++){ const fx=x0+i*64;
     x.fillStyle=shade(T.shelf,0.15); rr(x,fx,33,60,26,2); x.fill(); x.fillStyle=shade(T.shelf,-0.35); x.fillRect(fx+2,35,56,21);
     const pals=Object.values(PROD_PAL);
     for(let r=0;r<2;r++) for(let k=0;k<7;k++){ const pal=pals[Math.floor(hsh(i,k+r*9)*pals.length)], v=hsh(i*17+k,r+31), bx=fx+3.5+k*7.7, by=36.5+r*10;
       x.fillStyle=pal[Math.floor(v*pal.length)]; rr(x,bx,by,6.4,8.5,1); x.fill(); x.fillStyle="rgba(255,255,255,.38)"; x.fillRect(bx,by,6.4,1.6); }
     x.fillStyle="#ffd43b"; x.fillRect(fx+2,45.6,56,1.1); x.fillRect(fx+2,55.4,56,1.1); }
-  x.fillStyle=lgrad(x,0,59,0,70,[[0,"rgba(0,0,0,.16)"],[1,"rgba(0,0,0,0)"]]); x.fillRect(262,59,576,11);
+  x.fillStyle=lgrad(x,0,59,0,70,[[0,"rgba(0,0,0,.16)"],[1,"rgba(0,0,0,0)"]]); x.fillRect(x0,59,n*64-4,11);
 }
 function vCheckoutDecor(x,L){
   const n=L.ks.length, lane=560/Math.max(1,n);
@@ -4585,35 +4587,47 @@ function vBg(s,L){
   // giriş paspası
   x.fillStyle="#3b3f45"; rr(x,62,512,66,30,3); x.fill(); x.strokeStyle="rgba(255,255,255,.12)"; for(let i=66;i<126;i+=4){ x.beginPath(); x.moveTo(i,515); x.lineTo(i,539); x.stroke(); }
   x.fillStyle=G.color; x.font="900 9px system-ui"; x.textAlign="center"; x.fillText(G.brand.slice(0,10),95,530); x.textAlign="left";
-  // --- depo odası
-  x.fillStyle=dark?"#3c3f4a":"#c9c3b5"; x.fillRect(30,30,100,74);
-  for(let i=0;i<200;i++){ x.fillStyle="rgba(0,0,0,.05)"; x.fillRect(30+hsh(i,21)*100,30+hsh(i,22)*74,2,2); }
+  // --- v2.38: bölge zeminleri (fırın sıcak ton, soğuk reyon mavi ton)
+  if(fxN(s,"firin")){ x.fillStyle=dark?"rgba(255,170,90,.06)":"rgba(255,190,120,.16)"; x.fillRect(34,34,250,76); }
+  if(cold){ x.fillStyle=dark?"rgba(120,190,255,.07)":"rgba(150,205,240,.20)"; x.fillRect(286,34,368,150); }
+  // --- depo odası (sağ arka köşe)
+  x.fillStyle=dark?"#3c3f4a":"#c9c3b5"; x.fillRect(770,30,100,74);
+  for(let i=0;i<200;i++){ x.fillStyle="rgba(0,0,0,.05)"; x.fillRect(770+hsh(i,21)*100,30+hsh(i,22)*74,2,2); }
   const pallet=(px,py,n)=>{ x.fillStyle="#b08850"; x.fillRect(px,py,26,22); x.fillStyle="#8e6b3a"; for(let k=0;k<3;k++) x.fillRect(px,py+k*9.5,26,3);
     for(let k=0;k<n;k++){ const bx=px+1+(k%2)*12.5, by=py+1+Math.floor(k/2)*10.5; x.fillStyle=k%3?"#c79a5b":"#b9874a"; x.fillRect(bx,by,11.5,9.5);
       x.fillStyle="rgba(255,255,255,.35)"; x.fillRect(bx+5,by,1.5,9.5); x.strokeStyle="rgba(60,40,20,.35)"; x.lineWidth=0.8; x.strokeRect(bx,by,11.5,9.5); } };
-  pallet(36,38,4); pallet(66,38,3); pallet(96,38,4); pallet(36,70,2);
-  x.fillStyle=dark?"#c9c9c9":"#5b5140"; x.font="bold 9px system-ui"; x.fillText("DEPO",70,92);
-  x.strokeStyle=T.wall; x.lineWidth=5; x.beginPath(); x.moveTo(130,30); x.lineTo(130,104); x.lineTo(98,104); x.moveTo(62,104); x.lineTo(30,104); x.stroke();
-  x.fillStyle="rgba(0,0,0,.08)"; x.fillRect(62,104,36,6);
-  // --- fırın
+  pallet(778,38,4); pallet(808,38,3); pallet(838,38,4); pallet(838,70,2);
+  x.fillStyle=dark?"#c9c9c9":"#5b5140"; x.font="bold 9px system-ui"; x.fillText("DEPO",782,92);
+  x.strokeStyle=T.wall; x.lineWidth=5; x.beginPath(); x.moveTo(770,30); x.lineTo(770,104); x.lineTo(802,104); x.moveTo(838,104); x.lineTo(870,104); x.stroke();
+  x.fillStyle="rgba(0,0,0,.08)"; x.fillRect(802,104,36,6);
+  // --- fırın bölümü: fırınlar + ekmek rafı + önde camlı satış tezgâhı
   if(fxN(s,"firin")){
-    x.fillStyle=lgrad(x,140,34,140,82,[[0,"#d9dde2"],[1,"#a8b0b8"]]); rr(x,140,34,92,46,4); x.fill();
-    x.fillStyle="#6b7280"; rr(x,146,38,38,24,3); x.fill(); rr(x,188,38,38,24,3); x.fill();
-    for(let i=0;i<8;i++){ const bx=146+i*10.5, by=68; x.fillStyle="#7a4b22"; rr(x,bx,by,9,9,2); x.fill();
-      x.fillStyle=i%3?"#d08b3e":"#b96f2a"; x.beginPath(); x.ellipse(bx+4.5,by+4.5,3.8,2.6,0.4,0,7); x.fill();
-      x.strokeStyle="rgba(255,235,200,.7)"; x.lineWidth=0.7; x.beginPath(); x.moveTo(bx+2.5,by+4); x.lineTo(bx+6,by+3.2); x.stroke(); }
-  }
-  // --- duvar tipi soğuk dolaplar
+    x.fillStyle="#7a3e12"; rr(x,40,33,240,9,2); x.fill(); x.fillStyle="#fff"; x.font="bold 7.5px system-ui"; x.textAlign="center"; x.fillText("🥖 FIRIN · TAZE EKMEK",160,40); x.textAlign="left";
+    x.fillStyle=lgrad(x,0,42,0,68,[[0,"#d9dde2"],[1,"#a8b0b8"]]); rr(x,40,42,140,26,3); x.fill();
+    for(const ox of [46,92,138]){ x.fillStyle="#4b5563"; rr(x,ox,45,38,20,3); x.fill(); x.fillStyle="#1f2937"; rr(x,ox+4,49,30,12,2); x.fill(); }
+    x.fillStyle="#8a5a2b"; rr(x,186,42,94,26,2); x.fill();
+    for(let r=0;r<2;r++) for(let i=0;i<8;i++){ const bx=190+i*11, by=45+r*11; x.fillStyle=(i+r)%3?"#d08b3e":"#b96f2a"; x.beginPath(); x.ellipse(bx+4.5,by+4,4.4,3,0.25,0,7); x.fill();
+      x.strokeStyle="rgba(255,235,200,.7)"; x.lineWidth=0.7; x.beginPath(); x.moveTo(bx+2,by+3.6); x.lineTo(bx+7,by+2.8); x.stroke(); }
+    x.save(); x.shadowColor="rgba(0,0,0,.3)"; x.shadowBlur=6; x.shadowOffsetY=3; x.fillStyle="#e9ecef"; rr(x,58,74,206,18,3); x.fill(); x.restore();
+    x.fillStyle="rgba(190,225,245,.55)"; rr(x,61,76,200,9,2); x.fill();
+    for(let i=0;i<16;i++){ const bx=64+i*12.2, v=hsh(i,77); x.fillStyle=v<.4?"#d9a35b":v<.7?"#c9853b":"#e7c07a"; x.beginPath(); x.ellipse(bx+4,80.5,4.6,2.6,0,0,7); x.fill(); }
+    x.fillStyle="#7a3e12"; x.fillRect(58,88,206,3);
+  } else vWallShelf(x,T,40,3);
+  // --- soğuk duvar: süt ve et reyonlarının hemen arkasında
   if(cold){
-    for(let i=0;i<9;i++){ const fx=262+i*64;
-      x.fillStyle="#9aa4ae"; rr(x,fx,33,60,28,2); x.fill(); x.fillStyle="#dff1fb"; x.fillRect(fx+3,36,54,20);
-      for(let k=0;k<12;k++){ const cx=fx+6+(k%6)*9, cy=40+Math.floor(k/6)*9, v=hsh(i*13+k,5);
+    x.fillStyle="#1f5f86"; rr(x,290,33,360,9,2); x.fill(); x.fillStyle="#fff"; x.font="bold 7.5px system-ui"; x.textAlign="center"; x.fillText("❄ SOĞUK REYON",470,40); x.textAlign="left";
+    x.save(); x.translate(0,9);
+    for(let i=0;i<6;i++){ const fx=290+i*60;
+      x.fillStyle="#9aa4ae"; rr(x,fx,33,58,24,2); x.fill(); x.fillStyle="#dff1fb"; x.fillRect(fx+3,35,52,18);
+      for(let k=0;k<12;k++){ const cx=fx+6+(k%6)*8.6, cy=39+Math.floor(k/6)*8.5, v=hsh(i*13+k,5);
         x.fillStyle=v<.35?"#ffffff":v<.6?"#fff3bf":v<.8?"#ffd6e0":"#cfe8ff"; rr(x,cx-3,cy-3,7,7,2); x.fill();
         x.fillStyle=["#1c7ed6","#e03131","#2f9e44","#f08c00"][Math.floor(v*4)]; x.fillRect(cx-3,cy-3,7,2); }
-      x.fillStyle="rgba(170,215,245,.35)"; x.fillRect(fx+3,36,54,20); x.fillStyle="rgba(255,255,255,.45)"; x.beginPath(); x.moveTo(fx+10,36); x.lineTo(fx+18,36); x.lineTo(fx+8,56); x.lineTo(fx+3,56); x.closePath(); x.fill();
-      x.fillStyle="#6b7680"; x.fillRect(fx+29,36,2,20); }
-    const g=x.createLinearGradient(0,61,0,92); g.addColorStop(0,"rgba(150,205,240,.35)"); g.addColorStop(1,"rgba(150,205,240,0)"); x.fillStyle=g; x.fillRect(262,61,576,31);
-  } else vWallShelf(x,T);
+      x.fillStyle="rgba(170,215,245,.35)"; x.fillRect(fx+3,35,52,18); x.fillStyle="rgba(255,255,255,.45)"; x.beginPath(); x.moveTo(fx+10,35); x.lineTo(fx+17,35); x.lineTo(fx+8,53); x.lineTo(fx+3,53); x.closePath(); x.fill();
+      x.fillStyle="#6b7680"; x.fillRect(fx+28,35,2,18); }
+    x.restore();
+    const g=x.createLinearGradient(0,66,0,96); g.addColorStop(0,"rgba(150,205,240,.35)"); g.addColorStop(1,"rgba(150,205,240,0)"); x.fillStyle=g; x.fillRect(290,66,360,30);
+  } else vWallShelf(x,T,290,5);
+  vWallShelf(x,T,680,1);
   // --- reyon gövdeleri (gondol ve buzdolabı adaları)
   for(const h of Object.values(L.sh)){
     const fr=isFridgeCat(h.k);
@@ -4628,7 +4642,7 @@ function vBg(s,L){
     if(T.trim){ x.strokeStyle=T.trim; x.lineWidth=1.5; rr(x,h.x-4,h.y-2,h.w+8,h.h+4,4); x.stroke(); }
     x.fillStyle="rgba(255,255,255,.28)"; x.fillRect(h.x-2,h.y-2,h.w+4,1.5); x.fillStyle="rgba(0,0,0,.22)"; x.fillRect(h.x-2,h.y+h.h+0.5,h.w+4,1.5);
   }
-  { const GR=vGrid(Object.keys(L.sh).length); for(let i=Object.keys(L.sh).length;i<GR.n;i++){ const [X,Y,W]=GR.at(i); x.save(); x.translate(X,Y); x.scale(W/180,1); vIsland(x,0,0,i); x.restore(); } }
+  { const taken=new Set(Object.values(L.sh).map(h=>h.slot)); for(let i=0;i<8;i++) if(!taken.has(i)){ const [X,Y,W]=vSlot(i); x.save(); x.translate(X,Y); x.scale(W/180,1); vIsland(x,0,0,i); x.restore(); } }
   if(fxN(s,"sans")) vLotto(x);
   // --- kasa bankoları ve şeritler
   for(const k0 of L.ks){ const k={i:k0.i,x:0,y:0}; x.save(); x.translate(k0.x,k0.y); x.scale(kasaSc(L),1);
@@ -4838,10 +4852,8 @@ function vDraw(s,L){
   if(look().theme==="bahar"){ x.font="18px system-ui"; ["🌷","🌼","🌸","🌻"].forEach((f,i)=>{x.fillText(f,4+i*3,40+i*140);x.fillText(f,876-i*3,70+i*140);}); }
   // fırın: sıcak ışık + buhar
   if(fxN(s,"firin")){ const fl=0.75+Math.sin(now/180)*0.12+Math.sin(now/67)*0.06;
-    [[146,38],[188,38]].forEach(([ox,oy])=>{ const g=x.createRadialGradient(ox+19,oy+12,1,ox+19,oy+12,20); g.addColorStop(0,`rgba(255,170,60,${fl})`); g.addColorStop(1,"rgba(255,90,20,.15)"); x.fillStyle=g; rr(x,ox+3,oy+3,32,18,2); x.fill(); });
-    for(let i=0;i<4;i++){ const t=((now/2600)+i/4)%1; x.fillStyle=`rgba(255,255,255,${0.35*(1-t)})`; x.beginPath(); x.arc(160+i*20+Math.sin(t*6+i)*4,34-t*26,3+t*6,0,7); x.fill(); }
-    vLabel(x,186,31,"🥖 Fırın","rgba(122,62,18,.9)"); }
-  if(fxN(s,"et")||fxN(s,"sut")){ x.fillStyle=dark?"#9fd3ff":"#1f5f86"; x.font="bold 9px system-ui"; x.fillText("❄ SOĞUK REYON",266,72); }
+    [46,92,138].forEach(ox=>{ const g=x.createRadialGradient(ox+19,55,1,ox+19,55,18); g.addColorStop(0,`rgba(255,170,60,${fl})`); g.addColorStop(1,"rgba(255,90,20,.15)"); x.fillStyle=g; rr(x,ox+4,49,30,12,2); x.fill(); });
+    for(let i=0;i<5;i++){ const t=((now/2600)+i/5)%1; x.fillStyle=`rgba(255,255,255,${0.3*(1-t)})`; x.beginPath(); x.arc(62+i*28+Math.sin(t*6+i)*4,44-t*22,3+t*6,0,7); x.fill(); } }
   // otomatik kayar kapılar
   const near=(px,py)=>V.agents.some(a=>Math.abs(a.x-px)<38&&Math.abs(a.y-py)<52);
   V.dE=(V.dE||0)+((near(95,545)?1:0)-(V.dE||0))*Math.min(1,dtv*7); V.dX=(V.dX||0)+((near(838,545)?1:0)-(V.dX||0))*Math.min(1,dtv*7);
@@ -4889,7 +4901,7 @@ function vDraw(s,L){
   for(const k of L.ks) if(k.open&&cashiers[k.i]){ const r=cashiers[k.i], p=V.cash=V.cash||{}; const a=p[k.i]=p[k.i]||{x:k.x,y:k.y+34,dir:-Math.PI/2};
     a.x=k.x+Math.sin(now/900+k.i)*1.5; a.y=k.y+34; vTraits(a,hsh(s.id,k.i+90)*1e6|0); hit.push([a,"k",{ki:k.i}]);
     list.push({y:a.y,f:()=>{ vPerson(x,a,{shirt:G.color,staff:1}); vLabel(x,a.x,a.y+18,r.name); if(r.tired) vBubble(x,a.x+14,a.y-14,"😓"); }}); }
-  const m=ros[0]; if(m){ const a=V.mgr=V.mgr||{x:150,y:100,dir:Math.PI/2}; a.x=150+Math.sin(now/1400)*6; a.y=98+Math.sin(now/700)*2; vTraits(a,hsh(s.id,7)*1e6|0);
+  const m=ros[0]; if(m){ const a=V.mgr=V.mgr||{x:660,y:100,dir:Math.PI/2}; a.x=660+Math.sin(now/1400)*6; a.y=98+Math.sin(now/700)*2; vTraits(a,hsh(s.id,7)*1e6|0);
     a.dir=Math.PI/2+Math.sin(now/1400)*0.6; hit.push([a,"m"]); list.push({y:a.y,f:()=>{ vPerson(x,a,{shirt:"#2f3742",staff:1}); vLabel(x,a.x,a.y-15,m.name+" · Müdür","rgba(47,55,66,.85)"); }}); }
   const pk=V.pick; if(pk){ const r=11+Math.sin(now/220)*1.5; x.save(); x.strokeStyle="#ffd43b"; x.lineWidth=2.5/Math.sqrt(cam.z); x.shadowColor="#ffd43b"; x.shadowBlur=8;
     x.beginPath(); x.ellipse(pk.x,pk.y+3,r,r*0.62,0,0,7); x.stroke(); x.restore(); }
