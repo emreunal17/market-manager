@@ -1394,7 +1394,7 @@ const PL_REQ = {fason:20, fab:30};
 const FASON_FEE = 250e3;
 const FAB = {temel:[250e6,300],sut:[450e6,360],et:[520e6,390],icecek:[350e6,330],temizlik:[280e6,300]};   // [yatırım ₺, inşaat günü]
 const FAB_OPEX = 0.011;
-const plGain = k=>{ const P=G.pl[k]; return P.m==="fab"?0.10+0.02*(P.q-1):0.05+0.015*(P.q-1); };
+const plGain = k=>{ const P=G.pl[k]; return P.m==="fab"?0.13+0.02*(P.q-1):0.05+0.015*(P.q-1); };
 function regCover(){ const L=Object.keys(REGIONS).map(r=>{ const ps=PLATES.filter(p=>PROV[p].reg===r); return {r,n:ps.length,have:ps.filter(p=>G.stores.some(s=>s.p===p)).length}; });
   return {full:L.filter(x=>x.have>=x.n), best:L.slice().sort((a,b)=>b.have/b.n-a.have/a.n)[0]}; }
 function plReq(k,mode){ const v=volume(k), need=PL_REQ[mode], R=regCover(), out=[];
@@ -1404,7 +1404,7 @@ function plReq(k,mode){ const v=volume(k), need=PL_REQ[mode], R=regCover(), out=
 function plMonthly(k){ const P=G.pl[k]; let c=0; if(P.state===2&&P.m==="fason") c+=FASON_FEE*G.infl; if(P.m==="fab"||P.fb) c+=P.m==="fab"?FAB[k][0]*G.infl*FAB_OPEX:0; return c; }
 function plEst(k,mode){   // raf payı %50, Standart kalite varsayımıyla aylık ek kâr (yalnız marj farkı)
   const L=G.months[G.months.length-1], rev=(L&&L.cat&&L.cat[k])||((G.cur.cat||{})[k]||0)*30/Math.max(1,dateOf(G.day).getDate());
-  const g=mode==="fab"?0.12:0.065, fix=mode==="fab"?FAB[k][0]*G.infl*FAB_OPEX:FASON_FEE*G.infl;
+  const g=mode==="fab"?0.15:0.065, fix=mode==="fab"?FAB[k][0]*G.infl*FAB_OPEX:FASON_FEE*G.infl;
   return rev*0.5*g-fix; }
 const PL_Q_N = ["","Ekonomik","Standart","Premium"];
 const SUPPLIERS = {temel:"Anadolu Gıda A.Ş.",sut:"Yayla Süt",et:"Ova Piliç & Et",icecek:"Pınarbaşı İçecek",temizlik:"Parlak Kimya",aktuel:"DoğuBatı İthalat",tekel:"Trakya Tütün & İçki Dağıtım"}; // kurgusal
@@ -1795,7 +1795,7 @@ const dkey = (p,d)=>p+"-"+d;
 
 /* ========== DURUM ========== */
 let G = null;
-const APP_VER = "2.37.2";
+const APP_VER = "2.37.3";
 /* ========== SES VE MÜZİK (v2.1) ==========
    Tüm sesler Web Audio ile tarayıcıda üretilir (ses dosyası yok). Oyunun rastgele sayı üretecine (rnd) DOKUNMAZ:
    ses Math.random kullanır, böylece simülasyon sonuçları sesten etkilenmez. Ayarlar cihaza özeldir (ucharf_audio). */
@@ -3357,7 +3357,7 @@ function sideSupply(){
       const dev=PL_DEV*G.infl, fc=FAB[c.k][0]*G.infl, rF=plReq(c.k,"fason"), rB=plReq(c.k,"fab");
       const est=m=>{ const e=plEst(c.k,m); return `<span class="${e>=0?"pos":"neg"}">${e>=0?"+":"−"}${moneyK(Math.abs(e))}/ay</span>`; };
       const lock=r=>`<div class="mut" style="font-size:11px;margin-top:4px">🔒 ${r.join(" · ")}</div>`;
-      const fabBox=`<div class="plo"><b>🏭 Kendi fabrikan</b><small>Yatırım ${moneyK(fc)} · inşaat ~${Math.round(FAB[c.k][1]/30)} ay · işletme ${moneyK(fc*FAB_OPEX)}/ay · marj +10–14 puan</small>
+      const fabBox=`<div class="plo"><b>🏭 Kendi fabrikan</b><small>Yatırım ${moneyK(fc)} · inşaat ~${Math.round(FAB[c.k][1]/30)} ay · işletme ${moneyK(fc*FAB_OPEX)}/ay · marj +13–17 puan</small>
           <small>Bugünkü cironla ${est("fab")}${plEst(c.k,"fab")>0?` · geri dönüş ≈ ${Math.ceil(fc/plEst(c.k,"fab"))} ay`:""}</small>
           ${P.fb?`<span class="pill">🏗️ İnşaat sürüyor · ${P.fb-G.day} gün</span>`:rB.length?lock(rB):`<button class="sm pri" data-a="plfab" data-v="${c.k}" ${G.cash<fc?"disabled":""}>Fabrika kur ${moneyK(fc)}</button>`}</div>`;
       if(P.state===0) pl=`<div style="font-size:12px;margin-bottom:6px"><b>🏷️ Özel marka</b> <span class="mut">· iki yol var, karşılaştır:</span></div><div class="plg">
@@ -3382,7 +3382,7 @@ function sideSupply(){
   return pageHead("🤝","Tedarik",`<span class="pill">Merkezi satın alma</span>`)+
    `<div class="pstats">${stTile("💸","Toplam indirim",`+${String(sumB).replace(".",",")} puan`,"pos","Tüm reyonlarda kazanılan tedarikçi indirimi")}${stTile("🎯","Ulaşılabilir",`${sumC} puan`,"","Şube sayınıza göre ulaşabileceğiniz toplam indirim")}
      ${stTile("🏷️","Özel marka",`${nPL} reyon`)}${stTile("🏪","Şube",G.stores.length)}</div>
-   ${helpBox("Pazarlık ve özel marka nasıl çalışır?",`İndirimler ve özel markalar tüm şubelerinize uygulanır. Özel marka müşteri çeker ve marjı artırır. <b>Fason</b>: üretici senin markanla üretir; kurulum düşük, marj +5–8 puan, ${PL_REQ.fason}+ şube ister. <b>Kendi fabrikan</b>: yüz milyonlarca liralık yatırım ve ~1 yıl inşaat, aylık işletme gideri var ama marj +10–14 puan; ${PL_REQ.fab}+ şube ister. İkisi için de bir bölgenin bütün illerinde şube (dağıtım ağı) şarttır. Fasonla başlayıp sonra fabrikaya geçebilirsin. Ulaşabileceğiniz indirim, o reyonu taşıyan şube sayısıyla (hacim) sınırlıdır: 1+ şube 2 puan, 5+ şube 4, 15+ şube 6, 40+ şube 8 puan. Sert pazarlığın şansı düşük ama kazancı yüksektir; başarısız olursa indirim geriler. Sözleşmeler her Ocak'ta yenilenir ve indirimler yarıya iner.`)}
+   ${helpBox("Pazarlık ve özel marka nasıl çalışır?",`İndirimler ve özel markalar tüm şubelerinize uygulanır. Özel marka müşteri çeker ve marjı artırır. <b>Fason</b>: üretici senin markanla üretir; kurulum düşük, marj +5–8 puan, ${PL_REQ.fason}+ şube ister. <b>Kendi fabrikan</b>: yüz milyonlarca liralık yatırım ve ~1 yıl inşaat, aylık işletme gideri var ama marj +13–17 puan; ${PL_REQ.fab}+ şube ister. İkisi için de bir bölgenin bütün illerinde şube (dağıtım ağı) şarttır. Fasonla başlayıp sonra fabrikaya geçebilirsin. Ulaşabileceğiniz indirim, o reyonu taşıyan şube sayısıyla (hacim) sınırlıdır: 1+ şube 2 puan, 5+ şube 4, 15+ şube 6, 40+ şube 8 puan. Sert pazarlığın şansı düşük ama kazancı yüksektir; başarısız olursa indirim geriler. Sözleşmeler her Ocak'ta yenilenir ve indirimler yarıya iner.`)}
    ${cards}`;
 }
 
