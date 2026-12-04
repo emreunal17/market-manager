@@ -536,6 +536,52 @@ html.phone .stabs{top:-12px}
 .sstep .sac{display:flex;gap:5px;flex-wrap:wrap}
 .sstep.done{opacity:.72}.sstep.done .num{background:var(--ok);color:#06210f}
 .sstep.cur{border-color:var(--warn);box-shadow:inset 0 0 0 1px var(--warn)}.sstep.cur .num{background:var(--warn);color:#2a1a00}
+/* v2.29: kuruluş ekranı (oyun içi masa düzeni) */
+.modal-bg.stbg{background:var(--bg);align-items:stretch;justify-content:stretch;padding:0}
+.stw{flex:1;display:flex;flex-direction:column;min-height:0;width:100%}
+.sthd{display:flex;align-items:center;gap:14px;padding:8px 18px;background:#101a24;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.stlogo{height:38px;width:auto;filter:drop-shadow(0 3px 8px #0008)}
+.stacc{font-size:13px}
+.stmain{flex:1;display:flex;min-height:0}
+.stnav{width:230px;flex:none;background:#101a24;border-right:1px solid var(--line);padding:14px 10px;display:flex;flex-direction:column;gap:4px;overflow-y:auto}
+.stnav>small{font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--mut);padding:0 10px 6px}
+.stnav button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:0;border-radius:8px;background:transparent;text-align:left;color:#c3d1de;cursor:pointer}
+.stnav button:hover{background:#182533;border:0}
+.stnav button.on{background:#1d2c3b;color:#fff;box-shadow:inset 3px 0 0 var(--acc)}
+.stnav button i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#1d2c3b;border:1px solid #2f455c;font-weight:700;font-size:12px;flex:none}
+.stnav button.on i{background:var(--acc);border-color:var(--acc);color:#fff}
+.stnav button span{display:flex;flex-direction:column;min-width:0}.stnav button small{font-size:11.5px;color:var(--mut)}
+.stnav .lcard{margin-top:auto;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#0e1720;display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mut)}
+.stnav .lcard b{color:var(--txt);font-size:16px}
+.stcon{flex:999 1 480px;min-width:0;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:14px}
+.stcon .dk-c{scroll-margin-top:12px}
+.stcon .brandin{width:100%;max-width:420px;text-align:left}
+.stcon .lggrid{max-height:none;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px}
+.stleg{font-size:12px}
+.stside{flex:1 1 300px;max-width:360px;min-width:0;overflow-y:auto;padding:20px 20px 20px 0;display:flex;flex-direction:column;gap:14px}
+.stgo{width:100%;min-height:42px;font-size:14.5px;font-weight:700;justify-content:center}
+html.mob .modal-bg.stbg,html.phone .modal-bg.stbg{align-items:stretch}
+.stw{max-height:100%}
+.stsum{display:flex;flex-direction:column;gap:10px;font-size:13px}
+.stsum>div{display:flex;justify-content:space-between;gap:8px}.stsum small{color:var(--mut)}
+.stsum ol{margin:0;padding-left:20px;color:#c3d1de;line-height:1.7;font-size:12.5px}
+.sfront{--c:#e63946;position:relative;height:200px;overflow:hidden;background:linear-gradient(#2b4a6b,#4f7aa3 60%,#7aa6cc)}
+.sfsky{position:absolute;inset:0;background:radial-gradient(circle at 82% 22%,#ffe9a8 0 14px,#ffe9a833 15px 40px,transparent 41px)}
+.sfbld{position:absolute;left:8%;right:8%;bottom:26px;height:132px;background:linear-gradient(#e9e4da,#d5cfc3);border-radius:4px 4px 0 0;box-shadow:0 10px 24px #0006}
+.sfsign{position:absolute;left:50%;top:-14px;transform:translateX(-50%);white-space:nowrap;filter:drop-shadow(0 4px 6px #0007)}
+.sfsign .logo{max-width:none}
+.sfawn{position:absolute;left:-6px;right:-6px;top:30px;height:22px;border-radius:0 0 10px 10px;background:repeating-linear-gradient(90deg,var(--c) 0 18px,#fff 18px 36px);box-shadow:0 6px 8px #0003}
+.sfwin{position:absolute;left:8%;right:30%;top:62px;bottom:0;display:flex;gap:6px}
+.sfwin i{flex:1;background:linear-gradient(135deg,#bfe3ff,#7fb8e0 55%,#a9d5f5);border:3px solid #9aa3ad;border-bottom:0;border-radius:3px 3px 0 0}
+.sfdoor{position:absolute;right:8%;width:18%;top:62px;bottom:0;background:linear-gradient(90deg,#9fd0f0 49%,#6b7d8c 49% 51%,#9fd0f0 51%);border:3px solid #6b7d8c;border-bottom:0}
+.sfwalk{position:absolute;left:0;right:0;bottom:0;height:26px;background:repeating-linear-gradient(90deg,#b8b2a6 0 22px,#aaa498 22px 24px)}
+html.mob .stnav{display:none}
+html.mob .stmain{flex-direction:column;overflow-y:auto}
+html.mob .stcon,html.mob .stside{overflow:visible;max-width:none;padding:12px;flex:none}
+html.mob .stside{padding-top:0}
+.stside>.dk-c,.stcon>.dk-c,.sfront{flex:none}
+html.mob .stlogo{height:28px}
+html.mob .sthd .crumb{display:none}
 .slogo{display:block;width:min(300px,78%);height:auto;margin:-4px auto 2px;filter:drop-shadow(0 8px 16px #0008)}
 .gauge{position:relative;height:12px;border-radius:6px;background:#ffffff12;margin:10px 0 8px;overflow:visible}
 .gauge i{display:block;height:100%;border-radius:6px}
@@ -3946,26 +3992,47 @@ function showStart(msg){
   modalKind="start";
   let brand="", color=COLORS[0];
   const hasSave=!!localStorage.getItem(SAVE_KEY);
-  $("#modal").innerHTML=`<div class="modal-bg"><div class="modal">
-   <h2 style="display:block;text-align:center;margin-bottom:4px"><img class="slogo" src="icons/logo.webp" alt="Market Manager" width="720" height="230"><span class="pill">v${APP_VER}</span></h2>
-   <p class="mut" style="margin-top:0">Kendi indirim marketini kur: dükkân kirala, demirbaş al, ürün sipariş et, aç ve Türkiye'nin 81 iline yayıl.</p>
-   <h3>Market adın</h3>
-   <div class="row" style="flex-wrap:wrap"><input id="bn" class="brandin" maxlength="16" placeholder="Örn. Bereket" autocomplete="off"><span id="bnerr" class="mut" style="font-size:12px">2–16 karakter</span></div>
-   <h3>Tabela rengi</h3><div class="row" id="sws">${COLORS.map((c,i)=>`<span class="sw ${i?"":"on"}" data-c="${c}" style="background:${c}"></span>`).join("")}</div>
-   <h3>Logo <small class="mut" style="font-weight:400">(sonra İşletme → Görünüm bölümünden değiştirebilirsin)</small></h3><div id="lgwrap"></div>
-   <div class="row" style="margin-top:6px"><span class="mut" style="font-size:12px">Önizleme:</span><span id="bprev"></span></div>
-   <h3>Şirket türü</h3><div class="entgrid">${Object.entries(ENT).map(([k,e])=>`<button class="entb ${k==="sahis"?"on":""} ${e.lock?"lk":""}" data-ent="${k}" ${e.lock?"disabled":""}><b>${e.ic} ${e.n}</b>${e.lock?`<span class="pill">🔒 Yakında</span>`:`<span class="pill ok">Seçildi</span>`}<small>${e.d}</small></button>`).join("")}</div>
-   <div class="card" style="margin:12px 0 10px;font-size:13px">💰 Başlangıç sermayesi: <b>${money(START_CASH)}</b><br><span class="mut" style="font-size:12px">Sonraki adımlarda: sermaye paketleri → dükkân yeri (m² fiyat listesi) → kiralama → demirbaş → ürün siparişi → açılış.</span></div>
-   <div class="row" style="flex-wrap:wrap"><button class="pri" id="go">Devam →</button>${hasSave?`<button id="cont">Bu cihazdaki oyuna devam et</button>`:""}</div>
-   <div class="card" style="margin-top:12px">${!API_OK?`<span class="mut" style="font-size:12px">☁️ Bulut kaydı ve liderlik için oyunu sunucuyla açın (<code>python server.py</code>).</span>`
-     :!CL.online?`<span class="mut" style="font-size:12px">☁️ Sunucuya ulaşılamıyor; oyun bu cihaza kaydedilecek.</span>`
-     :CL.token?`<div class="row" style="flex-wrap:wrap"><span style="flex:1;font-size:13px">${avatarOf()} <b>${esc(CL.name)}</b> olarak giriş yapıldı</span>${CL.rev>0?`<button class="sm pri" id="cloudc">Bulut kaydına devam et</button>`:""}<button class="sm" id="lout">Çıkış</button></div>`
-     :`<div class="row"><span class="mut" style="flex:1;font-size:12.5px">☁️ Giriş yap: oyunun buluta kaydedilsin, her cihazdan devam et.</span><button class="sm" id="acct">Giriş / Kayıt</button></div>`}
-     ${msg?`<div style="font-size:12.5px;margin-top:6px;color:var(--warn)">${esc(msg)}</div>`:""}</div>
-   ${API_OK?legalLinks():""}
+  const acct=!API_OK?`<span class="mut" style="font-size:12px">☁️ Bulut kaydı için oyunu sunucuyla açın</span>`
+     :!CL.online?`<span class="mut" style="font-size:12px">☁️ Sunucuya ulaşılamıyor; oyun bu cihaza kaydedilecek</span>`
+     :CL.token?`<span class="stacc">${avatarOf()} <b>${esc(CL.name)}</b></span>${CL.rev>0?`<button class="sm pri" id="cloudc">Bulut kaydına devam et</button>`:""}<button class="sm" id="lout">Çıkış</button>`
+     :`<span class="mut hm" style="font-size:12.5px">☁️ Giriş yap, oyunun buluta kaydedilsin</span><button class="sm" id="acct">Giriş / Kayıt</button>`;
+  const steps=[["stb","Marka adı","Mağazanın tabelasında yazacak"],["stl","Tabela ve logo","Renk ve logo seç"],["ste","Şirket türü","Vergi ve sorumluluk"],["sto","Başla","Sermayeni al, dükkân kirala"]];
+  $("#modal").innerHTML=`<div class="modal-bg stbg"><div class="stw">
+   <header class="sthd"><img class="stlogo" src="icons/logo.webp" alt="Market Manager" width="720" height="230"><span class="crumb">Yeni oyun<span>›</span><b>Şirketini kur</b></span><span class="pill">v${APP_VER}</span><span class="spacer"></span>${acct}</header>
+   <div class="stmain">
+    <nav class="stnav" aria-label="Kuruluş adımları"><small>Kuruluş</small>
+     ${steps.map(([id,n,d],i)=>`<button type="button" data-go="${id}" class="${i?"":"on"}"><i>${i+1}</i><span><b>${n}</b><small>${d}</small></span></button>`).join("")}
+     <div class="lcard" style="cursor:default"><span>Başlangıç sermayesi</span><b>${money(START_CASH)}</b><span>Sermaye paketleriyle artırabilirsin</span></div>
+    </nav>
+    <div class="stcon">
+     <div class="dk-h"><div><h1>Kendi market zincirini kur</h1><span class="mut">Dükkân kirala, demirbaş al, ürün sipariş et, aç ve Türkiye'nin 81 iline yayıl.</span></div></div>
+     ${msg?`<div class="card" style="border-color:var(--warn);color:var(--warn);font-size:13px;margin-bottom:12px">${esc(msg)}</div>`:""}
+     <section class="dk-c" id="stb"><header><h2>1 · Marka adı</h2><span id="bnerr" class="mut" style="font-size:12px">2–16 karakter</span></header>
+      <div class="pad"><input id="bn" class="brandin" maxlength="16" placeholder="Örn. Bereket" autocomplete="off" aria-label="Market adı"></div></section>
+     <section class="dk-c" id="stl"><header><h2>2 · Tabela rengi ve logo</h2><small class="mut">Sonra İşletme › Görünüm'den değiştirebilirsin</small></header>
+      <div class="pad"><div class="row" id="sws" style="flex-wrap:wrap;gap:8px;margin-bottom:12px">${COLORS.map((c,i)=>`<span class="sw ${i?"":"on"}" data-c="${c}" style="background:${c}"></span>`).join("")}</div><div id="lgwrap"></div></div></section>
+     <section class="dk-c" id="ste"><header><h2>3 · Şirket türü</h2></header>
+      <div class="pad"><div class="entgrid">${Object.entries(ENT).map(([k,e])=>`<button class="entb ${k==="sahis"?"on":""} ${e.lock?"lk":""}" data-ent="${k}" ${e.lock?"disabled":""}><b>${e.ic} ${e.n}</b>${e.lock?`<span class="pill">🔒 Yakında</span>`:`<span class="pill ok">Seçildi</span>`}<small>${e.d}</small></button>`).join("")}</div></div></section>
+     ${API_OK?`<div class="stleg">${legalLinks()}</div>`:""}
+    </div>
+    <aside class="stside" id="sto">
+     <section class="dk-c"><header><h2>Önizleme</h2></header>
+      <div class="sfront" id="sfront"><div class="sfsky"></div><div class="sfbld"><div class="sfsign" id="bprev"></div><div class="sfawn"></div>
+       <div class="sfwin"><i></i><i></i><i></i></div><div class="sfdoor"></div></div><div class="sfwalk"></div></div></section>
+     <section class="dk-c"><header><h2>Özet</h2></header><div class="pad stsum">
+      <div><small>Şirket türü</small><b>👤 Şahıs Şirketi</b></div>
+      <div><small>Başlangıç sermayesi</small><b>${money(START_CASH)}</b></div>
+      <ol><li>Sermaye paketi</li><li>Dükkân yeri (m² fiyat listesi)</li><li>Kiralama ve demirbaş</li><li>Ürün siparişi ve açılış</li></ol>
+      <button class="pri stgo" id="go">Şirketi kur ve devam et →</button>
+      ${hasSave?`<button id="cont" style="width:100%">Bu cihazdaki oyuna devam et</button>`:""}
+     </div></section>
+    </aside>
+   </div>
   </div></div>`;
+  $("#modal .stnav").onclick=e=>{ const b=e.target.closest("[data-go]"); if(!b) return; const t=document.getElementById(b.dataset.go); if(t) t.scrollIntoView({behavior:"smooth",block:"start"});
+    document.querySelectorAll("#modal .stnav [data-go]").forEach(x=>x.classList.toggle("on",x===b)); };
   let logo={t:"d",id:"rozet"};
-  const prev=()=>{ $("#bprev").innerHTML=`<span class="logo" style="background:${color};font-size:16px;max-width:none">${logoIconHTML(logo,color,"1.15em",cleanBrand($("#bn").value).trim()||"Market")}<span class="lgt">${esc(cleanBrand($("#bn").value).trim()||"Market adın")}</span></span>`; };
+  const prev=()=>{ const sf=$("#sfront"); if(sf) sf.style.setProperty("--c",color); $("#bprev").innerHTML=`<span class="logo" style="background:${color};font-size:16px;max-width:none">${logoIconHTML(logo,color,"1.15em",cleanBrand($("#bn").value).trim()||"Market")}<span class="lgt">${esc(cleanBrand($("#bn").value).trim()||"Market adın")}</span></span>`; };
   const pick=()=>{ const g=$("#lgwrap .lggrid"), st=g?g.scrollTop:0; $("#lgwrap").innerHTML=logoPicker(logo,color,"lgstart",cleanBrand($("#bn").value).trim()||"Market"); const g2=$("#lgwrap .lggrid"); if(g2) g2.scrollTop=st; prev(); };
   pick(); bindLogoPicker($("#lgwrap"),()=>logo,L=>{logo=L;pick();},()=>pick());
   $("#sws").onclick=e=>{const s=e.target.closest(".sw");if(!s)return;document.querySelectorAll("#sws .sw").forEach(x=>x.classList.remove("on"));s.classList.add("on");color=s.dataset.c;pick();};
