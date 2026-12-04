@@ -1619,7 +1619,7 @@ const dkey = (p,d)=>p+"-"+d;
 
 /* ========== DURUM ========== */
 let G = null;
-const APP_VER = "2.31.0";
+const APP_VER = "2.31.1";
 /* ========== SES VE MÜZİK (v2.1) ==========
    Tüm sesler Web Audio ile tarayıcıda üretilir (ses dosyası yok). Oyunun rastgele sayı üretecine (rnd) DOKUNMAZ:
    ses Math.random kullanır, böylece simülasyon sonuçları sesten etkilenmez. Ayarlar cihaza özeldir (ucharf_audio). */
@@ -2496,6 +2496,7 @@ function updateMap(){
   const ht=mapMode==="heat", mh=$("#mapheat"); if(mh) mh.classList.toggle("on",ht); $("#legend").classList.toggle("heat",ht);
   const HD=ht?heatData():null, xm=mapMode==="exp", me=$("#mapexp"); if(me) me.classList.toggle("on",xm);
   const XS=xm?expState():null;
+  $("#legend").style.display=(xm||ht||rv)?"":"none";   // v2.31.1: normal haritada açıklama kutusu yok
   $("#legend").innerHTML=xm?expLegend(XS):ht?`🔥 ${heatK==="fir"?"Fırsat: yerel marketlerdeki müşteri":"Dünkü ciro"}<br><span class="mut">az</span><span class="hg"></span><span class="mut">çok</span>
       <span class="seg hk"><button class="${heatK==="fir"?"on":""}" data-a="heatk" data-v="fir">Fırsat</button><button class="${heatK==="ciro"?"on":""}" data-a="heatk" data-v="ciro">Ciro</button></span>`
     :rv?`Rakip haritası: ildeki lider${[["me",G.color,esc(G.brand)],...CH_IDS.map(c=>[c,CHAINS[c].col,CHAINS[c].sn])].map(([,col,n])=>`<i style="background:${col}"></i>${n}`).join("")}`
