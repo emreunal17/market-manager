@@ -1620,7 +1620,7 @@ const dkey = (p,d)=>p+"-"+d;
 
 /* ========== DURUM ========== */
 let G = null;
-const APP_VER = "2.31.2";
+const APP_VER = "2.32.0";
 /* ========== SES VE MÜZİK (v2.1) ==========
    Tüm sesler Web Audio ile tarayıcıda üretilir (ses dosyası yok). Oyunun rastgele sayı üretecine (rnd) DOKUNMAZ:
    ses Math.random kullanır, böylece simülasyon sonuçları sesten etkilenmez. Ayarlar cihaza özeldir (ucharf_audio). */
@@ -1778,7 +1778,7 @@ function canOpenIn(p){
 }
 function rentShop(p,d,lvl){
   const q=rentQuote(p,d,lvl), first=!G.stores.length;
-  if(storeAt(p,d)||projAt(p,d)||G.cash<budgetOf(p,d,lvl)||!canBranch().ok||!canOpenIn(p).ok) return null;   // v2.18: açılış bütçesi tamamen karşılanmalı
+  if(storeAt(p,d)||projAt(p,d)||mktRoom(p,d)<1||G.cash<budgetOf(p,d,lvl)||!canBranch().ok||!canOpenIn(p).ok) return null;   // v2.18: açılış bütçesi tamamen karşılanmalı
   G.cash-=q.up; G.cur.other+=q.fit; G.cur.net-=q.fit;     // depozito kasadan çıkar ama gider değildir
   const dv=q.rent*12*DAMGA_KIRA; G.cash-=dv; G.cur.tax=(G.cur.tax||0)+dv; G.cur.net-=dv;   // v2.23: kira sözleşmesi damga vergisi
   const s=addStore(p,d,"rent",lvl); s.dep=q.dep/G.infl; G.bx={rev:0,profit:0,day:G.day};
@@ -1962,7 +1962,7 @@ function rivalNews(){
   const p = PLATES[Math.floor(rand()*PLATES.length)], P=PROV[p];
   const i = Math.floor(rand()*P.districts.length), k=dkey(p,i);
   const c = CH_IDS[Math.floor(rand()*CH_IDS.length)];
-  if(rand()<0.7){ chainAdd(c,k,1); pushNews(`🏪 ${chTag(c)} ${P.name} / ${P.districts[i].name}'de yeni şube açtı.`);}
+  if(rand()<0.7){ if(chainAdd(c,k,1)) pushNews(`🏪 ${chTag(c)} ${P.name} / ${P.districts[i].name}'de yeni şube açtı.`);}
   else if(chainN(c,k)>0){ chainAdd(c,k,-1); pushNews(`🔻 ${chTag(c)} ${P.name} / ${P.districts[i].name} şubesini kapattı.`);}
 }
 
@@ -2035,7 +2035,15 @@ function mgrCard(s){
 /* ---- rakip zincirler (v1.4) ---- */
 const chTag = c=>`<b style="color:${CHAINS[c].col}">${CHAINS[c].n}</b>`;
 const chainN = (c,k)=>(G.rc[k]&&G.rc[k][c])||0;
-function chainAdd(c,k,n){ const o=G.rc[k]||(G.rc[k]={}); o[c]=Math.max(0,(o[c]||0)+n); if(!o[c]) delete o[c]; if(!Object.keys(o).length) delete G.rc[k]; }
+/* v2.32: ilçe market kapasitesi. En küçük market (250 m²) ancak ilçede market başına ~4.000 kişi düşerse başa baş çıkar
+   (simülasyonla ölçüldü). Yerel marketler + zincir şubeleri + sizin şubeniz bu sınırı aşamaz. */
+const POP_PER_MARKET = 4000;
+const mktCap = (p,i)=>{ const D=PROV[p].districts[i]; return Math.max(1,Math.floor(D.pop*(D.belde?BELDE_REACH:1)/POP_PER_MARKET)); };
+const mktCount = (p,i)=>{ const k=dkey(p,i); return (G.rivals[k]||0)+Object.values(G.rc[k]||{}).reduce((a,b)=>a+b,0)+(storeAt(p,i)?1:0)+(projAt(p,i)?1:0); };
+const mktRoom = (p,i)=>mktCap(p,i)-mktCount(p,i);
+function chainAdd(c,k,n,force){
+  if(n>0&&!force){ const [p,i]=k.split("-").map(Number); n=Math.min(n,Math.max(0,mktRoom(p,i))); if(!n) return 0; }
+  const o=G.rc[k]||(G.rc[k]={}); o[c]=Math.max(0,(o[c]||0)+n); if(!o[c]) delete o[c]; if(!Object.keys(o).length) delete G.rc[k]; return n; }
 const warAt = k=>G.wars.find(w=>w.k===k);
 function chainW(k){ const o=G.rc[k]; if(!o) return 0; const W=warAt(k); let w=0;
   for(const c in o) w+=o[c]*CHAINS[c].pow*(W&&W.c===c?WAR_X:1); return w; }
@@ -2046,7 +2054,7 @@ function initChainsAt(p,i,D,k){ const R=G.rivals[k]||1, P=PROV[p];
     const w=CH_IDS.map(c=>CHAINS[c].pref(P)*(0.6+rand()*0.8)), sw=w.reduce((a,b)=>a+b,0);
     let cw=0;   // zincir şubeleri daha çekici: aynı toplam ağırlığa daha az şubeyle ulaşılır
     while(cw<nc-0.5){ let r=rand()*sw, x=0; while(r>w[x]&&x<w.length-1){r-=w[x];x++;} const c=CH_IDS[x];
-      if(cw+CHAINS[c].pow>nc+0.5&&cw>0) break; chainAdd(c,k,1); cw+=CHAINS[c].pow; }
+      if(cw+CHAINS[c].pow>nc+0.5&&cw>0) break; chainAdd(c,k,1,true); cw+=CHAINS[c].pow; }
     G.rivals[k]=Math.max(1,R-nc); }
 function initChains(){ allDistricts(initChainsAt); }
 // v2.3: eski kayıtlarda olmayan (yeni eklenen) ilçelere yerel market + zincir şubesi yerleştir
@@ -2067,17 +2075,17 @@ function chainMonth(nd){
     for(let j=0;j<opens;j++){ let best=null,bs=-1;
       for(let q=0;q<40;q++){ const p=PLATES[Math.floor(rand()*PLATES.length)], i=Math.floor(rand()*PROV[p].districts.length), sc=chainScore(c,p,i)*(0.7+rand()*0.6);
         if(sc>bs){bs=sc;best=[p,i];} }
-      const [p,i]=best; chainAdd(c,dkey(p,i),1);
-      if(storeAt(p,i)) pushNews(`🏪 ${chTag(c)} ${PROV[p].districts[i].name} şubenizin yakınına yeni şube açtı.`);
+      const [p,i]=best; const ad=chainAdd(c,dkey(p,i),1);
+      if(ad&&storeAt(p,i)) pushNews(`🏪 ${chTag(c)} ${PROV[p].districts[i].name} şubenizin yakınına yeni şube açtı.`);
     }
     // 2) doğrudan tepki: kârlı şubelerinizin ilçesine şube aç (zincir büyüdükçe daha sık)
     if(N){ let m=0.04*N*C.aggr; while(m>0){ if(rand()<Math.min(1,m)){
         const pool=G.stores.filter(s=>s.lastProfit>0), s=(pool.length?pool:G.stores)[Math.floor(rand()*(pool.length||N))];
-        chainAdd(c,dkey(s.p,s.d),1); pushNews(`🏪 ${chTag(c)} ${PROV[s.p].districts[s.d].name} şubenizin karşısına şube açtı!`); }
+        if(chainAdd(c,dkey(s.p,s.d),1)) pushNews(`🏪 ${chTag(c)} ${PROV[s.p].districts[s.d].name} şubenizin karşısına şube açtı!`); }
       m-=1; } }
     // 3) küçülme: kalabalık ilçelerde ve sizin baskın olduğunuz yerlerde şube kapatır
     for(let q=0;q<C.open*3;q++){ const p=PLATES[Math.floor(rand()*PLATES.length)], i=Math.floor(rand()*PROV[p].districts.length), k=dkey(p,i), D=PROV[p].districts[i];
-      if(chainN(c,k)>0&&(G.rivals[k]+chainW(k))>D.pop/8500&&rand()<0.5) chainAdd(c,k,-1); }
+      if(chainN(c,k)>0&&(mktRoom(p,i)<0||((G.rivals[k]+chainW(k))>D.pop/8500&&rand()<0.5))) chainAdd(c,k,-1); }
     for(const s of G.stores){ const k=dkey(s.p,s.d);
       if(chainN(c,k)>0&&s.sh>0.35&&!warAt(k)&&rand()<0.3){ chainAdd(c,k,-1); pushNews(`🎉 ${chTag(c)}, ${PROV[s.p].districts[s.d].name}'de size dayanamadı ve şubesini kapattı.`); } }
     // 4) fiyat savaşı
@@ -2097,7 +2105,7 @@ function chainMonth(nd){
 }
 function startWar(c,s){
   const k=dkey(s.p,s.d), D=PROV[s.p].districts[s.d];
-  if(!chainN(c,k)) chainAdd(c,k,1);
+  if(!chainN(c,k)&&!chainAdd(c,k,1)) return false;   // ilçe dolu ve zincirin orada şubesi yok: savaş açamaz
   G.wars.push({c,k,sid:s.id,s:G.day,e:G.day+WAR_DAYS,match:0}); SND.play("war");
   pushNews(`⚔️ ${chTag(c)}, <b>${D.name}</b> şubenize <b>fiyat savaşı</b> açtı! ${WAR_DAYS} gün boyunca müşteri çekişi ×${String(WAR_X).replace(".",",")}. Fiyatınızı "Ucuz" ya da "Çok ucuz" yapıp ${WAR_HOLD} gün dayanırsanız geri çekilir.`);
   toast(`⚔️ <b>${CHAINS[c].n}</b> ${D.name} şubenize fiyat savaşı açtı!`);
@@ -2111,8 +2119,8 @@ function warTick(){
       const cl=Math.min(2,chainN(w.c,w.k)); chainAdd(w.c,w.k,-cl); s.sat=Math.min(1,s.sat+0.05); G.rep=Math.min(1,G.rep+0.01);
       pushNews(`🏆 <b>Fiyat savaşını kazandınız!</b> ${chTag(w.c)} ${D.name}'de geri çekildi${cl?` ve ${cl} şubesini kapattı`:""}. Memnuniyet ve itibar arttı.`);
       toast(`🏆 ${D.name}: fiyat savaşı kazanıldı!`); }
-    else if(G.day>=w.e){ G.wars=G.wars.filter(x=>x!==w); chainAdd(w.c,w.k,2); s.sat=Math.max(0,s.sat-0.05); G.rep=Math.max(0,G.rep-0.01);
-      pushNews(`😞 ${D.name}'deki fiyat savaşını ${chTag(w.c)} kazandı: ilçeye 2 şube daha açtı, itibarınız biraz düştü.`);
+    else if(G.day>=w.e){ G.wars=G.wars.filter(x=>x!==w); const ad=chainAdd(w.c,w.k,2); s.sat=Math.max(0,s.sat-0.05); G.rep=Math.max(0,G.rep-0.01);
+      pushNews(`😞 ${D.name}'deki fiyat savaşını ${chTag(w.c)} kazandı: ${ad?`ilçeye ${ad} şube daha açtı, `:""}itibarınız biraz düştü.`);
       toast(`😞 ${D.name}: fiyat savaşı kaybedildi`); }
   }
 }
@@ -2703,10 +2711,10 @@ function sideProv(){
   const rows=L.slice(0,PVF.n).map(x=>{ const k=dkey(p,x.i), W=warAt(k), f=placePot(x)/potMax;
     return `<div class="dist2${x.D.belde?" belde":""}">
       <div class="n"><b>${W?"⚔️ ":""}${x.D.belde?"🏘️ ":""}${x.D.name}</b>${x.D.belde?`<small class="mut"> · ${P.districts[x.D.parent].name} beldesi</small>`:""}
-        <div class="dm"><span title="Nüfus">👥 ${popS(x.D.pop)}</span><span title="İşyeri kirası (aylık, m² başına)">🏠 ${fmt(m2Price(p,x.i)*G.infl)} ₺/m²</span></div>
+        <div class="dm"><span title="Nüfus">👥 ${popS(x.D.pop)}</span><span title="İşyeri kirası (aylık, m² başına)">🏠 ${fmt(m2Price(p,x.i)*G.infl)} ₺/m²</span><span title="Market sayısı / nüfusun kaldırabileceği en fazla market" class="${mktRoom(p,x.i)<1?"neg":""}">🏪 ${mktCount(p,x.i)}/${mktCap(p,x.i)}</span></div>
         <div class="dm">${rivChips(k)}</div></div>
       <div class="fz" title="Fırsat: rakip başına düşen nüfus (bu ildeki en iyi yere göre)"><span><i style="width:${Math.max(5,f*100).toFixed(0)}%;background:${heatCol(Math.sqrt(f))}"></i></span><small>Fırsat</small></div>
-      <button class="sm ${B.ok?"pri":""}" data-a="open" data-p="${p}" data-d="${x.i}" ${B.ok?"":"disabled"} title="${B.ok?"Kirala ya da inşa et":EX.ok?"Yeni şube hedefleri henüz tamamlanmadı":EX.why}">${B.ok?"Seç":"🔒"}</button></div>`; }).join("");
+      ${mktRoom(p,x.i)<1?`<span class="pill" title="Bu yerde yeni bir marketin kâr edebileceği nüfus kalmadı">Dolu</span>`:`<button class="sm ${B.ok?"pri":""}" data-a="open" data-p="${p}" data-d="${x.i}" ${B.ok?"":"disabled"} title="${B.ok?"Kirala ya da inşa et":EX.ok?"Yeni şube hedefleri henüz tamamlanmadı":EX.why}">${B.ok?"Seç":"🔒"}</button>`}</div>`; }).join("");
   const more=L.length-PVF.n;
   const tile=(ic,l,v,t)=>`<div class="pst" title="${t}"><i>${ic}</i><div><small>${l}</small><b>${v}</b></div></div>`;
   const seg=(a,cur,opts)=>`<div class="seg">${opts.map(([v,n])=>`<button class="${cur===v?"on":""}" data-a="${a}" data-v="${v}">${n}</button>`).join("")}</div>`;
@@ -3339,7 +3347,7 @@ function sellProp(s){ if(!s.own) return; const v=propValue(s)*0.97;
   G.cash+=v; s.own=null; s.ges=false; s.pv=0; s.dep=0;
   pushNews(`🔁 <b>${placeName(s.p,s.d)}</b> binası satıldı ve geri kiralandı: kasaya ${money(v)} girdi, aylık kira ${money(marketRent(s))}.`); }
 function startBuild(p,d,lvl){ const c=buildCost(p,d,lvl);
-  if(!G.stores.length||storeAt(p,d)||projAt(p,d)||G.cash<c||!canBranch().ok||!canOpenIn(p).ok) return null;
+  if(!G.stores.length||storeAt(p,d)||projAt(p,d)||mktRoom(p,d)<1||G.cash<c||!canBranch().ok||!canOpenIn(p).ok) return null;
   G.cash-=c; const pr={id:G.nextId++,p,d,lvl,start:G.day,end:G.day+buildDays(lvl),cost:c/G.infl};
   (G.proj=G.proj||[]).push(pr); G.bx={rev:0,profit:0,day:G.day}; SND.play("build");
   pushNews(`🏗️ <b>${placeName(p,d)} / ${PROV[p].name}</b> arsası alındı; ${SIZE_M2[lvl-1]} m² mağaza inşaatı başladı (${buildDays(lvl)} gün).`); return pr; }
@@ -3571,9 +3579,10 @@ function showRent(p,i,back){
     const busy=!!(storeAt(p,i)||projAt(p,i)), canBuild=G.stores.length>0, bm=mode==="build"&&canBuild;
     const fits=l=>G.cash>=budgetOf(p,i,l), fitLv=[5,4,3,2,1].find(fits)||0;
     const bc=buildCost(p,i,lvl), bd=buildDays(lvl), bv=propBase(p,i,lvl)*G.infl, up=bv*PROP_UPKEEP;
-    const EX=canOpenIn(p), ok=B.ok&&EX.ok&&!busy&&(bm?G.cash>=bc:G.cash>=bud);
+    const EX=canOpenIn(p), full=!busy&&mktRoom(p,i)<1, ok=B.ok&&EX.ok&&!busy&&!full&&(bm?G.cash>=bc:G.cash>=bud);
     const lock=!EX.ok?`<p class="neg" style="font-size:12.5px">🔒 ${EX.why}</p>`:!B.ok?`<p class="neg" style="font-size:12.5px">🔒 Yeni şube hedefleri henüz tamamlanmadı. İlerlemeyi 🏪 Şubeler sekmesinde görebilirsiniz.</p>`
-      :busy?`<p class="neg" style="font-size:12.5px">Bu yerde zaten şubeniz ya da inşaatınız var.</p>`:"";
+      :busy?`<p class="neg" style="font-size:12.5px">Bu yerde zaten şubeniz ya da inşaatınız var.</p>`
+      :full?`<p class="neg" style="font-size:12.5px">🚫 <b>Bu yer doymuş.</b> ${fmt(D.pop)} kişilik ${D.belde?"beldede (çevre köylerle)":"ilçede"} en fazla <b>${mktCap(p,i)}</b> market ayakta kalabilir (her market için ≈ ${fmt(POP_PER_MARKET)} kişi gerekir); şu an <b>${mktCount(p,i)}</b> market var. Yeni bir market burada kâr edemez.</p>`:"";
     const body=bm?`<div class="grid2" style="margin:10px 0">
       <div class="kv"><small>Arsa bedeli</small><b>${money(bc*0.4)}</b></div>
       <div class="kv"><small>İnşaat, tadilat ve tabela</small><b>${money(bc*0.6)}</b></div>
@@ -3597,7 +3606,7 @@ function showRent(p,i,back){
     $("#modal").innerHTML=`<div class="modal-bg"><div class="modal" style="width:min(560px,96vw)">
      <h2>${bm?"🏗️ Mağaza inşa et":"🔑 Dükkân kirala"}<span class="spacer"></span><button class="sm" id="rx">← Geri</button></h2>
      <div style="font-size:15px"><b>${D.belde?"🏘️ ":""}${esc(placeName(p,i))}</b> <span class="mut">${PROV[p].name} · ${REGIONS[PROV[p].reg]}</span></div>
-     <div class="mut" style="font-size:12.5px">${fmt(D.pop)} kişi${D.belde?" (+ çevre köyler)":""} · rakipler: ${rivalLine(k)} · gelir endeksi ${PROV[p].inc.toFixed(2).replace(".",",")}</div>
+     <div class="mut" style="font-size:12.5px">${fmt(D.pop)} kişi${D.belde?" (+ çevre köyler)":""} · market: <b>${mktCount(p,i)} / ${mktCap(p,i)}</b> · rakipler: ${rivalLine(k)} · gelir endeksi ${PROV[p].inc.toFixed(2).replace(".",",")}</div>
      ${canBuild?`<div class="seg modeseg" id="rmode" style="margin-top:10px"><button data-m="rent" class="${bm?"":"on"}">🔑 Dükkân kirala<br><small>hemen kurulum, aylık kira</small></button><button data-m="build" class="${bm?"on":""}">🏗️ Arsa al + inşa et<br><small>${buildDays(1)}–${buildDays(5)} gün, kira yok</small></button></div>`:""}
      <h3>Mağaza büyüklüğü</h3>
      <div class="seg" id="rsz">${SIZE_M2.map((m,j)=>{ const sh=bm?G.cash<buildCost(p,i,j+1):!fits(j+1); return `<button data-l="${j+1}" class="${lvl===j+1?"on":""}${sh?" short":""}">${m} m²<br><small>${bm?moneyK(buildCost(p,i,j+1)):moneyK(rentQuote(p,i,j+1).rent)+"/ay"}</small>${sh?`<em>bütçe yetmez</em>`:""}</button>`; }).join("")}</div>
@@ -3946,14 +3955,15 @@ function showPlaces(){
     &&(!q||x.D.name.toLocaleLowerCase("tr").includes(q)||PROV[x.p].name.toLocaleLowerCase("tr").includes(q)));
   const SO={m2:(a,b)=>a.ri-b.ri,m2d:(a,b)=>b.ri-a.ri,pop:(a,b)=>b.D.pop-a.D.pop,pot:(a,b)=>placePot(b)-placePot(a)};
   L.sort(SO[PLF.sort]||SO.m2);
+  { const fr=x=>!storeAt(x.p,x.i)&&mktRoom(x.p,x.i)<1; const a1=L.filter(x=>!fr(x)), a2=L.filter(fr); L.length=0; L.push(...a1,...a2); }   // v2.32: dolu yerler listenin sonunda
   const provOpts=`<option value="0">Tüm Türkiye</option>`+[...PLATES].sort((a,b)=>PROV[a].name.localeCompare(PROV[b].name,"tr")).map(p=>`<option value="${p}" ${p===PLF.p?"selected":""}>${PROV[p].name}</option>`).join("");
   const rows=L.slice(0,PLF.n).map(x=>{ const k=dkey(x.p,x.i), mine=storeAt(x.p,x.i);
     return `<tr class="plr" data-pl="${x.p}:${x.i}" style="cursor:pointer"><td><b>${x.D.belde?"🏘️ ":""}${esc(x.D.name)}</b><br><small class="mut">${x.D.belde?esc(PROV[x.p].districts[x.D.parent].name)+" / ":""}${PROV[x.p].name}</small></td>
-      <td>${fmt(x.D.pop)}</td><td>${rivCount(k)}</td><td><b>${money(x.ri*G.infl)}</b></td><td>${money(x.ri*250*G.infl)}</td>
-      <td>${mine?`<span class="pill own">Şubeniz</span>`:canOpenIn(x.p).ok?`<button class="sm pri">Seç</button>`:`<span class="pill" title="${esc(canOpenIn(x.p).why)}">🔒</span>`}</td></tr>`; }).join("");
+      <td>${fmt(x.D.pop)}</td><td class="${!mine&&mktRoom(x.p,x.i)<1?"neg":""}">${rivCount(k)+(mine?1:0)} / ${mktCap(x.p,x.i)}</td><td><b>${money(x.ri*G.infl)}</b></td><td>${money(x.ri*250*G.infl)}</td>
+      <td>${mine?`<span class="pill own">Şubeniz</span>`:mktRoom(x.p,x.i)<1?`<span class="pill" title="Bu yerde yeni bir marketin kâr edebileceği nüfus kalmadı">Dolu</span>`:canOpenIn(x.p).ok?`<button class="sm pri">Seç</button>`:`<span class="pill" title="${esc(canOpenIn(x.p).why)}">🔒</span>`}</td></tr>`; }).join("");
   $("#modal").innerHTML=`<div class="modal-bg"><div class="modal" style="width:min(760px,98vw)">
    <h2>📋 Dükkân yeri seç<span class="spacer"></span><button class="sm" id="plx">${G.stores.length?"✕":"← Geri"}</button></h2>
-   <p class="mut" style="margin-top:0;font-size:12.5px">İl, ilçe ve beldeler <b>işyeri m² kira fiyat endeksine</b> göre sıralı. Fiyatı il kira endeksi, yerin büyüklüğü (talep) ve belde indirimi belirler. Ucuz yerde kira düşük ama müşteri az; kalabalık yerde ciro yüksek ama kira ve rekabet de yüksek. <b>Müşteri potansiyeli</b> = nüfus ÷ rakip market sayısı.</p>
+   <p class="mut" style="margin-top:0;font-size:12.5px">İl, ilçe ve beldeler <b>işyeri m² kira fiyat endeksine</b> göre sıralı. Fiyatı il kira endeksi, yerin büyüklüğü (talep) ve belde indirimi belirler. Ucuz yerde kira düşük ama müşteri az; kalabalık yerde ciro yüksek ama kira ve rekabet de yüksek. <b>Müşteri potansiyeli</b> = nüfus ÷ rakip market sayısı. <b>Market</b> sütunu: şu anki market sayısı / nüfusun kaldırabileceği en fazla market (her market için ≈ 4.000 kişi). Dolu yerlere yeni market açılamaz.</p>
    ${G.stores.length?`<p class="mut" style="font-size:12.5px">🔒 Yeni bir ile açmak için o il, şubenizin olduğu bir ile <b>komşu</b> olmalı ve bölgesinde <b>bölge deposu</b> kurulu olmalı. Kilitli yerlerde 🔒 görünür.</p>`:""}
    ${G.stores.length&&!B.ok?`<p class="neg" style="font-size:12.5px">🔒 Yeni şube şartı henüz tutmadı (🏪 Şubeler sekmesinde ilerlemeyi gör). Listeye göz atabilirsin.</p>`:""}
    <div class="row" style="flex-wrap:wrap;gap:6px"><select id="plp">${provOpts}</select>
@@ -3961,7 +3971,7 @@ function showPlaces(){
     <select id="pls"><option value="m2">m² fiyatı: ucuzdan pahalıya</option><option value="m2d" ${PLF.sort==="m2d"?"selected":""}>m² fiyatı: pahalıdan ucuza</option><option value="pop" ${PLF.sort==="pop"?"selected":""}>Nüfus: kalabalıktan</option><option value="pot" ${PLF.sort==="pot"?"selected":""}>Müşteri potansiyeli</option></select>
     <input id="plq" placeholder="Ara: ilçe, belde, il" value="${esc(PLF.q)}" style="flex:1;min-width:120px"></div>
    <div class="mut" style="font-size:12px;margin:6px 0">${fmt(L.length)} yer · kasan ${money(G.cash)}</div>
-   <div style="overflow:auto;max-height:52vh"><table class="stbl pltbl"><tr><th>Yer</th><th>Nüfus</th><th>Rakip</th><th>₺/m²·ay</th><th>250 m² kira</th><th></th></tr>${rows}</table></div>
+   <div style="overflow:auto;max-height:52vh"><table class="stbl pltbl"><tr><th>Yer</th><th>Nüfus</th><th title="İlçedeki market sayısı / nüfusun kaldırabileceği en fazla market">Market</th><th>₺/m²·ay</th><th>250 m² kira</th><th></th></tr>${rows}</table></div>
    ${L.length>PLF.n?`<div class="row" style="margin-top:6px"><span class="spacer"></span><button class="sm" id="plmore">Daha fazla göster (${fmt(L.length-PLF.n)})</button></div>`:""}
   </div></div>`;
   const re=()=>{PLF.n=100;showPlaces();};
