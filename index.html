@@ -559,6 +559,19 @@ html.phone .stabs{top:-12px}
 .stcon .lggrid{max-height:none;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px}
 .stleg{font-size:12px}
 .stside{flex:1 1 300px;max-width:360px;min-width:0;overflow-y:auto;padding:20px 20px 20px 0;display:flex;flex-direction:column;gap:14px}
+/* v2.30: giriş/kayıt ekranı masa düzeninde */
+.aucon{max-width:1060px;margin:0 auto;width:100%}
+.augrid{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:14px;align-items:start}
+.modal-bg.stbg .aucard{background:var(--card,#121c27)}
+.aucard .abody{padding:14px 18px 18px}
+.auside{display:flex;flex-direction:column;gap:14px;min-width:0}
+.auperks{display:flex;flex-direction:column;gap:12px}
+.auperks>div{display:flex;gap:12px;align-items:flex-start}
+.auperks b{display:block;font-size:13.5px}.auperks small{font-size:12px;color:var(--mut);line-height:1.4}
+.aupi{flex:none;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:#1d2c3b;border:1px solid #2f455c;font-size:17px}
+.auprev .sfront{height:170px;border-radius:inherit}
+html.mob .augrid{grid-template-columns:1fr}
+html.mob .auprev{display:none}
 .stgo{width:100%;min-height:42px;font-size:14.5px;font-weight:700;justify-content:center}
 html.mob .modal-bg.stbg,html.phone .modal-bg.stbg{align-items:stretch}
 .stw{max-height:100%}
@@ -1597,7 +1610,7 @@ const dkey = (p,d)=>p+"-"+d;
 
 /* ========== DURUM ========== */
 let G = null;
-const APP_VER = "2.29.0";
+const APP_VER = "2.30.0";
 /* ========== SES VE MÜZİK (v2.1) ==========
    Tüm sesler Web Audio ile tarayıcıda üretilir (ses dosyası yok). Oyunun rastgele sayı üretecine (rnd) DOKUNMAZ:
    ses Math.random kullanır, böylece simülasyon sonuçları sesten etkilenmez. Ayarlar cihaza özeldir (ucharf_audio). */
@@ -5270,15 +5283,14 @@ function showAuth(fromStart,done){
     const svg=(d,s=18)=>`<svg class="aic" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
     const I_MAIL='<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/>', I_USER='<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
           I_LOCK='<rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>', I_EYE='<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>';
-    $("#modal").innerHTML=`<div class="modal-bg"><div class="modal authm">
-     <div class="ahero">
-       <div class="ahbg"></div>
-       ${guest?"":`<button class="sm axb" id="acx" title="Kapat">✕</button>`}
-       <img class="alogo2${lgA?(lgA=false,""):" still"}" src="icons/logo.webp" alt="Market Manager" width="720" height="230">
-       <h2>${reg?"Zincirini kurmaya başla":"Tekrar hoş geldin"}</h2>
-       <p>${reg?"Hesap aç, oyunun buluta kaydedilsin; her cihazdan kaldığın yerden devam et.":"E-posta (ya da eski kullanıcı adın) ve parolanla giriş yap."}</p>
-     </div>
-     <div class="abody">
+    const perks=[["☁️","Bulut kaydı","Oyunun sunucuda saklanır, cihaz değişse de kaybolmaz."],["📱","Her cihazdan devam","Telefonda başla, bilgisayarda kaldığın yerden sürdür."],["🏆","Haftalık lig","Diğer market zincirleriyle yarış, ödülleri topla."],["💎","Elmas cüzdanı","Görev ve başarım elmasların hesabında birikir."]];
+    $("#modal").innerHTML=`<div class="modal-bg stbg"><div class="stw">
+     <header class="sthd"><img class="stlogo" src="icons/logo.webp" alt="Market Manager" width="720" height="230"><span class="crumb">Hesap<span>›</span><b>${reg?"Kayıt ol":"Giriş yap"}</b></span><span class="pill">v${APP_VER}</span><span class="spacer"></span>${guest?"":`<button class="sm" id="acx" title="Kapat">✕ Kapat</button>`}</header>
+     <div class="stmain"><div class="stcon aucon">
+      <div class="dk-h"><div><h1>${reg?"Zincirini kurmaya başla":"Tekrar hoş geldin"}</h1><span class="mut">${reg?"Hesap aç, oyunun buluta kaydedilsin; her cihazdan kaldığın yerden devam et.":"E-posta (ya da eski kullanıcı adın) ve parolanla giriş yap."}</span></div></div>
+      <div class="augrid">
+       <section class="dk-c authm aucard"><header><h2>${reg?"Yeni hesap":"Hesabına gir"}</h2><small class="mut">${reg?"Ücretsiz · 1 dakika":"Kayıtların seni bekliyor"}</small></header>
+        <div class="abody">
       <div class="aseg" role="tablist"><button type="button" class="${reg?"on":""}" data-m="reg">Kayıt ol</button><button type="button" class="${reg?"":"on"}" data-m="login">Giriş yap</button><i style="transform:translateX(${reg?0:100}%)"></i></div>
       <div id="gbox" style="display:flex;flex-direction:column;align-items:center;margin:4px 0"></div>
       <div id="gor" class="aor" style="display:none"><span>veya e-posta ile</span></div>
@@ -5293,7 +5305,16 @@ function showAuth(fromStart,done){
        <div id="acerr" class="aerr">${msg?esc(msg):""}</div>
        <button class="pri abtn" type="submit">${reg?"Hesabımı oluştur":"Giriş yap"}<span>→</span></button>
       </form>
-     </div>
+        </div></section>
+       <aside class="auside">
+        <section class="dk-c"><header><h2>Hesapla neler kazanırsın</h2></header>
+         <div class="pad auperks">${perks.map(([i,t,d])=>`<div><span class="aupi">${i}</span><span><b>${t}</b><small>${d}</small></span></div>`).join("")}</div></section>
+        <section class="dk-c auprev"><div class="sfront"><div class="sfsky"></div><div class="sfbld"><div class="sfsign"><span class="logo" style="background:#e63946;font-size:15px">Senin Marketin</span></div><div class="sfawn"></div>
+         <div class="sfwin"><i></i><i></i><i></i></div><div class="sfdoor"></div></div><div class="sfwalk"></div></div></section>
+       </aside>
+      </div>
+      ${API_OK?`<div class="stleg">${legalLinks()}</div>`:""}
+     </div></div>
     </div></div>`;
     const err=$("#acerr");
     if(googleBtn($("#gbox"),cred=>googleAuth(cred,$("#acok").checked,fromStart,done,err))) $("#gor").style.display="flex";
