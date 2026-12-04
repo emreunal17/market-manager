@@ -1387,12 +1387,12 @@ const PL_DEV = 6e6, PL_DEV_DAYS = 60, PL_Q_COST = [0,2e6,4e6];
 /* v2.37: özel marka iki yoldan kurulur.
    Fason: üretici firma senin markanla üretir. Kurulum = ambalaj/etiket tasarımı, laboratuvar analizleri, GS1 barkod,
    ilk asgari sipariş taahhüdü (~6 Mn ₺). Aylık kalite denetimi + sözleşme yönetimi ~250 B ₺. Üretici kâr payını aldığı için marj kazancı sınırlı.
-   Fabrika: kendi tesisin. Orta ölçekli tesis yatırımı 350–750 Mn ₺ (2026 fiyatı; büyük entegre süt tesisleri 200 M$ düzeyinde),
+   Fabrika: kendi tesisin. Orta ölçekli tesis yatırımı 250–520 Mn ₺ (2026 fiyatı; büyük entegre süt tesisleri 200 M$ düzeyinde),
    inşaat + makine kurulumu 10–13 ay; aylık işletme gideri (personel, enerji, bakım) yatırımın ~%1,1'i. Marj kazancı yüksek.
    Şart: hacim (o reyonu taşıyan şube sayısı) + bir bölgenin bütün illerinde en az 1 şube (dağıtım ağı). */
 const PL_REQ = {fason:20, fab:30};
 const FASON_FEE = 250e3;
-const FAB = {temel:[350e6,300],sut:[650e6,360],et:[750e6,390],icecek:[500e6,330],temizlik:[400e6,300]};   // [yatırım ₺, inşaat günü]
+const FAB = {temel:[250e6,300],sut:[450e6,360],et:[520e6,390],icecek:[350e6,330],temizlik:[280e6,300]};   // [yatırım ₺, inşaat günü]
 const FAB_OPEX = 0.011;
 const plGain = k=>{ const P=G.pl[k]; return P.m==="fab"?0.10+0.02*(P.q-1):0.05+0.015*(P.q-1); };
 function regCover(){ const L=Object.keys(REGIONS).map(r=>{ const ps=PLATES.filter(p=>PROV[p].reg===r); return {r,n:ps.length,have:ps.filter(p=>G.stores.some(s=>s.p===p)).length}; });
@@ -1795,7 +1795,7 @@ const dkey = (p,d)=>p+"-"+d;
 
 /* ========== DURUM ========== */
 let G = null;
-const APP_VER = "2.37.1";
+const APP_VER = "2.37.2";
 /* ========== SES VE MÜZİK (v2.1) ==========
    Tüm sesler Web Audio ile tarayıcıda üretilir (ses dosyası yok). Oyunun rastgele sayı üretecine (rnd) DOKUNMAZ:
    ses Math.random kullanır, böylece simülasyon sonuçları sesten etkilenmez. Ayarlar cihaza özeldir (ucharf_audio). */
