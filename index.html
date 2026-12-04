@@ -360,8 +360,6 @@ html.mob .runb,html.mob .crumb{display:none}
 .dk-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
 .dk-k>div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}
 .dk-k small{font-size:11.5px;color:var(--mut)}
-/* v2.52.2: sayı kutularındaki etiketlerde her kelimenin baş harfi büyük (lang=tr: i→İ) */
-.dk-k small,.kv small,.pst small,.stat small,.kpis small{text-transform:capitalize}
 .dk-k b{font-size:21px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dk-g{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
 .dk-c{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}
@@ -2357,7 +2355,7 @@ const dkey = (p,d)=>p+"-"+d;
 
 /* ========== DURUM ========== */
 let G = null;
-const APP_VER = "2.52.2";
+const APP_VER = "2.52.3";
 /* ========== SES VE MÜZİK (v2.1) ==========
    Tüm sesler Web Audio ile tarayıcıda üretilir (ses dosyası yok). Oyunun rastgele sayı üretecine (rnd) DOKUNMAZ:
    ses Math.random kullanır, böylece simülasyon sonuçları sesten etkilenmez. Ayarlar cihaza özeldir (ucharf_audio). */
@@ -4434,10 +4432,18 @@ function iconize(root){ if(!root||root.nodeType!==1&&root.nodeType!==3) return;
     const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{ const p=n.parentElement; if(!p||EI_SKIP.has(p.tagName)||p.closest(".noico,.logo,.mascot,.cosg,svg")) return NodeFilter.FILTER_REJECT; return NodeFilter.FILTER_ACCEPT; }});
     let n; while((n=w.nextNode())) if(test(n)) pend.push(n); }
   for(const n of pend){ const p=n.parentElement; if(!p||p.closest(".noico,.logo,.mascot,.cosg,svg")||EI_SKIP.has(p.tagName)) continue;
-    const t=document.createElement("span"); t.innerHTML=esc(n.nodeValue).replace(EI_RE,m=>eiSvg(m.replace(/\uFE0F/g,""))||m);
+    const raw=esc(n.nodeValue), html=raw.replace(EI_RE,(m,_g,o,str)=>str[o-1]==="\u200D"||str[o+m.length]==="\u200D"?m:(eiSvg(m.replace(/\uFE0F/g,""))||m)); if(html===raw) continue;   // değişmediyse dokunma (aksi halde gözlemci sonsuz döngüye girer)
+    const t=document.createElement("span"); t.innerHTML=html;   // v2.52.3: 🧑‍💼 gibi birleşik emojiler bölünmez
     p.replaceChild(t,n); while(t.firstChild) p.insertBefore(t.firstChild,t); t.remove(); } }
-const EI_MO=new MutationObserver(ms=>{ for(const m of ms) for(const n of m.addedNodes) iconize(n); });
-["#side","#modal","#hdr","#news","#toasts","#lnav"].forEach(sel=>{ const el=document.querySelector(sel); if(el){ EI_MO.observe(el,{childList:true,subtree:true}); iconize(el); } });
+/* v2.52.3: sayı kutusu etiketlerinde her kelimenin baş harfi büyük — Türkçe kuralıyla (i→İ, ı→I); birimler (m², km…) ve uzun açıklamalar dokunulmaz */
+const TC_SEL=".dk-k small,.kv small,.pst small,.stat small,.kpis small";
+const TC_KEEP=/^(m²|m³|km|kg|gr|sa|dk)$/;
+function tcText(s){ return s.replace(/(^|[\s(\/–-])([a-zçğıöşüâîû][^\s()\/]*)/g,(all,pre,w)=>TC_KEEP.test(w)?all:pre+w.charAt(0).toLocaleUpperCase("tr")+w.slice(1)); }
+function titleTR(root){ if(!root||root.nodeType!==1) return; const L=root.matches&&root.matches(TC_SEL)?[root]:[...root.querySelectorAll(TC_SEL)];
+  for(const el of L){ const txt=el.textContent.trim(); if(!txt||txt.length>34||/[·:]/.test(txt)) continue;
+    const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT); let n; while((n=w.nextNode())){ if(n.parentElement.closest("b,svg")) continue; const v=tcText(n.nodeValue); if(v!==n.nodeValue) n.nodeValue=v; } } }
+const EI_MO=new MutationObserver(ms=>{ for(const m of ms) for(const n of m.addedNodes){ iconize(n); if(n.nodeType===1) titleTR(n); else if(n.parentElement) titleTR(n.parentElement.closest(TC_SEL)); } });
+["#side","#modal","#hdr","#news","#toasts","#lnav"].forEach(sel=>{ const el=document.querySelector(sel); if(el){ EI_MO.observe(el,{childList:true,subtree:true}); iconize(el); titleTR(el); } });
 const ICO=(k,sz=20)=>ICO_P[k]?`<svg class="svi" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO_P[k]}</svg>`:"";
 /* v2.18: renkli oyun simgeleri (reyon, demirbaş, şube sekmeleri) — 48×48, emoji yerine */
 const GI_O='stroke="#1d2833" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"';
