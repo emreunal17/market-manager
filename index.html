@@ -681,11 +681,12 @@ footer#news{cursor:pointer}
 footer#news:hover{color:var(--txt)}
 #mnav button.bdg i{position:relative}
 #mnav button.bdg i::after{content:"";position:absolute;top:0;right:-5px;width:8px;height:8px;border-radius:50%;background:var(--bad);box-shadow:0 0 0 2px var(--panel)}
-html:not(.mob) #toasts{right:calc(min(420px,46vw) + 58px);top:60px}
+html:not(.mob) #toasts{left:214px;right:min(420px,46vw);top:auto;bottom:52px;align-items:center;pointer-events:none}   /* v2.31.2: haritanın alt ortası */
+#toasts .toast{pointer-events:auto;max-width:min(460px,90%)}
 .stbl th:nth-child(2),.stbl td:nth-child(2){display:none}
 .stbl td{white-space:nowrap}
 .stbl.pltbl th,.stbl.pltbl td{display:table-cell!important}
-html.phone #toasts{right:calc(min(46%,400px) + 12px)}
+html.phone #toasts{top:auto;bottom:34px;left:8px;right:calc(min(46%,400px) + 8px);align-items:center;pointer-events:none}
 html.mob #mnav button{flex:1 1 0;min-width:44px}
 html.mob .snav{top:-16px;margin:6px -14px 8px;padding:7px 14px}
 html.phone .snav{top:-12px}
@@ -1619,7 +1620,7 @@ const dkey = (p,d)=>p+"-"+d;
 
 /* ========== DURUM ========== */
 let G = null;
-const APP_VER = "2.31.1";
+const APP_VER = "2.31.2";
 /* ========== SES VE MÜZİK (v2.1) ==========
    Tüm sesler Web Audio ile tarayıcıda üretilir (ses dosyası yok). Oyunun rastgele sayı üretecine (rnd) DOKUNMAZ:
    ses Math.random kullanır, böylece simülasyon sonuçları sesten etkilenmez. Ayarlar cihaza özeldir (ucharf_audio). */
