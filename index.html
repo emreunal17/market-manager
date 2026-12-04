@@ -52,6 +52,20 @@ header{display:flex;align-items:center;gap:14px;padding:8px 14px;background:var(
 @keyframes rbS{0%{transform:translate(-50%,-50%) rotate(-20deg)}50%{transform:translate(-50%,-50%) rotate(15deg)}100%{transform:translate(-50%,-50%) rotate(0);opacity:0}}
 #goal.crs{border-color:var(--bad);background:#2a1418}
 .prc .seg button{flex:1}
+.spg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}html.phone .spg{grid-template-columns:1fr}
+.spo{display:flex;flex-direction:column;align-items:stretch;gap:4px;text-align:left;padding:10px 11px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 14%,transparent),#0e1720 70%);color:var(--txt);cursor:pointer;font:inherit}
+.spo:hover:not([disabled]){border-color:var(--c)}.spo[disabled]{cursor:default;opacity:.72}.spo.on{opacity:1;border-color:var(--c)!important;box-shadow:0 0 0 1px var(--c) inset,0 4px 16px color-mix(in srgb,var(--c) 25%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 30%,transparent),#0e1720 80%)!important;color:var(--txt)!important}
+.spo .sh{display:flex;align-items:center;gap:7px}.spo .si{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 30%,transparent);font-size:14px}
+.spo .sh b{font-size:13px;flex:1}.spo em{font-style:normal;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:99px;background:color-mix(in srgb,var(--c) 30%,transparent)}.spo em.fit{background:#2ec27e2a;color:var(--ok)}
+.spo small{font-size:11.5px;color:var(--mut);line-height:1.35}.spo small.fitt{color:var(--ok)}
+.strh{display:flex;gap:12px;align-items:center;margin-bottom:10px}.strh .fl{font-size:34px;filter:drop-shadow(0 2px 8px #ff922b88)}.strh b{font-size:17px;display:block}.strh small{color:var(--mut);font-size:12px}
+.stg{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}html.phone .stg{grid-template-columns:repeat(4,1fr)}
+.stt{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;padding:8px 4px;border-radius:12px;border:1px solid var(--line);background:#0e1720}
+.stt .ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:17px;background:#ffffff0d}.stt b{font-size:11.5px;line-height:1.2}.stt small{font-size:10.5px;color:var(--mut);line-height:1.25}
+.stt.got{opacity:.6}.stt.got .ic{background:#2ec27e33;color:var(--ok);font-weight:800}
+.stt.now{border-color:#ff922b;background:linear-gradient(170deg,#ff922b26,#0e1720 70%);box-shadow:0 0 0 1px #ff922b inset,0 6px 18px #ff922b22}.stt.now .ic{background:#ff922b40}
+.stt:last-child .ic{background:linear-gradient(160deg,#ffd43b55,#ff922b44)}
+.wkc .wi{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#4dabf722;margin-right:8px}.wkc.ok{border-color:#2ec27e66}
 html.phone #goal{left:auto;right:8px;bottom:30px;width:min(280px,55vw);font-size:11.5px}
 html.phone #tut{left:auto;right:8px;bottom:30px;width:min(300px,45vw);font-size:12px;padding:8px 10px}
 .tut-hl{outline:3px solid #ffd43b!important;outline-offset:2px;animation:tutp 1s infinite;position:relative;z-index:1}
@@ -282,6 +296,9 @@ html:not(.mob) aside .tabs{display:none}
 #lnav button.lk{opacity:.55}
 #lnav .lcard{margin-top:auto;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#0e1720;display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--mut);cursor:pointer;text-align:left}
 #lnav .lcard b{color:var(--txt);font-size:14px}
+#lnav .lstr{margin-top:auto;display:flex;align-items:center;gap:6px;min-height:34px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:#0e1720;font-size:12.5px}#lnav .lstr span{flex:1}#lnav .lstr b{color:#ff922b}#lnav .lstr small{color:var(--mut);font-size:11px}
+#lnav .lstr em{font-style:normal;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:#2ec27e33;color:var(--ok)}#lnav .lstr.rd{border-color:#2ec27e66;animation:strP 2s ease-in-out infinite}@keyframes strP{50%{box-shadow:0 0 0 3px #2ec27e22}}
+#lnav .lstr+.lcard{margin-top:6px}
 #lnav .lq{gap:6px;white-space:normal;min-height:0;width:100%;align-items:stretch;justify-content:flex-start;font-weight:400;line-height:1.35}#lnav .lq>span{white-space:normal}#lnav .lq .qh{display:flex;align-items:center;gap:6px}#lnav .lq .qh b{font-size:12.5px;flex:1}
 #lnav .lq .qh em{font-style:normal;font-weight:800;font-size:11px;padding:1px 7px;border-radius:99px;background:#4dabf722;color:var(--gem)}#lnav .lq .qh em.rd{background:#2ec27e33;color:var(--ok)}
 #lnav .lq .qr{display:grid;grid-template-columns:18px 1fr;grid-template-rows:auto 4px;column-gap:6px;row-gap:3px;align-items:center}
@@ -1235,7 +1252,7 @@ function decTick(){
   G.decLast=[D.id,...last].slice(0,4);
   toast(`📨 Karar bekliyor: <b>${D.t(G.dec)}</b>`); SND.play("tick");
 }
-function decide(o,auto){ const T=G.dec; if(!T) return; const D=DECS.find(x=>x.id===T.id); G.dec=null; G.decNext=G.day+9+Math.floor(rand()*8);
+function decide(o,auto){ const T=G.dec; if(!T) return; if(!auto) wkInc("dec"); const D=DECS.find(x=>x.id===T.id); G.dec=null; G.decNext=G.day+9+Math.floor(rand()*8);
   if(!D||!D.o[o]) return;
   const r=D.o[o][2](T); if(r) pushNews(auto?`${r} <small class="mut">(süre doldu, otomatik)</small>`:r); }
 function decCard(){ const T=G.dec; if(!T) return ""; const D=DECS.find(x=>x.id===T.id); if(!D) return ""; const left=DEC_DAYS-(G.day-T.d);
@@ -1243,6 +1260,102 @@ function decCard(){ const T=G.dec; if(!T) return ""; const D=DECS.find(x=>x.id==
    <div style="font-size:12.5px;margin:6px 0">${D.b(T)}</div>
    <div class="dopt">${D.o.map(([n,hint],i)=>`<button data-a="dec" data-v="${i}"><b>${n}</b><small>${hint(T)}</small></button>`).join("")}</div>
    <small class="mut">Seçmezsen ${left} gün sonra “${D.o[D.def][0]}” uygulanır.</small></div>`; }
+/* ========== GİRİŞ SERİSİ + HAFTALIK MEYDAN OKUMA (v2.47) ==========
+   Gerçek takvim günü sayılır: art arda her girişte seri büyür, bir gün atlanırsa 1'e döner. 7 günlük döngüde ödüller büyür.
+   Ödüller oyun içi (kasa, geçici müşteri artışı, itibar); elmas ekonomisine dokunmaz. Haftalık meydan okuma pazartesi yenilenir. */
+const STR_R = [
+  {ic:"💰",n:"Kasa desteği",x:1},
+  {ic:"💰",n:"Kasa desteği",x:1.5},
+  {ic:"📣",n:"Sadık müşteriler",t:0.05,td:3,d:"3 gün müşteri +%5"},
+  {ic:"💰",n:"Kasa desteği",x:2},
+  {ic:"⭐",n:"Mahallede ün",rep:0.02,d:"İtibar +2 puan"},
+  {ic:"💰",n:"Kasa desteği",x:3},
+  {ic:"🎁",n:"Haftalık sandık",x:5,t:0.08,td:7,d:"7 gün müşteri +%8"},
+];
+const strBase = ()=>Math.max(150e3*G.infl, decR7()*0.5);
+const dOf = t=>{ const [y,m,d]=t.split("-").map(Number); return new Date(y,m,d); };
+const weekKey = ()=>{ const d=new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()-((d.getDay()+6)%7)); return d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate(); };
+const WK = [
+  {id:"rec",ic:"🏆",t:"2 rekor gün yap",n:2},
+  {id:"open",ic:"🏪",t:"2 yeni şube aç",n:2},
+  {id:"spec",ic:"🎯",t:"2 şubeye uzmanlık ver",n:2},
+  {id:"profitday",ic:"💰",t:"25 günü kârla kapat",n:25},
+  {id:"camp",ic:"📣",t:"3 kampanya başlat",n:3},
+  {id:"dec",ic:"🗳️",t:"3 karar kartını kendin çöz",n:3},
+  {id:"upgrade",ic:"🔧",t:"8 yatırım yap",n:8},
+  {id:"satday",ic:"😊",t:"20 gün memnuniyet hedefini tuttur",n:20},
+];
+function wkInc(type,n=1){ if(!G||!G.wk||G.wk.id!==type||G.wk.done) return; G.wk.c+=n;
+  if(G.wk.c>=WK.find(w=>w.id===type).n){ G.wk.done=true; toast(`🏅 <b>Haftalık meydan okuma tamamlandı!</b> Ödülünü al.`); SND.play("ach"); renderTabs(); } }
+function streakTick(){ if(!G||OFFLINE||modalKind==="start") return;
+  const t=todayStr(), S=G.str=G.str||{n:0,last:"",best:0,cl:""};
+  if(S.last!==t){ const gap=S.last?Math.round((dOf(t)-dOf(S.last))/864e5):1; S.n=gap===1?S.n+1:1; S.last=t; S.best=Math.max(S.best||0,S.n); }
+  const k=weekKey(); if(!G.wk||G.wk.k!==k){ const old=G.wk&&G.wk.id; let pool=WK.filter(w=>w.id!==old);
+    if(!G.stores.some(s=>s.lvl>=2)) pool=pool.filter(w=>w.id!=="spec");
+    const w=pool[Math.floor(rand()*pool.length)]; G.wk={k,id:w.id,c:0,done:false,cl:false}; }
+  renderTabs(); }
+const strReady = ()=>!!(G&&G.str&&G.str.n&&G.str.cl!==G.str.last);
+const wkReady = ()=>!!(G&&G.wk&&G.wk.done&&!G.wk.cl);
+const strDay = ()=>((Math.max(1,G.str.n)-1)%7);
+function strRewardTxt(R){ return R.x?`${money(strBase()*R.x)}${R.d?" · "+R.d:""}`:R.d; }
+function strClaim(){ if(!strReady()) return; const R=STR_R[strDay()], S=G.str;
+  if(R.x){ const a=strBase()*R.x; G.cash+=a; G.cur.other-=a; G.cur.net+=a; }
+  if(R.t) decMod({},R.t,R.td); if(R.rep) decRep(R.rep);
+  S.cl=S.last; SND.play(R.x>=5?"fanfare":"coin"); if(R.x>=5) confetti(80);
+  pushNews(`🔥 ${S.n}. gün giriş ödülü: ${R.ic} <b>${R.n}</b> (${strRewardTxt(R)})`); save(); }
+function wkClaim(){ if(!wkReady()) return; const a=strBase()*10; G.cash+=a; G.cur.other-=a; G.cur.net+=a; G.wk.cl=true; G.wkWon=(G.wkWon||0)+1;
+  SND.play("fanfare"); confetti(90); pushNews(`🏅 Haftalık meydan okuma ödülü: <b>${money(a)}</b> (toplam ${G.wkWon} hafta)`); save(); }
+function streakBody(){ const S=G.str||{n:0}, di=strDay(), rdy=strReady(), W=G.wk, wd=W&&WK.find(x=>x.id===W.id);
+  const tiles=STR_R.map((R,i)=>{ const st=i<di||(i===di&&!rdy)?"got":i===di?"now":"";
+    return `<div class="stt ${st}"><small>${i+1}. gün</small><span class="ic">${st==="got"?"✓":R.ic}</span><b>${R.n}</b><small>${strRewardTxt(R)}</small></div>`; }).join("");
+  const left=(()=>{ const d=new Date(), m=new Date(d); m.setHours(24,0,0,0); m.setDate(m.getDate()+((8-m.getDay())%7)); return Math.max(1,Math.ceil((m-d)/864e5)); })();
+  return `<div class="strh"><span class="fl">🔥</span><div><b>${S.n} günlük seri</b><small>En uzun serin: ${Math.max(S.best||0,S.n)} gün · Her gün gir, bir gün atlarsan seri başa döner.</small></div></div>
+   <div class="stg">${tiles}</div>
+   <div class="row" style="margin:8px 0 14px"><span class="mut" style="font-size:12px">${rdy?"Bugünün ödülü hazır.":"Bugünün ödülünü aldın. Yarın yine gel!"}</span><span class="spacer"></span><button class="${rdy?"pri":""}" data-a="strclaim" ${rdy?"":"disabled"}>${rdy?"🎁 Ödülü al":"✓ Alındı"}</button></div>
+   ${wd?`<h3 style="margin-top:0">🏅 Haftalık meydan okuma <small class="mut" style="font-weight:400">· ${left} gün kaldı</small></h3>
+   <div class="card wkc${W.done?" ok":""}"><div class="row"><span class="wi">${wd.ic}</span><b style="flex:1">${wd.t}</b><small class="mut">${Math.min(W.c,wd.n)} / ${wd.n}</small></div>
+    <div class="bar" style="margin:8px 0"><i style="width:${Math.min(1,W.c/wd.n)*100}%;background:${W.done?"var(--ok)":"var(--gem)"}"></i></div>
+    <div class="row"><small class="mut" style="flex:1">Ödül: <b style="color:var(--txt)">${money(strBase()*10)}</b>${G.wkWon?` · şimdiye kadar ${G.wkWon} hafta kazandın`:""}</small>
+    <button class="sm ${wkReady()?"pri":""}" data-a="wkclaim" ${wkReady()?"":"disabled"}>${W.cl?"✓ Alındı":"🏅 Ödülü al"}</button></div></div>`:""}`; }
+function showStreak(){ modalKind="streak";
+  $("#modal").innerHTML=`<div class="modal-bg" data-a="bgclose"><div class="modal" style="width:min(640px,96vw)"><h2>🔥 Giriş serisi<span class="spacer"></span><button class="sm" data-a="close">✕</button></h2>${streakBody()}</div></div>`; }
+/* ========== ŞUBE UZMANLAŞMASI (v2.46) ==========
+   Sv2+ ve en az 30 gündür açık bir şube bir yön seçer. Her yönün artısı ve eksisi var; ilçeye göre biri daha uygundur.
+   Değiştirmek ücretli ve 90 günde bir; standarda dönmek ücretsiz. */
+const SPEC = {
+  gece:   {n:"Gece marketi",ic:"🌙",col:"#7048e8",d:"24 saat açık: kasa kapasitesi +%20, müşteri +%20 (küçük yerde +%8) · maaş +%12, elektrik +%25; daha çok personel ister",
+           fit:(s,P,D)=>D.pop>=50000?"Kalabalık ilçede gece müşterisi bol":"", A:(s,P,D)=>D.pop>=50000?1.2:1.08, cap:1.2, wage:1.12, util:1.25, sat:-0.01},
+  organik:{n:"Organik & şarküteri",ic:"🥬",col:"#2f9e44",d:"Sepet +%12'ye, ürün marjı +2 puana kadar, memnuniyet +4 · müşteri azalır, fire +%30. Gelir düzeyi yüksek illerde parlar",
+           fit:(s,P)=>P.inc>=1.05?"Gelir düzeyi yüksek il":"", A:(s,P)=>clamp(0.85+0.25*(P.inc-0.95),0.78,0.95), basket:s=>1+0.12*clamp((PROV[s.p].inc-0.8)/0.3,0,1), mg:s=>PROV[s.p].inc>=1.05?0.02:PROV[s.p].inc>=0.95?0.012:0.004, fire:1.3, sat:0.04},
+  toptan: {n:"Toptan satış",ic:"📦",col:"#e67700",d:"Sepet +%45, maaş −%8 · ürün marjı −2,5 puan, müşteri −%8 (küçük yerde −%35), sevkiyat +%20, memnuniyet −2",
+           fit:(s,P,D)=>s.lvl>=4&&D.pop>=100000?"Büyük mağaza, kalabalık ilçe":"", A:(s,P,D)=>D.pop>=100000?0.92:0.65, basket:1.45, mg:-0.025, truck:1.2, wage:0.92, sat:-0.02, lvl:3},
+  mahalle:{n:"Mahalle marketi",ic:"🏘️",col:"#1c7ed6",d:"Müşteri +%4 (küçük yerde +%22), memnuniyet +6, maaş −%12, fire −%15 · sepet −%5",
+           fit:(s,P,D)=>D.pop<15000||D.belde?"Küçük yerleşim: komşuluk ilişkisi güçlü":"", A:(s,P,D)=>D.pop<15000||D.belde?1.22:1.04, basket:0.95, wage:0.88, fire:0.85, sat:0.06},
+};
+const SPEC_DAYS=30, SPEC_CD=90;
+const specOf = s=>s.spec&&SPEC[s.spec]?SPEC[s.spec]:null;
+const specV = (s,k,def=1)=>{ const S=specOf(s); if(!S||S[k]==null) return def; return typeof S[k]==="function"?S[k](s):S[k]; };
+const specCost = s=>0.4e6*s.lvl*G.infl;
+function specLock(s){ if(s.st==="setup") return "Kurulum bitince seçilebilir.";
+  if(s.lvl<2) return "Uzmanlaşma için şube en az Seviye 2 olmalı.";
+  if(G.day-s.opened<SPEC_DAYS) return `Şube ${SPEC_DAYS} gündür açık olmalı (${SPEC_DAYS-(G.day-s.opened)} gün kaldı).`;
+  return ""; }
+function setSpec(s,k){ const lock=specLock(s); if(lock) return;
+  if(!k){ if(!s.spec) return; pushNews(`🔄 <b>${placeName(s.p,s.d)}</b> standart markete döndü.`); s.spec=null; s.specD=G.day; return; }
+  const S=SPEC[k]; if(!S||s.spec===k||(S.lvl&&s.lvl<S.lvl)) return;
+  if(s.spec&&G.day-(s.specD??-999)<SPEC_CD) return;
+  const c=specCost(s); if(G.cash<c) return;
+  G.cash-=c; G.cur.other+=c; G.cur.net-=c; s.spec=k; s.specD=G.day; qInc("upgrade"); wkInc("spec");
+  pushNews(`${S.ic} <b>${placeName(s.p,s.d)}</b> artık bir <b>${S.n}</b>.`); toast(`${S.ic} ${S.n} açıldı`); SND.play("ach"); }
+function specCard(s,P,D){ const lock=specLock(s), cur=specOf(s), cd=s.spec?Math.max(0,SPEC_CD-(G.day-(s.specD??-999))):0, c=specCost(s);
+  const opts=Object.entries(SPEC).map(([k,S])=>{ const on=s.spec===k, fit=S.fit(s,P,D), lv=S.lvl&&s.lvl<S.lvl, dis=!!lock||on||lv||cd>0||G.cash<c;
+    return `<button class="spo${on?" on":""}" style="--c:${S.col}" data-a="spec" data-v="${k}" ${dis?"disabled":""}>
+      <span class="sh"><span class="si">${S.ic}</span><b>${S.n}</b>${on?`<em>Seçili</em>`:fit?`<em class="fit">👍 Uygun</em>`:""}</span>
+      <small>${S.d}</small>${lv?`<small class="neg">Seviye ${S.lvl} gerekir</small>`:fit&&!on?`<small class="fitt">${fit}</small>`:""}</button>`; }).join("");
+  return `<h3>🎯 Şube uzmanlığı ${cur?`<span class="pill" style="color:${cur.col}">${cur.ic} ${cur.n}</span>`:""}</h3><div class="card spc">
+    <p class="mut" style="margin:0 0 8px;font-size:12px">${lock?lock:cur?(cd?`Uzmanlığı değiştirmek için ${cd} gün beklemelisin.`:`Değiştirmek ${money(c)} tutar.`):`Şubene bir yön ver: her birinin artısı ve eksisi var. Bedel: <b>${money(c)}</b>.`}</p>
+    <div class="spg">${opts}</div>
+    ${cur&&!lock?`<div class="row" style="margin-top:8px"><span class="spacer"></span><button class="sm ghost" data-a="spec" data-v="">↩️ Standart markete dön</button></div>`:""}</div>`; }
 /* ========== BÖLGE DİREKTÖRLERİ (v2.42) ==========
    Bir bölgede en az 3 şube varsa o bölgeye direktör atanır. Direktör her gün bölgesindeki şubelerde:
    siparişi bekleyen reyonları sipariş eder, raf boşalıyor ya da fire yüksekse sevkiyatı sıklaştırır,
@@ -1939,75 +2052,127 @@ const lgT=(t,x,y,s,f,ex="")=>{ const z=t.length>1?s*.72:s; return `<text x="${x}
 const lgG=(g,x,y,k,f="#fff")=>`<g transform="translate(${x} ${y}) scale(${k})" fill="${f}">${f==="#fff"?LOGO_G[g][1]:LOGO_G[g][1].replace(/#fff/g,f)}</g>`;
 const lgStar=(cx,cy,R,r,n=5)=>{ let p=""; for(let k=0;k<n*2;k++){ const a=-Math.PI/2+k*Math.PI/n, q=k%2?r:R; p+=(k?"L":"M")+(cx+q*Math.cos(a)).toFixed(2)+" "+(cy+q*Math.sin(a)).toFixed(2); } return p+"Z"; };
 const LGD_SHIELD="M32 3L58 10.5V31C58 46.5 46.5 56 32 61.5 17.5 56 6 46.5 6 31V10.5Z";
+// v2.45: tasarım logolar yeniden çizildi: marka rengi degradesi (B), koyu ton (D), altın (G), parlama (W), gölge (S)
+const LGD_CYL="M7 18.5L32 32V60L7 46.5Z";
 const LOGO_D = {
-  rozet:["Klasik rozet",(c,d,l,i)=>`<circle cx="32" cy="32" r="31" fill="${d}"/><circle cx="32" cy="32" r="27" fill="${c}"/>
-    <circle cx="32" cy="32" r="23.5" fill="none" stroke="#fff" stroke-width="1.3" stroke-dasharray="2 2.4" opacity=".75"/>${lgG("sepet",17,13.5,1.25)}
-    <circle cx="25" cy="50" r="1.7" fill="${LGD_Y}"/><circle cx="32" cy="51" r="1.9" fill="${LGD_Y}"/><circle cx="39" cy="50" r="1.7" fill="${LGD_Y}"/>`],
-  tac:["Taçlı kalkan",(c,d,l,i)=>`<path d="${LGD_SHIELD}" fill="${d}"/><path d="M32 7.5L54 14V31.5C54 44.5 44.5 52.5 32 57.2 19.5 52.5 10 44.5 10 31.5V14Z" fill="${c}"/>
-    <path d="M21.5 24.5L19.5 13.5 26 18.5 32 11 38 18.5 44.5 13.5 42.5 24.5Z" fill="${LGD_Y}"/>${lgT(i,32,39.5,23,"#fff")}`],
-  etiket:["Fiyat etiketi",(c,d,l,i)=>`<path d="M45 30C52 22 55 13 60 6" stroke="${LGD_Y}" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-    <g transform="rotate(-22 32 32)"><path d="M13 17H42L57 32 42 47H13A4.5 4.5 0 0 1 8.5 42.5V21.5A4.5 4.5 0 0 1 13 17Z" fill="${c}" stroke="${d}" stroke-width="2.4"/>
-    <circle cx="46.5" cy="32" r="3.3" fill="${d}"/>${lgT(i,26,32,22,"#fff")}</g>`],
-  tente:["Çarşı tentesi",(c,d,l,i)=>`<rect x="9" y="25" width="46" height="34" rx="2.5" fill="${d}"/><rect x="14" y="34" width="15" height="11" rx="1.5" fill="${l}"/>
-    <rect x="34" y="34" width="15" height="25" rx="1.5" fill="${c}"/><circle cx="45" cy="47" r="1.3" fill="#fff"/>
-    <rect x="5" y="6" width="54" height="9" rx="2.5" fill="${c}"/>${lgT(i,32,10.6,8,"#fff")}
-    ${[0,1,2,3,4,5].map(k=>{const x=(5+k*9).toFixed(1);return `<path d="M${x} 15h9v8a4.5 4.5 0 0 1-9 0Z" fill="${k%2?"#fff":c}"/>`;}).join("")}`],
-  yaprak:["Taze yaprak",(c,d,l,i)=>`<circle cx="32" cy="32" r="31" fill="${l}"/><path d="M52 11C24 11 12 27 13.5 53 41 53 53 39 52 11Z" fill="${c}"/>
-    <path d="M17 49L42 23M26 40h8M31.5 34.5l7-.5M23 44l-1-7M29 38.5l-1.5-6.5" stroke="#fff" stroke-width="2.3" stroke-linecap="round" fill="none"/>`],
-  kalp:["Sepet kalbi",(c,d,l,i)=>`<path d="M17 25C17 4 47 4 47 25" stroke="${d}" stroke-width="5" fill="none" stroke-linecap="round"/>
-    <g transform="translate(3.2 7) scale(2.4)" fill="${c}">${LOGO_G.kalp[1]}</g>
-    <path d="M14 26.5h36" stroke="#fff" stroke-width="1.6" stroke-dasharray="2.5 2.5" opacity=".7"/>${lgT(i,32,37,19,"#fff")}`],
-  halka:["Monogram halka",(c,d,l,i)=>`<circle cx="32" cy="32" r="31" fill="${c}"/><circle cx="32" cy="32" r="31" fill="none" stroke="${d}" stroke-width="2"/>
-    <circle cx="32" cy="32" r="23" fill="${d}"/><circle cx="32" cy="32" r="19.5" fill="none" stroke="${LGD_Y}" stroke-width="1.2" opacity=".85"/>${lgT(i,32,32,27,"#fff")}`],
-  petek:["Petek",(c,d,l,i)=>`<path d="M32 2L58 17V47L32 62 6 47V17Z" fill="${c}"/><path d="M32 2L58 17V47L32 62Z" fill="${d}" opacity=".35"/>
-    <path d="M32 10.5L50.6 21.2V42.8L32 53.5 13.4 42.8V21.2Z" fill="none" stroke="#fff" stroke-width="1.6" opacity=".8"/>${lgT(i,32,32,25,"#fff")}`],
-  muhur:["Kalite mührü",(c,d,l,i)=>`<path d="M21 38L14 62 21.5 57.5 26.5 62.5 31 42Z" fill="${d}"/><path d="M43 38L50 62 42.5 57.5 37.5 62.5 33 42Z" fill="${d}"/>
-    <path d="${lgStar(32,27,25.5,22,16)}" fill="${c}"/><circle cx="32" cy="27" r="18" fill="none" stroke="#fff" stroke-width="1.3" stroke-dasharray="2 2"/>
-    ${lgT(i,32,25.5,19,"#fff")}<path d="${lgStar(32,38.5,3.6,1.5)}" fill="${LGD_Y}"/>`],
-  igne:["Mahalle iğnesi",(c,d,l,i)=>`<ellipse cx="32" cy="60" rx="10" ry="2.6" fill="${d}" opacity=".6"/>
-    <path d="M32 59C26 48 9.5 39 9.5 24.5A22.5 22.5 0 1 1 54.5 24.5C54.5 39 38 48 32 59Z" fill="${c}" stroke="${d}" stroke-width="2"/>
-    <circle cx="32" cy="24.5" r="14.5" fill="#fff"/>${lgG("sepet",21.2,13.7,.9,c)}`],
-  gunes:["Gün doğumu",(c,d,l,i)=>`<rect x="2" y="2" width="60" height="60" rx="15" fill="${d}"/>
-    ${[0,1,2,3,4,5,6].map(k=>{const a=Math.PI*(1+k/6),x1=32+18*Math.cos(a),y1=40+18*Math.sin(a),x2=32+24.5*Math.cos(a),y2=40+24.5*Math.sin(a);return `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${LGD_Y}" stroke-width="3.2" stroke-linecap="round"/>`;}).join("")}
-    <path d="M17 40A15 15 0 0 1 47 40Z" fill="${LGD_Y}"/><rect x="9" y="40" width="46" height="3.4" rx="1.7" fill="${c}"/>
-    <rect x="15" y="46.5" width="34" height="3.4" rx="1.7" fill="${c}" opacity=".85"/><rect x="21" y="53" width="22" height="3.4" rx="1.7" fill="${c}" opacity=".7"/>`],
-  canta:["Alışveriş torbası",(c,d,l,i)=>`<path d="M22 27V17a10 10 0 0 1 20 0v10" stroke="${d}" stroke-width="4.2" fill="none" stroke-linecap="round"/>
-    <path d="M11 23H53L56.5 60H7.5Z" fill="${c}"/><path d="M47 23H53L56.5 60H50Z" fill="${d}" opacity=".45"/>
-    <circle cx="22" cy="28" r="2.2" fill="${d}"/><circle cx="42" cy="28" r="2.2" fill="${d}"/>${lgT(i,30.5,44,22,"#fff")}`],
-  hiz:["Hızlı teslimat",(c,d,l,i)=>`<rect x="2" y="2" width="60" height="60" rx="15" fill="#fff"/>
-    ${[[6,l],[19,c],[32,d]].map(([x,f])=>`<path d="M${x} 15H${x+9}L${x+24} 32 ${x+9} 49H${x}L${x+15} 32Z" fill="${f}"/>`).join("")}`],
-  yildiz:["Yıldızlı kalkan",(c,d,l,i)=>`<path d="${LGD_SHIELD}" fill="${c}"/><path d="M32 3L58 10.5V31C58 46.5 46.5 56 32 61.5Z" fill="${d}"/>
-    <path d="${LGD_SHIELD}" fill="none" stroke="#fff" stroke-width="2.2"/><path d="${lgStar(32,31,15,6.3)}" fill="${LGD_Y}"/>`],
-  kemer:["Çarşı kemeri",(c,d,l,i)=>`<path d="M8 59V30C8 16.5 20 8.5 32 3 44 8.5 56 16.5 56 30V59Z" fill="${c}"/>
-    <path d="M16 59V32C16 22.5 24 16.5 32 12.5 40 16.5 48 22.5 48 32V59Z" fill="${d}"/><circle cx="32" cy="7.5" r="1.6" fill="${LGD_Y}"/>
-    ${lgT(i,32,40,21,LGD_Y)}<rect x="4" y="57" width="56" height="5" rx="2" fill="${l}"/>`],
-  barkod:["Barkod",(c,d,l,i)=>{ let x=12, s=""; for(const w of [2.2,1,1,3,1,2,1.2,1,2.4,3,1,1,2,1,3,1.2,2]){ if(x+w>52) break; s+=`<rect x="${x.toFixed(1)}" y="14" width="${w}" height="25" fill="${LGD_K}"/>`; x+=w+1.35; }
-    return `<rect x="3" y="7" width="58" height="50" rx="11" fill="#fff" stroke="${c}" stroke-width="3"/>${s}${lgT(i,32,47.5,13,c)}`; }],
-  dag:["Dağ esintisi",(c,d,l,i)=>`<circle cx="32" cy="32" r="31" fill="${l}"/><circle cx="46" cy="17" r="5.5" fill="${LGD_Y}"/>
-    <path d="M8 50L22 27 30 38 41 21 56 50Z" fill="${c}"/><path d="M22 27L26.2 33.8 22.5 31.5 18.7 32.5ZM41 21L46.3 29.6 41.5 27.5 36.6 28.6Z" fill="#fff"/>
-    <path d="M8 50A30.9 30.9 0 0 0 56 50Z" fill="${d}"/>`],
-  celenk:["Başak çelengi",(c,d,l,i)=>{ let s=""; for(const m of [-1,1]) for(let k=0;k<6;k++){ const A=m<0?Math.PI/2+.5+k*.37:Math.PI/2-.5-k*.37;
+  rozet:["Klasik rozet",K=>`<circle cx="32" cy="32" r="31" fill="${K.D}"/><circle cx="32" cy="32" r="28.4" fill="none" stroke="${K.G}" stroke-width="2.2"/>
+    <circle cx="32" cy="32" r="25.6" fill="${K.B}"/><path d="M7.5 30A24.5 24.5 0 0 1 56.5 30C49 24.5 41 22 32 22S15 24.5 7.5 30Z" fill="${K.W}"/>
+    <g ${K.S}>${lgG("sepet",16,12.5,1.33)}</g>
+    ${[[23.5,51,2.6],[32,52.6,3.4],[40.5,51,2.6]].map(([x,y,r])=>`<path d="${lgStar(x,y,r,r*.42)}" fill="${K.G}"/>`).join("")}`],
+  tac:["Taçlı kalkan",K=>{ const IN="M32 7.5L54 14V31.5C54 44.5 44.5 52.5 32 57.2 19.5 52.5 10 44.5 10 31.5V14Z";
+    return `<path d="${LGD_SHIELD}" fill="${K.D}"/><path d="${IN}" fill="${K.B}"/><path d="M32 7.5V57.2C19.5 52.5 10 44.5 10 31.5V14Z" fill="#fff" opacity=".12"/>
+    <path d="${IN}" fill="none" stroke="${K.G}" stroke-width="1.5"/>
+    <g ${K.S}><path d="M20.5 25.5L18.5 14 25.5 19.3 32 11 38.5 19.3 45.5 14 43.5 25.5Z" fill="${K.G}"/><rect x="20.3" y="25.2" width="23.4" height="3.4" rx="1.3" fill="${K.G}"/>
+    <circle cx="32" cy="11" r="1.9" fill="#fff"/><circle cx="18.5" cy="14" r="1.6" fill="#fff"/><circle cx="45.5" cy="14" r="1.6" fill="#fff"/>
+    ${lgT(K.i,32,41.8,21,"#fff")}</g>`; }],
+  etiket:["Fiyat etiketi",K=>`<path d="M46.5 27C53 20 55 12 60.5 5" stroke="${K.G}" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <g transform="rotate(-22 32 32)"><g ${K.S}><path d="M13 15.5H42L58.5 32 42 48.5H13A5 5 0 0 1 8 43.5V20.5A5 5 0 0 1 13 15.5Z" fill="${K.B}"/></g>
+    <path d="M13 15.5H42L49 22.5H8V20.5A5 5 0 0 1 13 15.5Z" fill="#fff" opacity=".18"/>
+    <path d="M12.5 19.5H40.8L53.3 32 40.8 44.5H12.5" fill="none" stroke="#fff" stroke-width="1.1" stroke-dasharray="2.2 2" opacity=".6"/>
+    <circle cx="46.5" cy="32" r="4.3" fill="${K.G}"/><circle cx="46.5" cy="32" r="2.1" fill="${K.d}"/><g ${K.S}>${lgT(K.i,26.5,32,22,"#fff")}</g></g>`],
+  tente:["Çarşı tentesi",K=>`<rect x="3" y="56.5" width="58" height="4.5" rx="2.2" fill="${K.d}"/>
+    <rect x="7" y="21" width="50" height="37" rx="3.5" fill="${K.D}"/><rect x="7" y="21" width="50" height="10" fill="#000" opacity=".22"/>
+    <rect x="11.5" y="33" width="19.5" height="15.5" rx="2" fill="${K.l}"/><rect x="11.5" y="33" width="19.5" height="5" rx="2" fill="#fff" opacity=".45"/>
+    ${[0,1,2].map(j=>`<rect x="${14+j*5.6}" y="41" width="3.6" height="5.2" rx=".8" fill="${[K.c,"#ffc93c","#fff"][j]}"/>`).join("")}
+    <rect x="34.5" y="33" width="18" height="25" rx="2" fill="${K.B}"/><rect x="36.8" y="35.5" width="13.4" height="9" rx="1.2" fill="#fff" opacity=".28"/><circle cx="48.3" cy="47.5" r="1.5" fill="${K.G}"/>
+    <g ${K.S}><rect x="4" y="3" width="56" height="12.5" rx="3.5" fill="${K.B}"/></g><rect x="4" y="3" width="56" height="5" rx="2.5" fill="#fff" opacity=".2"/>
+    ${lgT(K.i,32,9.4,9.5,"#fff")}
+    <g ${K.S}>${[0,1,2,3,4,5].map(k=>{const w=56/6,x=(4+k*w).toFixed(2);return `<path d="M${x} 15.5h${w.toFixed(2)}v6.5a${(w/2).toFixed(2)} ${(w/2).toFixed(2)} 0 0 1-${w.toFixed(2)} 0Z" fill="${k%2?"#fff":K.B}"/>`;}).join("")}</g>`],
+  yaprak:["Taze yaprak",K=>`<circle cx="32" cy="32" r="31" fill="${K.l}"/><circle cx="32" cy="32" r="31" fill="${K.W}"/>
+    <path d="M10 22C22 12 36 16 40 30 28 38 14 34 10 22Z" fill="${K.D}"/>
+    <g ${K.S}><path d="M53 9.5C24 9.5 11 27 12.5 54.5 41 54.5 54.5 39 53 9.5Z" fill="${K.B}"/></g>
+    <path d="M53 9.5C35 12 22 22 18 38 26 26 38 16 53 9.5Z" fill="#fff" opacity=".2"/>
+    <path d="M16.5 50L44 22M27 39.5h8.5M32.8 33.7l7.4-.6M22.6 44l-1-7.5M28.8 37.8l-1.6-7" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".92"/>
+    <path d="M45 41.5c0 2.4-1.7 4-3.6 4s-3.6-1.6-3.6-4c0-2.2 3.6-6.5 3.6-6.5s3.6 4.3 3.6 6.5Z" fill="#fff" opacity=".85"/>`],
+  kalp:["Sepet kalbi",K=>`<path d="M17 25C17 3 47 3 47 25" stroke="${K.d}" stroke-width="5.6" fill="none" stroke-linecap="round"/>
+    <path d="M18.6 21C19.5 9 44.5 9 45.4 21" stroke="#fff" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".3"/>
+    <g ${K.S}><g transform="translate(3.2 7) scale(2.4)" fill="${K.B}">${LOGO_G.kalp[1]}</g></g>
+    <ellipse cx="18.5" cy="23" rx="7" ry="3.6" fill="#fff" opacity=".3" transform="rotate(-28 18.5 23)"/>
+    <path d="M13 26.5h38" stroke="#fff" stroke-width="1.5" stroke-dasharray="2.6 2.4" opacity=".65"/><g ${K.S}>${lgT(K.i,32,37,19,"#fff")}</g>`],
+  halka:["Monogram halka",K=>`<circle cx="32" cy="32" r="31" fill="${K.B}"/><path d="M3.5 28A28.6 28.6 0 0 1 60.5 28C52 21 43 18.5 32 18.5S12 21 3.5 28Z" fill="${K.W}"/>
+    <circle cx="32" cy="32" r="23.5" fill="${K.D}"/><circle cx="32" cy="32" r="20.6" fill="none" stroke="${K.G}" stroke-width="1.7"/>
+    <g ${K.S}>${lgT(K.i,32,32,26,K.G)}</g>`],
+  petek:["Petek",K=>{ const IN="M32 10.5L50.6 21.2V42.8L32 53.5 13.4 42.8V21.2Z";
+    return `<path d="M32 2L58 17V47L32 62 6 47V17Z" fill="${K.B}"/><path d="M32 2L58 17V47L32 62Z" fill="#000" opacity=".2"/><path d="M32 2L58 17 32 32 6 17Z" fill="#fff" opacity=".14"/>
+    <path d="${IN}" fill="${K.D}"/><path d="${IN}" fill="none" stroke="${K.G}" stroke-width="1.7"/><g ${K.S}>${lgT(K.i,32,32,23,"#fff")}</g>`; }],
+  muhur:["Kalite mührü",K=>`<path d="M20.5 37L13.5 61.5 21 57 26 62 31 41Z" fill="${K.D}"/><path d="M43.5 37L50.5 61.5 43 57 38 62 33 41Z" fill="${K.D}"/>
+    <g ${K.S}><path d="${lgStar(32,27,25.5,22.6,18)}" fill="${K.G}"/></g><circle cx="32" cy="27" r="20.3" fill="${K.B}"/>
+    <path d="M12.5 25A19.6 19.6 0 0 1 51.5 25C45 20.5 38.5 18.6 32 18.6S19 20.5 12.5 25Z" fill="${K.W}"/>
+    <circle cx="32" cy="27" r="16.8" fill="none" stroke="#fff" stroke-width="1.2" stroke-dasharray="2 2" opacity=".8"/>
+    <g ${K.S}>${lgT(K.i,32,25.3,18,"#fff")}</g><path d="${lgStar(32,37.4,3.4,1.45)}" fill="${K.G}"/>`],
+  igne:["Mahalle iğnesi",K=>`<ellipse cx="32" cy="60" rx="11" ry="2.8" fill="#000" opacity=".3"/>
+    <g ${K.S}><path d="M32 59C26 48 9.5 39 9.5 24.5A22.5 22.5 0 1 1 54.5 24.5C54.5 39 38 48 32 59Z" fill="${K.B}"/></g>
+    <path d="M32 2A22.5 22.5 0 0 0 9.5 24.5C9.5 33 15 40 21 46 17 36 17 18 32 2Z" fill="#fff" opacity=".16"/>
+    <circle cx="32" cy="24.5" r="15.2" fill="#fff"/><circle cx="32" cy="24.5" r="15.2" fill="none" stroke="${K.G}" stroke-width="1.8"/>${lgG("sepet",21.2,13.7,.9,K.B)}`],
+  gunes:["Gün doğumu",K=>`<rect x="2" y="2" width="60" height="60" rx="15" fill="${K.D}"/><rect x="2" y="2" width="60" height="30" rx="15" fill="${K.W}" opacity=".35"/>
+    ${[0,1,2,3,4,5,6].map(k=>{const a=Math.PI*(1+k/6),x1=32+18.5*Math.cos(a),y1=40+18.5*Math.sin(a),x2=32+25*Math.cos(a),y2=40+25*Math.sin(a);return `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="#ffc93c" stroke-width="3.4" stroke-linecap="round"/>`;}).join("")}
+    <g ${K.S}><path d="M16.5 40A15.5 15.5 0 0 1 47.5 40Z" fill="${K.G}"/></g><rect x="8" y="40" width="48" height="3.8" rx="1.9" fill="${K.B}"/>
+    <rect x="14.5" y="47" width="35" height="3.6" rx="1.8" fill="${K.B}" opacity=".85"/><rect x="21" y="53.6" width="22" height="3.4" rx="1.7" fill="${K.B}" opacity=".7"/>`],
+  canta:["Alışveriş torbası",K=>`<path d="M22 27V17a10 10 0 0 1 20 0v10" stroke="${K.d}" stroke-width="4.4" fill="none" stroke-linecap="round"/>
+    <g ${K.S}><path d="M11 23H53L56.5 60H7.5Z" fill="${K.B}"/></g><path d="M47 23H53L56.5 60H50Z" fill="#000" opacity=".22"/><path d="M11 23H53L53.5 28H10.5Z" fill="#fff" opacity=".22"/>
+    <circle cx="22" cy="28.5" r="2.3" fill="${K.G}"/><circle cx="42" cy="28.5" r="2.3" fill="${K.G}"/><g ${K.S}>${lgT(K.i,30.5,44.5,22,"#fff")}</g>`],
+  hiz:["Hızlı teslimat",K=>`<rect x="2" y="2" width="60" height="60" rx="15" fill="#fff"/><rect x="3" y="3" width="58" height="58" rx="14" fill="none" stroke="${K.l}" stroke-width="2"/>
+    <path d="M7 24h7M5 32h6M7 40h7" stroke="${K.l}" stroke-width="2.4" stroke-linecap="round"/>
+    <g ${K.S}>${[[14,K.l],[25,K.B],[36,K.D]].map(([x,f])=>`<path d="M${x} 15H${x+9}L${x+24} 32 ${x+9} 49H${x}L${x+15} 32Z" fill="${f}"/>`).join("")}</g>`],
+  yildiz:["Yıldızlı kalkan",K=>`<path d="${LGD_SHIELD}" fill="${K.B}"/><path d="M32 3L58 10.5V31C58 46.5 46.5 56 32 61.5Z" fill="#000" opacity=".25"/>
+    <path d="M32 3L6 10.5V24C16 18 24 16 32 16Z" fill="#fff" opacity=".16"/><path d="${LGD_SHIELD}" fill="none" stroke="${K.G}" stroke-width="2.3"/>
+    <g ${K.S}><path d="${lgStar(32,32,16,6.6)}" fill="${K.G}"/></g><path d="${lgStar(18,48,2.2,.95)}M${lgStar(46,48,2.2,.95).slice(1)}" fill="#fff" opacity=".8"/>`],
+  kemer:["Çarşı kemeri",K=>`<g ${K.S}><path d="M8 59V30C8 16.5 20 8.5 32 3 44 8.5 56 16.5 56 30V59Z" fill="${K.B}"/></g><path d="M8 30C8 16.5 20 8.5 32 3V12C22 16 15 22 13 30Z" fill="#fff" opacity=".15"/>
+    <path d="M16 59V32C16 22.5 24 16.5 32 12.5 40 16.5 48 22.5 48 32V59Z" fill="${K.D}"/><path d="M16 59V32C16 22.5 24 16.5 32 12.5 40 16.5 48 22.5 48 32V59" fill="none" stroke="${K.G}" stroke-width="1.4"/>
+    <path d="M29 4.5h6l-1 5h-4Z" fill="${K.G}"/><g ${K.S}>${lgT(K.i,32,40,21,K.G)}</g><rect x="3.5" y="56.5" width="57" height="5" rx="2.2" fill="${K.l}"/>`],
+  barkod:["Barkod",K=>{ let x=13, s=""; for(const w of [2.2,1,1,3,1,2,1.2,1,2.4,3,1,1,2,1,3,1.2,2]){ if(x+w>51) break; s+=`<rect x="${x.toFixed(1)}" y="24" width="${w}" height="21" fill="${LGD_K}"/>`; x+=w+1.3; }
+    return `<g ${K.S}><rect x="3" y="7" width="58" height="50" rx="10" fill="#fff"/></g><path d="M13 7H51A10 10 0 0 1 61 17V19H3V17A10 10 0 0 1 13 7Z" fill="${K.B}"/>
+    ${lgT(K.i,32,13,9.5,"#fff")}${s}<rect x="3" y="7" width="58" height="50" rx="10" fill="none" stroke="${K.d}" stroke-width="1.5" opacity=".4"/>
+    <text x="32" y="52.5" font-size="6" fill="${K.d}" font-family="Consolas,monospace" font-weight="700" text-anchor="middle" letter-spacing="1">8 690 000</text>`; }],
+  dag:["Dağ esintisi",K=>`<defs><linearGradient id="${K.n}sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="${K.l}"/></linearGradient><clipPath id="${K.n}cl"><circle cx="32" cy="32" r="31"/></clipPath></defs>
+    <circle cx="32" cy="32" r="31" fill="url(#${K.n}sky)"/><g clip-path="url(#${K.n}cl)"><circle cx="46" cy="17" r="6" fill="${K.G}"/>
+    <path d="M-2 52L14 34 22 42 30 30 40 44 48 36 66 52Z" fill="${K.l}" opacity=".9"/>
+    <g ${K.S}><path d="M6 54L22 26 30 37 41 19 58 54Z" fill="${K.B}"/></g><path d="M41 19L58 54H44Z" fill="#000" opacity=".18"/>
+    <path d="M22 26L26.4 33.4 22.6 31.2 18.6 32.3ZM41 19L46.8 28.6 41.6 26.4 36.3 27.6Z" fill="#fff"/>
+    <rect x="0" y="50" width="64" height="16" fill="${K.D}"/><path d="M14 55h10M34 58h14" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".5"/></g>
+    <circle cx="32" cy="32" r="30.2" fill="none" stroke="${K.d}" stroke-width="1.6"/>`],
+  celenk:["Başak çelengi",K=>{ let s=""; for(const m of [-1,1]) for(let k=0;k<6;k++){ const A=m<0?Math.PI/2+.5+k*.37:Math.PI/2-.5-k*.37;
       const x=32+22*Math.cos(A), y=32+22*Math.sin(A), deg=A*180/Math.PI+(m<0?28:-28);
-      s+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="2.3" ry="5" fill="${LGD_Y}" transform="rotate(${deg.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`; }
-    return `<circle cx="32" cy="32" r="31" fill="${c}"/><circle cx="32" cy="32" r="31" fill="none" stroke="${d}" stroke-width="2"/>${s}<circle cx="32" cy="55" r="2.4" fill="${LGD_Y}"/>${lgT(i,32,31,22,"#fff")}`; }],
-  blok:["Modern blok",(c,d,l,i)=>`<rect x="3" y="3" width="40" height="40" rx="11" fill="${d}"/><rect x="21" y="21" width="40" height="40" rx="11" fill="${c}" stroke="#fff" stroke-width="2.5"/>${lgT(i,41,41,23,"#fff")}`],
-  damga:["Yazılı mühür",(c,d,l,i,b)=>{ const t=(String(b||"").toLocaleUpperCase("tr-TR").slice(0,12)+" • MARKET • ");
-    return `<defs><path id="lgdring" d="M10 32A22 22 0 1 1 54 32A22 22 0 1 1 10 32"/></defs><circle cx="32" cy="32" r="31" fill="${c}"/>
-    <circle cx="32" cy="32" r="29" fill="none" stroke="#fff" stroke-width="1.2"/><circle cx="32" cy="32" r="17" fill="#fff"/>
-    <text font-size="6.6" fill="#fff" font-family="Segoe UI,system-ui,Arial,sans-serif" font-weight="800"><textPath href="#lgdring" textLength="136" lengthAdjust="spacing">${esc(t)}</textPath></text>${lgT(i,32,32,19,c)}`; }],
-  neon:["Neon halka",(c,d,l,i)=>`<defs><filter id="lgdglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.6"/></filter></defs>
-    <rect x="2" y="2" width="60" height="60" rx="15" fill="${LGD_K}"/><circle cx="32" cy="32" r="20" fill="none" stroke="${c}" stroke-width="6" filter="url(#lgdglow)"/>
-    <circle cx="32" cy="32" r="20" fill="none" stroke="${l}" stroke-width="2.6"/>${lgT(i,32,32,22,"#fff",`stroke="${c}" stroke-width=".8"`)}`],
-  balon:["İndirim balonu",(c,d,l,i)=>`<path d="M16 6H48A12 12 0 0 1 60 18V34A12 12 0 0 1 48 46H31L16 60 18 46H16A12 12 0 0 1 4 34V18A12 12 0 0 1 16 6Z" fill="${c}" stroke="${d}" stroke-width="2"/>
-    ${lgG("yuzde",18.8,11,1.1)}<path d="${lgStar(54,8,7.5,3.2)}" fill="${LGD_Y}"/>`],
-  ev:["Mahalle evi",(c,d,l,i)=>`<rect x="43" y="9" width="7" height="14" fill="${d}"/><path d="M7 30L32 8 57 30V59H7Z" fill="${c}"/>
-    <path d="M3 32L32 6 61 32" stroke="${d}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>${lgG("kalp",21,30,.92)}`],
-  kup:["Kutu küp",(c,d,l,i)=>`<path d="M32 5L57 18.5 32 32 7 18.5Z" fill="${l}"/><path d="M7 18.5L32 32V60L7 46.5Z" fill="${c}"/><path d="M57 18.5L32 32V60L57 46.5Z" fill="${d}"/>
-    <path d="M19.5 11.8L44.5 25.2" stroke="#fff" stroke-width="3" opacity=".8"/>
-    <g transform="matrix(1 .54 0 1 0 -4.3)">${lgT(i,19.5,35,15,"#fff")}</g>`],
+      s+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="2.4" ry="5.2" fill="${K.G}" transform="rotate(${deg.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`; }
+    return `<circle cx="32" cy="32" r="31" fill="${K.D}"/><circle cx="32" cy="32" r="28" fill="${K.B}"/><path d="M5 30A27 27 0 0 1 59 30C51 23.5 42 21 32 21S13 23.5 5 30Z" fill="${K.W}"/>
+    <g ${K.S}>${s}<path d="M27 52.5l5 3.6 5-3.6-1.2 6-3.8-1.8-3.8 1.8Z" fill="${K.G}"/>${lgT(K.i,32,31,21,"#fff")}</g>`; }],
+  blok:["Modern blok",K=>`<rect x="3" y="3" width="40" height="40" rx="11" fill="${K.D}"/><g ${K.S}><rect x="21" y="21" width="40" height="40" rx="11" fill="${K.B}"/></g>
+    <rect x="21" y="21" width="40" height="18" rx="11" fill="${K.W}" opacity=".7"/><rect x="21" y="21" width="40" height="40" rx="11" fill="none" stroke="#fff" stroke-width="2.4"/>
+    <circle cx="13" cy="13" r="3.2" fill="${K.G}"/><g ${K.S}>${lgT(K.i,41,41,22,"#fff")}</g>`],
+  damga:["Yazılı mühür",K=>{ const B0=String(K.b||"").toLocaleUpperCase("tr-TR").trim(), t=(/MARKET/.test(B0)?B0.slice(0,18)+" • ★ • ":B0.slice(0,12)+" • MARKET • ");
+    return `<defs><path id="${K.n}ring" d="M10 32A22 22 0 1 1 54 32A22 22 0 1 1 10 32"/></defs><circle cx="32" cy="32" r="31" fill="${K.B}"/>
+    <path d="M3.5 28A28.6 28.6 0 0 1 60.5 28C52 21 43 18.5 32 18.5S12 21 3.5 28Z" fill="${K.W}" opacity=".7"/>
+    <circle cx="32" cy="32" r="29" fill="none" stroke="${K.G}" stroke-width="1.4"/><g ${K.S}><circle cx="32" cy="32" r="16.8" fill="#fff"/></g>
+    <text font-size="6.6" fill="#fff" font-family="Segoe UI,system-ui,Arial,sans-serif" font-weight="800"><textPath href="#${K.n}ring" textLength="136" lengthAdjust="spacing">${esc(t)}</textPath></text>
+    <circle cx="32" cy="32" r="14.4" fill="none" stroke="${K.c}" stroke-width=".9" opacity=".5"/>${lgT(K.i,32,32,18,K.B)}`; }],
+  neon:["Neon halka",K=>`<defs><filter id="${K.n}glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.8"/></filter></defs>
+    <rect x="2" y="2" width="60" height="60" rx="15" fill="${LGD_K}"/><rect x="2" y="2" width="60" height="60" rx="15" fill="none" stroke="${K.c}" stroke-width="1" opacity=".35"/>
+    <circle cx="32" cy="32" r="20" fill="none" stroke="${K.c}" stroke-width="7" filter="url(#${K.n}glow)"/><circle cx="32" cy="32" r="20" fill="none" stroke="${K.l}" stroke-width="2.8"/>
+    <circle cx="32" cy="32" r="20" fill="none" stroke="#fff" stroke-width=".9" opacity=".8"/>
+    <g filter="url(#${K.n}glow)">${lgT(K.i,32,32,21,K.c)}</g>${lgT(K.i,32,32,21,"#fff")}`],
+  balon:["İndirim balonu",K=>`<g ${K.S}><path d="M16 6H48A12 12 0 0 1 60 18V34A12 12 0 0 1 48 46H31L16 60 18 46H16A12 12 0 0 1 4 34V18A12 12 0 0 1 16 6Z" fill="${K.B}"/></g>
+    <path d="M16 6H48A12 12 0 0 1 60 18V22H4V18A12 12 0 0 1 16 6Z" fill="#fff" opacity=".18"/>
+    <g ${K.S}>${lgG("yuzde",18.8,11,1.1)}</g><g ${K.S}><path d="${lgStar(54,9,8,3.4)}" fill="${K.G}"/></g>`],
+  ev:["Mahalle evi",K=>`<rect x="43" y="8" width="7.5" height="15" rx="1" fill="${K.d}"/><g ${K.S}><path d="M7 30L32 8 57 30V59H7Z" fill="${K.B}"/></g>
+    <path d="M7 30L32 8V59H7Z" fill="#fff" opacity=".1"/><rect x="4" y="57" width="56" height="4" rx="2" fill="${K.d}"/>
+    <path d="M3 32L32 6 61 32" stroke="${K.D}" stroke-width="5.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M3 32L32 6 61 32" stroke="${K.G}" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+    <g ${K.S}>${lgG("kalp",21,31,.92)}</g>`],
+  kup:["Kutu küp",K=>`<g ${K.S}><path d="M32 5L57 18.5 32 32 7 18.5Z" fill="${K.l}"/><path d="${LGD_CYL}" fill="${K.B}"/><path d="M57 18.5L32 32V60L57 46.5Z" fill="${K.D}"/></g>
+    <path d="M32 5L57 18.5 32 32 7 18.5Z" fill="#fff" opacity=".25"/>
+    <path d="M19.5 11.8L44.5 25.2V31L19.5 17.6Z" fill="${K.G}"/><path d="M44.5 25.2V54" stroke="${K.G}" stroke-width="3.2" opacity=".85"/>
+    <g transform="matrix(1 .54 0 1 0 -4.3)"><g ${K.S}>${lgT(K.i,19.5,37,15,"#fff")}</g></g>`],
 };
-function logoDSVG(id,c,px,b){ const D=LOGO_D[id]; if(!D) return "";
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="${px}" height="${px}">${D[1](c,lgMix(c,"#000000",.42),lgMix(c,"#ffffff",.58),brandIni(b),b)}</svg>`; }
+let LGD_N=0;
+function logoDSVG(id,c,px,b){ const D=LOGO_D[id]; if(!D) return ""; const n="lgd"+(++LGD_N)+"_";
+  const d=lgMix(c,"#000000",.42), l=lgMix(c,"#ffffff",.58);
+  const defs=`<defs><linearGradient id="${n}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${lgMix(c,"#ffffff",.18)}"/><stop offset="1" stop-color="${lgMix(c,"#000000",.18)}"/></linearGradient>`+
+    `<linearGradient id="${n}d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${lgMix(c,"#000000",.3)}"/><stop offset="1" stop-color="${lgMix(c,"#000000",.56)}"/></linearGradient>`+
+    `<linearGradient id="${n}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".45" stop-color="#ffcb3f"/><stop offset="1" stop-color="#d18f06"/></linearGradient>`+
+    `<linearGradient id="${n}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>`+
+    `<filter id="${n}s" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="1.1" stdDeviation="1" flood-color="#000" flood-opacity=".38"/></filter></defs>`;
+  const K={c,d,l,i:brandIni(b),b,n,B:`url(#${n}b)`,D:`url(#${n}d)`,G:`url(#${n}g)`,W:`url(#${n}w)`,S:`filter="url(#${n}s)"`};
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="${px}" height="${px}">${defs}${D[1](K)}</svg>`; }
 // tek bir logonun SVG'si (zemin = c, simge beyaz; zeminsizde simge c, iç detaylar koyu)
 function logoSVG(L,c,px,b){ if(L&&L.t==="d") return logoDSVG(L.id,c,px,b===undefined?(G&&G.brand):b);
   if(!L||L.t!=="p"||!LOGO_G[L.g]) return "";
@@ -2124,7 +2289,7 @@ const dkey = (p,d)=>p+"-"+d;
 
 /* ========== DURUM ========== */
 let G = null;
-const APP_VER = "2.44.3";
+const APP_VER = "2.47.0";
 /* ========== SES VE MÜZİK (v2.1) ==========
    Tüm sesler Web Audio ile tarayıcıda üretilir (ses dosyası yok). Oyunun rastgele sayı üretecine (rnd) DOKUNMAZ:
    ses Math.random kullanır, böylece simülasyon sonuçları sesten etkilenmez. Ayarlar cihaza özeldir (ucharf_audio). */
@@ -2398,7 +2563,7 @@ function simDay(){
     if(G.manager&&G.mgrOn!==false&&s.t.nr){ for(const r of ROLE_IDS){ const n=s.t.nr[r]; if(crew[r]<n) crew[r]=n; else if(crew[r]>n+(r==="kas"?1:0)) crew[r]--; } crewOf(s); }
     const on = sellCats(s);
     let truck=0;
-    if((G.day-s.opened)%s.delivery===0){ refill(s); truck=TRUCK*G.infl*(depot?0.4:1)*(0.7+0.075*on.length)*(1-0.15*mL(s,"lojistik")); }
+    if((G.day-s.opened)%s.delivery===0){ refill(s); truck=TRUCK*G.infl*(depot?0.4:1)*(0.7+0.075*on.length)*(1-0.15*mL(s,"lojistik"))*specV(s,"truck"); }
     const cap = capOf(s);
     // reyon çeşitliliği ve stok durumu müşteri çekiciliğini belirler
     let traffic=0;
@@ -2410,15 +2575,15 @@ function simDay(){
     }
     const varietyF = (0.5+traffic)/(0.5+BASE_TRAFFIC);
     const PM = priceMix(s,on);
-    const A = SIZE_F[s.lvl-1]*PM.f*(0.5+s.sat)*(0.6+0.8*G.rep)*varietyF*(akt?1.1:1)*(1+(FXL(s,"firin")?FIRIN_T[FXL(s,"firin")-1]:0))*(1+0.05*mL(s,"satici"))*(1+lotTraf(s))*(1+decTraf(s)+0.04*dirK(s,"buyume")+0.02*legL("marka"));
+    const A = SIZE_F[s.lvl-1]*PM.f*(0.5+s.sat)*(0.6+0.8*G.rep)*varietyF*(akt?1.1:1)*(1+(FXL(s,"firin")?FIRIN_T[FXL(s,"firin")-1]:0))*(1+0.05*mL(s,"satici"))*(1+lotTraf(s))*(1+decTraf(s)+0.04*dirK(s,"buyume")+0.02*legL("marka"))*(specOf(s)?specOf(s).A(s,P,D):1);
     const trips = D.pop*(D.belde?BELDE_REACH:1)*TRIP_RATE*wk*ev*sh.tr*tourF(s.p,date.getMonth())*(0.92+rand()*0.16);   // belde: çevre köylerden de müşteri gelir
     let cust = trips*A/(A+rivals);
     s.A=A; s.sh=A/(A+rivals);
     const W=warAt(k); if(W&&(PM.avg<=1.25||(PM.avg<=2.25&&mL(s,"rekabet")>=2))) W.match++;
     // v2.34: kasada kişi-saat sınırı; kasiyer saatleri açık saatleri karşılamıyorsa o saatlerde müşteri kaçar
     const prod = crewProd(s), kh = crew.kas*hpp(s), staffCap = kh*PH.kas*prod, cov = Math.min(1,kh/sh.H);
-    cust = Math.min(cust*cov,cap,staffCap);
-    const basketBase = BASKET*G.infl*P.inc*(1+0.1*(fxN(s,"et")?1:0)+0.08*s.up.otopark)/BASE_SHARE;
+    cust = Math.min(cust*cov,cap*specV(s,"cap"),staffCap*specV(s,"cap"));
+    const basketBase = BASKET*G.infl*P.inc*(1+0.1*(fxN(s,"et")?1:0)+0.08*s.up.otopark)/BASE_SHARE*specV(s,"basket");
     let rev=0,gross=0,fire=0,minSt=100,kO=0,kI=0;
     const nr0=s.t.nr||needRoles(s,cust), reyF=0.75+0.25*Math.min(1,crew.rey/Math.max(1,nr0.rey)),
           kasapF=!s.cats.et.on?1:crew.kasap>=nr0.kasap?1:0.4+0.6*crew.kasap/Math.max(1,nr0.kasap);
@@ -2430,16 +2595,17 @@ function simDay(){
       if(cat.fixed){   // v2.33: tekel = sigara + alkol; okula yakın yerde alkol yok · v2.34: 22.00–06.00 alkol yok, 18 yaş altına satış yok
         const cg=1-TEK.alcMix, ac=nearSchool(s)?0:TEK.alcMix*sh.alc;
         r*=(cg+ac)*TEK.adult; m=(cg*TEK.cig+ac*TEK.alc)/(cg+ac); }
+      if(!cat.fixed) m=Math.max(0.02,m+specV(s,"mg",0));
       rev+=r; gross+=r*m; cs.rev=r; kO+=r*cat.kdv/(1+cat.kdv); kI+=r*(1-m)*cat.kdv/(1+cat.kdv);
       c.cat[cat.k]=(c.cat[cat.k]||0)+r; dayCat[cat.k]=(dayCat[cat.k]||0)+r/seasonMult(cat.k,date,akt,true);
       cs.stock = Math.max(0, cs.stock - cust/cap*28*cat.rate*sm*(fx==="raf"?RAF_R[fl-1]:1));
-      if(cat.perish) fire += r*cat.perish*(s.delivery-1)*(FXL(s,fx)?COLD_FIRE[fl-1]:1)*(1-m)*(1-0.15*mL(s,"lojistik"));
+      if(cat.perish) fire += r*cat.perish*(s.delivery-1)*(FXL(s,fx)?COLD_FIRE[fl-1]:1)*(1-m)*(1-0.15*mL(s,"lojistik"))*specV(s,"fire");
       minSt=Math.min(minSt,cs.stock);
     }
     CATS.forEach(cat=>{ if(!s.cats[cat.k].on||!s.cats[cat.k].inv) s.cats[cat.k].rev=0; });
     const tsF=0.06*mL(s,"tasarruf")+0.04*dirK(s,"tasarruf");
-    const rent=rentOf(s)/30*(1-tsF)*(1-0.03*legL("emlak")), wage=(crewWage(s)*(1-tsF)+(s.mgr?mgrPay(s.mgr):0))/30,
-          util=(2500+600*s.lvl)*G.infl*sh.util*(1-0.15*mL(s,"tasarruf"))*(s.ges?1-GES_K:1)+upkeepOf(s)/30, log=rev*(depot?0.01:0.02)*(1-0.10*mL(s,"lojistik"));
+    const rent=rentOf(s)/30*(1-tsF)*(1-0.03*legL("emlak")), wage=(crewWage(s)*(1-tsF)*specV(s,"wage")+(s.mgr?mgrPay(s.mgr):0))/30,
+          util=(2500+600*s.lvl)*G.infl*sh.util*specV(s,"util")*(1-0.15*mL(s,"tasarruf"))*(s.ges?1-GES_K:1)+upkeepOf(s)/30, log=rev*(depot?0.01:0.02)*(1-0.10*mL(s,"lojistik"));
     // v2.33: şans oyunları bayiliği: hasılattan komisyon + komisyon faturasının %20 KDV'si (KDV ay sonunda beyan edilir)
     let lotC=0, lotH=0, lotL=0;
     if(s.lot&&fxN(s,"sans")){ lotL=LOT.line*G.infl/30;
@@ -2451,7 +2617,7 @@ function simDay(){
     const nr = needRoles(s,cust), need = nr.kas+nr.rey+nr.kasap, def = ROLE_IDS.reduce((a,r)=>a+Math.max(0,nr[r]-crew[r]),0);
     let tgt = 0.55 + (def?-0.35*def/need:0.15) + 0.10*((G.morale??0.6)-0.6) - (s.ot?0.02:0) + 0.05*((fxN(s,"sut")?1:0)+(fxN(s,"et")?1:0)) + 0.03*Math.max(0,fxN(s,"kasa")-KASA_BASE[s.lvl-1])
               + 0.02*(Math.max(1,FXL(s,"raf"))-1) + 0.02*(Math.max(1,FXL(s,"kasa"))-1)
-              + (minSt<20?-0.2:0.05) + 0.03*(on.length-4) + plSat - (PM.avg-2)*0.07 + (cust>=cap*0.98?-0.08:0) + 0.03*mL(s,"ik") + 0.04*dirK(s,"kalite");
+              + (minSt<20?-0.2:0.05) + 0.03*(on.length-4) + plSat - (PM.avg-2)*0.07 + (cust>=cap*specV(s,"cap")*0.98?-0.08:0) + 0.03*mL(s,"ik") + 0.04*dirK(s,"kalite") + specV(s,"sat",0);
     s.sat += (clamp(tgt,0.05,1)-s.sat)*0.08;
     s.t={cust,rev,profit,need,nr,cap,fire,lot:lotC,lotH,br:{cogs:rev-gross,wage,rent,truck:truck+log,util:util+lotL,fire}};
     (s.h=s.h||[]).push([Math.round(rev),Math.round(profit),Math.round(cust),Math.round(s.sat*1000)/1000]); if(s.h.length>30) s.h.shift();
@@ -2477,7 +2643,7 @@ function simDay(){
       else if(rr>G.rec){ const prev=G.rec; G.rec=rr;
         if(rr>(G.recC||0)*1.05&&G.day-(G.recD??-99)>=7&&G.day>14){ G.recC=rr; G.recD=G.day;
           toast(`🏆 <b>Rekor gün!</b> Ciro ${money(dayRev)} <small class="mut">(önceki rekor ${money(prev*G.infl)})</small>`); SND.play("ach"); confetti(45);
-          pushNews(`🏆 Tüm zamanların en yüksek günlük cirosu: <b>${money(dayRev)}</b>.`); } } } }
+          pushNews(`🏆 Tüm zamanların en yüksek günlük cirosu: <b>${money(dayRev)}</b>.`); wkInc("rec"); } } } }
   qInc("days"); if(dayProfit>0) qInc("profitday"); if(avgSat>=0.7) qInc("satday");
   if(nOpen&&G.stores.every(s=>s.st==="setup"||minStock(s)>=20)) qInc("stockok");
   if(G.hist.length>365) G.hist.shift();
@@ -3198,6 +3364,7 @@ function renderLnav(){ const el=$("#lnav"); if(!el||!G) return;
   if(L&&L.joined){ const T=L.tiers[L.tier][0], f=L.of>1?1-(L.rank-1)/(L.of-1):1;
     lc=`<button class="lcard" data-a="tab" data-v="basari"><span>Haftalık lig · ${T}</span><b>${L.rank||"-"}. sıra <span class="mut" style="font-weight:400;font-size:12px">/ ${L.of}</span></b><span class="lbar"><i style="width:${Math.round(f*100)}%"></i></span></button>`; }
   else lc=lnavQuests();
+  if(G.str&&G.str.n) lc=`<button class="lstr${strReady()||wkReady()?" rd":""}" data-a="streak"><span>🔥 <b>${G.str.n}</b> günlük seri</span>${strReady()||wkReady()?`<em>🎁 Ödül</em>`:G.wk&&!G.wk.done?`<small>🏅 ${Math.min(G.wk.c,(WK.find(w=>w.id===G.wk.id)||{n:1}).n)}/${(WK.find(w=>w.id===G.wk.id)||{n:1}).n}</small>`:""}</button>`+lc;
   el.innerHTML=grp+lc; }
 // v2.44.3: sol menünün altında günlük görevler kartı (eski şube/kasa/itibar özeti yerine)
 function lnavQuests(){
@@ -3248,6 +3415,7 @@ const INB={sel:null,seen:new Set()};
 let MSC={day:-1,v:null};
 function natShare(){ if(MSC.day!==G.day||MSC.g!==G){ MSC={day:G.day,g:G,v:marketShares().nat.me}; } return MSC.v; }
 function inboxItems(){ const A=[], go=(a,v,n,pri)=>`<button class="${pri?"pri":""}" data-a="${a}" ${v!=null?`data-v="${v}"`:""}>${n}</button>`;
+  if(strReady()||wkReady()) A.push({id:"st"+(G.str&&G.str.last)+(wkReady()?"w":""),tag:"Ödül",c:"#ff922b",from:"Sadakat programı",d:G.day,t:strReady()?`🔥 ${G.str.n}. gün giriş ödülün hazır`:"🏅 Haftalık meydan okuma ödülün hazır",b:`<p>Ödülünü almak için giriş serisi penceresini aç.</p>`,act:go("streak",null,"🎁 Ödülü al",1)});
   if(G.cash<0) A.push({id:"cr"+G.lastCrisis+"_"+G.negDays,tag:"Kriz",c:"#ff6b6b",from:"Muhasebe",d:G.day,t:`Kasa eksi: iflasa ${CR_DAYS-G.negDays} gün`,b:crisisBody(),act:""});
   if(G.dec){ const D=DECS.find(x=>x.id===G.dec.id); if(D) A.push({id:"dc"+G.dec.d+G.dec.id,tag:"Karar",c:"#b197fc",from:D.from(G.dec),d:G.dec.d,t:D.t(G.dec),b:decCard(),act:""}); }
   if(G.wtalk) A.push({id:"wt"+G.wtalk.d,tag:"Ekip",c:"#7cc4ff",from:"Ekip temsilcisi",d:G.wtalk.d,t:"Çalışanlar refah payı istiyor",b:wageTalkCard(),act:""});
@@ -4337,7 +4505,7 @@ function renderStoreModal(){
   const SL=isMob()?"":`<div class="sml"><small>Şubelerin · ${G.stores.length}</small>${G.stores.map(x=>{ const [s2]=storeState(x);
     return `<button data-a="store" data-v="${x.id}" class="${x.id===s.id?"on":""}"><span><b>${esc(PROV[x.p].districts[x.d].name)}</b><small>${PROV[x.p].name} · Sv${x.lvl}</small></span><i class="dot ${s2==="ok"?"":s2}" style="${s2==="ok"?"background:var(--ok)":""}"></i></button>`; }).join("")}</div>`;
   $("#modal").innerHTML=`<div class="modal-bg${isMob()?"":" sbg"}" data-a="bgclose"><div class="modal smod">${SL}<div class="smc">
-   <h2>${logoHTML("font-size:14px")} ${D.belde?"🏘️ ":""}${esc(D.name)} <small class="mut">${P.name} · Seviye ${s.lvl} · ${fmt(SIZE_M2[s.lvl-1])} m²</small><span class="spacer"></span><button class="sm pri" data-a="view" data-v="${s.id}">🏪 Mağazaya gir</button><button class="sm" data-a="close">✕</button></h2>
+   <h2>${logoHTML("font-size:14px")} ${D.belde?"🏘️ ":""}${esc(D.name)} <small class="mut">${P.name} · Seviye ${s.lvl} · ${fmt(SIZE_M2[s.lvl-1])} m²</small>${specOf(s)?` <span class="pill" style="color:${specOf(s).col}">${specOf(s).ic} ${specOf(s).n}</span>`:""}<span class="spacer"></span><button class="sm pri" data-a="view" data-v="${s.id}">🏪 Mağazaya gir</button><button class="sm" data-a="close">✕</button></h2>
    <nav class="stabs">${tabs}</nav>
    ${W&&stab!=="gen"?`<div class="al bad" style="display:inline-block;margin-bottom:6px">⚔️ ${CHAINS[W.c].n} ile fiyat savaşı · ${W.e-G.day} gün</div>`:""}
    <div class="stbody">${body(s,{P,D,k,W,AL})}</div>
@@ -4370,6 +4538,7 @@ function stGen(s,{P,D,k,W,AL}){
    </div>
    <div class="row mut" style="font-size:12px;margin:2px 0 6px"><span>Bu ay kâr <b class="${s.mProfit>=0?"pos":"neg"}">${money(s.mProfit)}</b></span><span>· geçen ay <b>${money(s.lastProfit)}</b></span><span>· toplam <b>${money(s.total||0)}</b></span></div>
    ${priceH}
+   ${specCard(s,P,D)}
    ${costs}`}
    ${s.insp&&s.insp.length?`<h3>🔍 Son denetimler</h3><div class="card" style="font-size:12.5px">${s.insp.map(x=>`<div class="row"><span>${INSP[x.k].ic} ${INSP[x.k].n}</span><span class="mut">${dateStr(x.d)}</span><span class="spacer"></span>${x.ok?`<b class="pos">✓ Temiz</b>`:`<b class="neg">Ceza ${money(x.f)}</b>`}</div>`).join("")}</div>`:""}
    <h3>📍 Konum</h3>
@@ -5690,7 +5859,7 @@ const QT={days:n=>`${n} oyun günü işlet`, profitday:n=>`${n} günü kârla ka
   camp:()=>"Bir kampanya başlat (aktüel, reklam veya sezon)", upgrade:n=>`${n} yatırım yap (seviye, geliştirme, reyon veya depo)`,
   view:()=>"Bir şubenin içine gir (mağaza görünümü)"};
 const QI={days:"📅",profitday:"💰",satday:"😊",stockok:"📦",open:"🏪",nego:"🤝",camp:"📣",upgrade:"🔧",view:"👀"};
-function qInc(type,n=1){ if(!G||OFFLINE) return; if(!G.qp) G.qp={day:"",c:{}}; G.qp.c[type]=(G.qp.c[type]||0)+n; }
+function qInc(type,n=1){ if(!G||OFFLINE) return; wkInc(type,n); if(!G.qp) G.qp={day:"",c:{}}; G.qp.c[type]=(G.qp.c[type]||0)+n; }
 const qProg=q=>Math.min(q.n,(G&&G.qp&&G.qp.day===CL.Q.day&&G.qp.c[q.type])||0);
 const passTier=P=>Math.min(P.tiers.length,Math.floor(P.xp/P.tier_xp));
 function questReady(){ const Q=CL.Q; if(!Q||!G||!CL.token) return false;
@@ -5706,7 +5875,7 @@ function setQuests(d){
   if(wallet) applyWallet(wallet);
   if(G&&modalKind!=="start"){ renderTabs(); if(tab==="gorev") renderSide(); }
 }
-setInterval(()=>{ if(CL.Q&&Date.now()>CL.Q.resetsAt) loadQuests(); else if(G&&tab!=="gorev"&&modalKind!=="start") renderTabs(); },20000);
+setInterval(()=>{ if(G&&G.str&&G.str.last!==todayStr()) streakTick(); if(CL.Q&&Date.now()>CL.Q.resetsAt) loadQuests(); else if(G&&tab!=="gorev"&&modalKind!=="start") renderTabs(); },20000);
 async function qPost(path,body){
   if(CL.qBusy) return null; CL.qBusy=true;
   try{ const r=await api(path,{method:"POST",body}); if(!r.ok){ toast("⚠️ "+esc(r.data.error||"İşlem yapılamadı")); if(r.status===409) loadQuests(); return null; }
@@ -6330,6 +6499,10 @@ document.addEventListener("click",e=>{
     case "store": openStoreId=+v; modalKind="store"; break;
     case "view": openView(+v); qInc("view"); break;
     case "price": s.price=+v; s.cp={}; break;
+    case "spec": setSpec(s,v); break;
+    case "streak": showStreak(); return;
+    case "strclaim": strClaim(); renderTabs(); if(modalKind==="streak") showStreak(); return;
+    case "wkclaim": wkClaim(); renderTabs(); if(modalKind==="streak") showStreak(); return;
     case "staff": { const c=crewOf(s); c.kas=Math.max(1,c.kas+ +v); crewOf(s); break; }
     case "crew": { const [r,d]=v.split(":"), c=crewOf(s); c[r]=Math.max(r==="kasap"?0:1,c[r]+ +d); crewOf(s); break; }
     case "shift": s.shift=+v; break;
@@ -6440,7 +6613,7 @@ function loop(now){
   requestAnimationFrame(loop);
 }
 let focused=false;
-function startUI(){ renderAll(); setTimeout(offlineCatchup,300);
+function startUI(){ renderAll(); setTimeout(offlineCatchup,300); setTimeout(()=>{ streakTick(); if(strReady()&&!modalKind&&!tutOn()) showStreak(); },1600);
   // dikey telefonda Türkiye haritası çok küçük kalır: ilk açılışta ilk şubeye yakınlaş
   if(!focused){ focused=true; const r=$("#mapwrap").getBoundingClientRect(); if(isMob()&&r.width/r.height<1.8&&G.stores[0]) focusProv(G.stores[0].p,r.height>r.width?2.2:1.7); } if(!started){started=true;requestAnimationFrame(loop);} if(CL.token&&CL.online) walletSync(); }
 window.addEventListener("beforeunload",()=>{if(G&&!G.over)save();});
