@@ -175,6 +175,7 @@ aside{width:420px;max-width:46vw;background:var(--panel);border-left:1px solid v
 #side table{width:100%;max-width:100%}#side td,#side th{overflow-wrap:anywhere}
 .ftbl td,.ftbl th{white-space:nowrap;font-size:12px;padding-left:4px;padding-right:4px}
 #side{flex:1;overflow-x:hidden;overflow-y:auto;padding:12px}
+.gln{display:flex;align-items:center;gap:10px;margin:0 0 12px}.gln .gli{font-size:20px}.gln .glb{flex:1;min-width:0}
 .subnav{position:sticky;top:-12px;z-index:4;display:flex;gap:4px;margin:6px -12px 10px;padding:6px 12px;background:var(--panel);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
 .subnav::-webkit-scrollbar{display:none}
 .plxh{display:flex;align-items:center;gap:9px;width:100%;background:none;border:0;padding:0;text-align:left;color:inherit;font:inherit;cursor:pointer}.plxh .cic{width:30px;height:30px}
@@ -579,6 +580,20 @@ details.help>div{padding:0 10px 10px;line-height:1.5}
 .ptool .seg button{font-size:11.5px;padding:5px 4px;white-space:nowrap}
 .dlist{padding:2px 0}
 .dist2{display:flex;align-items:center;gap:10px;padding:8px 10px;border-bottom:1px solid var(--line)}
+/* v2.58: İl sekmesi */
+.dist3{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line)}.dist3:last-child{border-bottom:0}.dist3:hover{background:#ffffff06}.dist3.belde{background:#ffffff04}
+.d3c{flex:1;min-width:0}.d3h{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.d3h>b{font-size:14px}.d3h small{font-size:11.5px}
+.opp{margin-left:auto;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:99px;white-space:nowrap}.opp.o3{background:#2ec27e24;color:var(--ok)}.opp.o2{background:#f5a52422;color:var(--warn)}.opp.o1{background:#ffffff10;color:var(--mut)}.opp.o0{background:#ff5d5d20;color:var(--bad)}
+.d3m{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:8px;margin:6px 0 5px}.d3m>div{min-width:0}.d3m small{display:block;font-size:10.5px;color:var(--mut)}.d3m b{font-size:12.5px;white-space:nowrap}.d3m b small{display:inline;font-weight:400}
+.d3f{display:block;height:4px;border-radius:2px;background:#ffffff12;margin-top:3px;overflow:hidden}.d3f i{display:block;height:100%}
+.d3r{display:flex;align-items:center;gap:7px;min-width:0}.d3r small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.d3s{display:flex;width:54px;flex:none;height:6px;border-radius:3px;overflow:hidden;gap:1px}.d3s i{display:block}
+.ilsum{margin:0 0 10px}.ilk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}html:not(.mob) body.desk .ilk{grid-template-columns:repeat(4,minmax(0,1fr))}.ilk>div{min-width:0}.ilk small{display:block;font-size:10.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ilk b{display:block;font-size:16px;margin:1px 0;white-space:nowrap}
+.ilx{font-size:12px;color:var(--mut);margin-top:7px;line-height:1.5}.ilx b{color:var(--txt,#e7eef5)}.ilx a{color:var(--gem);text-decoration:none}
+.pmr{display:grid;grid-template-columns:118px 1fr 52px 74px;align-items:center;gap:8px;padding:5px 0;font-size:12.5px}.pmr+.pmr{border-top:1px solid var(--line)}.pmr.me{font-weight:700}
+.pmn{display:flex;align-items:center;gap:6px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pmn i{width:9px;height:9px;border-radius:3px;flex:none}
+.pmb{height:8px;border-radius:4px;background:#ffffff0d;overflow:hidden}.pmb i{display:block;height:100%;border-radius:4px}.pmr b{text-align:right}.pmr small{font-size:11px;text-align:right}
+.dmd{font-size:12.5px}.dmd>div{padding:4px 0}.dmd>div+div{border-top:1px solid var(--line)}
 .dist2:last-child{border-bottom:0}.dist2:hover{background:#ffffff06}
 .dist2 .n{flex:1;min-width:0}.dist2 .n>b{font-size:13.5px}
 .dist2.belde{padding-left:22px;background:#ffffff04}
@@ -2064,10 +2079,15 @@ function goalCheck(){
   }
   renderGoal();
 }
+// v2.58: kariyer hedefi Genel Bakış'ta ince bir satır (haritadaki yüzen kart kaldırıldı)
+function goalLine(){ const g=G.goal&&GOALS[G.goal.i]; if(!g) return "";
+  const [c,t]=g[4](), cc=Math.min(c,t), go=g[3]&&g[3]!=="genel"?`<button class="sm" data-a="tab" data-v="${g[3]}">${(TABS.find(x=>x[0]===g[3])||[,""])[1]} ›</button>`:"";
+  return `<div class="card gln"><span class="gli">🚩</span><div class="glb"><div class="row" style="gap:8px"><b>${g[1]}</b><small class="mut">Hedef ${G.goal.i+1}/${GOALS.length}${t>1?` · ${fmt(cc)}/${fmt(t)}`:""}</small><span class="spacer"></span><small>Ödül <b class="pos">+${moneyK(g[5]*G.infl)}</b></small></div>
+    <div class="bar" style="margin:5px 0 3px"><i style="width:${Math.round(cc/t*100)}%;background:var(--ok)"></i></div><small class="mut">${g[2]}</small></div>${go}</div>`; }
 function renderGoal(){
   let box=$("#goal"); if(!box){ box=document.createElement("div"); box.id="goal"; document.body.appendChild(box); }
   const g=G&&G.goal&&GOALS[G.goal.i], cr=G&&G.cash<0&&G.stores.length;
-  if((!g&&!cr)||tutOn()||modalKind||!G.stores.length){ box.style.display="none"; box.dataset.k=""; return; }
+  if(!cr||tutOn()||modalKind||!G.stores.length){ box.style.display="none"; box.dataset.k=""; return; }   // v2.58: haritada yalnız kriz kartı; hedefler Görevler sekmesinde
   const [c,t]=g?g[4]():[0,1], cc=Math.min(c,t), pct=Math.round(cc/t*100), mn=G.goal.min;
   const key=[G.goal.i,mn,cc,t,tab].join("|"); box.style.display="block";
   const mw=$("#mapwrap"), mr=mw&&mw.offsetParent?mw.getBoundingClientRect():null;   // haritanın sol alt köşesine yerleş (menüleri örtme)
@@ -2412,7 +2432,7 @@ const dkey = (p,d)=>p+"-"+d;
 
 /* ========== DURUM ========== */
 let G = null;
-const APP_VER = "2.57.0";
+const APP_VER = "2.58.0";
 /* ========== SES VE MÜZİK (v2.1) ==========
    Tüm sesler Web Audio ile tarayıcıda üretilir (ses dosyası yok). Oyunun rastgele sayı üretecine (rnd) DOKUNMAZ:
    ses Math.random kullanır, böylece simülasyon sonuçları sesten etkilenmez. Ayarlar cihaza özeldir (ucharf_audio). */
@@ -3748,6 +3768,7 @@ function sideDesk(){ const c=G.cur||{}, L=G.months[G.months.length-1]||{}, worth
     ${k("Bu ay net kâr",moneyK(c.net||0),L.net!=null?"geçen ay "+moneyK(L.net||0):"ilk ay",(c.net||0)>=0?"pos":"neg")}
     ${(()=>{ const b=bestProv(); return b?k("En güçlü ilin",pctS(b.sh),`${PROV[b.p].name} · ${b.rank}. sıra · ülke ${pctS(share)}`):k("Ülke pazar payı",pctS(share),"İtibar "+pct(G.rep)); })()}
    </div>
+   ${goalLine()}
    <div class="dk-g">
     <div style="flex:3 1 460px;min-width:0;display:flex;flex-direction:column;gap:14px">
      ${G.tax?`<section class="dk-c"><header><h2>Yaklaşan ödemeler</h2><button data-a="tab" data-v="finans" data-s="vergi">Finans</button></header><div class="pad">${taxCal()}</div></section>`:""}
@@ -3768,6 +3789,9 @@ const placeName = (p,i)=>{ const D=PROV[p].districts[i]; return D.belde?`${D.nam
 const PVF={p:0,sort:"fir",t:"all",q:"",n:8};   // v2.57: ilk 8 yer
 const popS = n=>n>=1e6?(n/1e6).toFixed(n>=1e7?1:2).replace(".",",")+" milyon":n>=1e4?fmt(Math.round(n/1e3))+" bin":fmt(n);
 const xS = v=>"×"+v.toFixed(2).replace(".",",");
+function rivLine(k){ const o=G.rc[k]||{}, loc=G.rivals[k]||0, parts=[["Yerel",loc,"#5b7690"],...CH_IDS.filter(c=>o[c]).map(c=>[CHAINS[c].sn,o[c],CHAINS[c].col])], tot=parts.reduce((a,x)=>a+x[1],0);
+  if(!tot) return `<div class="d3r"><small class="pos">Rakip yok</small></div>`;
+  return `<div class="d3r"><span class="d3s">${parts.map(([n,v,c])=>`<i title="${n}: ${v}" style="flex:${v};background:${c}"></i>`).join("")}</span><small>${parts.map(([n,v,c])=>`<span style="color:${c==="#5b7690"?"var(--mut)":c}">${n} ${v}</span>`).join(" · ")}</small></div>`; }
 function rivChips(k){ const o=G.rc[k]||{};
   return `<span class="rv" title="Yerel market sayısı">🏪 ${G.rivals[k]||0}</span>`+CH_IDS.filter(c=>o[c]).map(c=>`<span class="rv" style="--c:${CHAINS[c].col}" title="${CHAINS[c].n}: ${o[c]} şube">${CHAINS[c].sn} ${o[c]}</span>`).join(""); }
 // v2.55.2: oyuncunun en yüksek paya sahip olduğu il ve zincirler arasındaki sırası (günde bir hesaplanır)
@@ -3778,6 +3802,13 @@ function bestProv(){ if(BPC.day===G.day&&BPC.g===G&&BPC.n===G.stores.length) ret
   BPC={day:G.day,g:G,n:G.stores.length,v}; return v; }
 function provShares(p){ let pr={me:0,loc:0}, pp=0; CH_IDS.forEach(c=>pr[c]=0);
   PROV[p].districts.forEach((D,i)=>{const r=districtShares(p,i); for(const x in pr) pr[x]+=r[x]*D.pop; pp+=D.pop;}); for(const x in pr) pr[x]/=pp||1; return pr; }
+// v2.58: İl › Pazar ve talep: zincir payları (çubuk grafik), ildeki market sayıları, en iyi 5 boş yer
+function provMarket(p,potMax){ const P=PROV[p], pr=provShares(p), ks=P.districts.map((D,i)=>dkey(p,i));
+  const cnt={me:G.stores.filter(s=>s.p===p).length, loc:ks.reduce((a,k)=>a+(G.rivals[k]||0),0)}; CH_IDS.forEach(c=>cnt[c]=ks.reduce((a,k)=>a+((G.rc[k]||{})[c]||0),0));
+  const items=[["me",G.color,esc(G.brand)],...CH_IDS.map(c=>[c,CHAINS[c].col,CHAINS[c].sn]),["loc","#5b7690","Yerel marketler"]].sort((a,b)=>pr[b[0]]-pr[a[0]]), mx=Math.max(...items.map(x=>pr[x[0]]),0.01);
+  const top=distOrder(p).map(i=>({p,i,D:P.districts[i]})).filter(x=>!storeAt(p,x.i)&&mktRoom(p,x.i)>=1).sort((a,b)=>placePot(b)-placePot(a)).slice(0,5), tm=top.length?placePot(top[0]):1;
+  return `<h3>İlde pazar payı</h3><div class="card">${items.map(([k,col,n])=>`<div class="pmr${k==="me"?" me":""}"><span class="pmn"><i style="background:${col}"></i>${n}</span><span class="pmb"><i style="width:${(pr[k]/mx*100).toFixed(1)}%;background:${col}"></i></span><b>${pctS(pr[k])}</b><small class="mut">${fmt(cnt[k])} market</small></div>`).join("")}</div>
+   ${top.length?`<h3>En iyi boş yerler <small class="mut" style="font-weight:400;text-transform:none;letter-spacing:0">rakip başına düşen nüfus</small></h3><div class="card">${top.map(x=>`<div class="pmr"><span class="pmn">${x.D.belde?"🏘️ ":""}${esc(x.D.name)}</span><span class="pmb"><i style="width:${(placePot(x)/tm*100).toFixed(1)}%;background:var(--ok)"></i></span><b>${popS(Math.round(placePot(x)))}</b><small class="mut">kişi / market</small></div>`).join("")}</div>`:""}`; }
 function provShareBar(p){
   const pr=provShares(p), items=[["me",G.color,esc(G.brand)],...CH_IDS.map(c=>[c,CHAINS[c].col,CHAINS[c].sn]),["loc","#5b7690","Yerel"]];
   return `<h3>İlde pazar payı</h3><div class="card">${shareBar(pr)}
@@ -3788,28 +3819,38 @@ function sideProv(){
   if(PVF.p!==p){ PVF.p=p; PVF.q=""; PVF.n=8; }
   const nB=P.districts.filter(D=>D.belde).length;
   let L=distOrder(p).map((i,o)=>({p,i,D:P.districts[i],o})).filter(x=>!storeAt(p,x.i));
-  const potMax=Math.max(1e-9,...L.map(placePot)), free=L.length;
+  const potMax=Math.max(1e-9,...L.map(placePot)), free=L.length, bestX=L.filter(x=>mktRoom(p,x.i)>=1).sort((a,b)=>placePot(b)-placePot(a))[0];
   if(PVF.t!=="all") L=L.filter(x=>PVF.t==="belde"?x.D.belde:!x.D.belde);
   const q=PVF.q.trim().toLocaleLowerCase("tr"); if(q) L=L.filter(x=>x.D.name.toLocaleLowerCase("tr").includes(q));
   L.sort({fir:(a,b)=>placePot(b)-placePot(a),pop:(a,b)=>b.D.pop-a.D.pop,kira:(a,b)=>m2Price(p,a.i)-m2Price(p,b.i),ad:(a,b)=>a.o-b.o}[PVF.sort]);
-  const rows=L.slice(0,PVF.n).map(x=>{ const k=dkey(p,x.i), W=warAt(k), f=placePot(x)/potMax;
-    return `<div class="dist2${x.D.belde?" belde":""}">
-      <div class="n"><b>${W?"⚔️ ":""}${x.D.belde?"🏘️ ":""}${x.D.name}</b>${x.D.belde?`<small class="mut"> · ${P.districts[x.D.parent].name} beldesi</small>`:""}
-        <div class="dm"><span title="Nüfus">👥 ${popS(x.D.pop)}</span><span title="İşyeri kirası (aylık, m² başına)">🏠 ${fmt(m2Price(p,x.i)*G.infl)} ₺/m²</span><span title="Market sayısı / nüfusun kaldırabileceği en fazla market" class="${mktRoom(p,x.i)<1?"neg":""}">🏪 ${mktCount(p,x.i)}/${mktCap(p,x.i)}</span></div>
-        <div class="dm">${rivChips(k)}</div></div>
-      <div class="fz" title="Fırsat: rakip başına düşen nüfus (bu ildeki en iyi yere göre)"><span><i style="width:${Math.max(5,f*100).toFixed(0)}%;background:${heatCol(Math.sqrt(f))}"></i></span><small>Fırsat</small></div>
-      ${mktRoom(p,x.i)<1?`<span class="pill" title="Bu yerde yeni bir marketin kâr edebileceği nüfus kalmadı">Dolu</span>`:`<button class="sm ${B.ok?"pri":""}" data-a="open" data-p="${p}" data-d="${x.i}" ${B.ok?"":"disabled"} title="${B.ok?"Kirala ya da inşa et":EX.ok?"Yeni şube hedefleri henüz tamamlanmadı":EX.why}">${B.ok?"Seç":"🔒"}</button>`}</div>`; }).join("");
+  const rows=L.slice(0,PVF.n).map(x=>{ const k=dkey(p,x.i), W=warAt(k), f=placePot(x)/potMax, full=mktRoom(p,x.i)<1, mc=mktCount(p,x.i), cap=mktCap(p,x.i);
+    const ol=full?0:f>=0.6?3:f>=0.3?2:1, on=["Dolu","Düşük fırsat","Orta fırsat","Yüksek fırsat"][ol];
+    return `<div class="dist3${x.D.belde?" belde":""}">
+      <div class="d3c">
+        <div class="d3h"><b>${W?"⚔️ ":""}${x.D.belde?"🏘️ ":""}${esc(x.D.name)}</b>${x.D.belde?`<small class="mut">${esc(distName(p,x.D.parent))} beldesi</small>`:""}<span class="opp o${ol}" title="Fırsat: rakip market başına düşen nüfus (bu ildeki en iyi yere göre)">${on}</span></div>
+        <div class="d3m">
+          <div><small>Nüfus</small><b>${popS(x.D.pop)}</b></div>
+          <div title="250 m² dükkânın aylık kirası (${fmt(m2Price(p,x.i)*G.infl)} ₺/m²)"><small>Kira · 250 m²</small><b>${moneyK(m2Price(p,x.i)*G.infl*250)}<small>/ay</small></b></div>
+          <div title="Şu anki market sayısı / nüfusun kaldırabileceği en fazla market"><small>Market</small><b class="${full?"neg":""}">${mc} / ${cap}</b><span class="d3f"><i style="width:${Math.min(100,mc/cap*100).toFixed(0)}%;background:${full?"var(--bad)":mc/cap>0.75?"var(--warn)":"var(--ok)"}"></i></span></div>
+        </div>
+        ${rivLine(k)}
+      </div>
+      ${full?"":`<button class="sm ${B.ok?"pri":""}" data-a="open" data-p="${p}" data-d="${x.i}" ${B.ok?"":"disabled"} title="${B.ok?"Kirala ya da inşa et":EX.ok?"Yeni şube hedefleri henüz tamamlanmadı":EX.why}">${B.ok?"Kirala ›":"🔒"}</button>`}</div>`; }).join("");
   const more=L.length-PVF.n;
-  const tile=(ic,l,v,t)=>`<div class="pst" title="${t}"><i>${ic}</i><div><small>${l}</small><b>${v}</b></div></div>`;
+  const x2n=x=>x.D.name;
   const seg=(a,cur,opts)=>`<div class="seg">${opts.map(([v,n])=>`<button class="${cur===v?"on":""}" data-a="${a}" data-v="${v}">${n}</button>`).join("")}</div>`;
   return `<div class="phd"><span class="plate" style="background:${REG_COL[P.reg]}">${P.plate}</span>
      <div class="t"><h2>${P.name}</h2><div class="chips"><span class="pill">${REGIONS[P.reg]} Bölgesi</span>${hasDepot(P.reg)?`<span class="pill dpt">🏭 Bölge deposu var</span>`:""}${mine.length?`<span class="pill own">${mine.length} şubeniz</span>`:""}</div></div></div>
-   <div class="pstats">
-     ${tile("👥","Nüfus",popS(P.pop),"İlin toplam nüfusu")}
-     ${tile("💳","Gelir (sepet)",xS(P.inc),"Ortalama alışveriş sepeti; 1'den büyükse ciro yüksek")}
-     ${tile("🏠","Kira endeksi",xS(P.rentF),"İşyeri kiraları; 1'den büyükse pahalı")}
-     ${tile("💰","Açılış bütçesi","≈ "+moneyK(budgetOf(p,0,1)),"Merkez ilçede 250 m² şube: peşinat, demirbaş ve ilk sipariş")}
-   </div>
+   ${(()=>{ const pr=provShares(p), ld=CH_IDS.slice().sort((a,b)=>pr[b]-pr[a])[0], rel=v=>`${v>=1?"+":"−"}%${Math.round(Math.abs(v-1)*100)}`;
+     const blk=(ic,l,v,sub,cl,t)=>`<div title="${t}"><small>${ic} ${l}</small><b class="${cl||""}">${v}</b><small>${sub}</small></div>`;
+     return `<div class="card ilsum"><div class="ilk">
+       ${blk("👥","Nüfus",popS(P.pop),`${P.districts.length} yerleşim`,"","İlin toplam nüfusu")}
+       ${blk("🛒","Sepet",rel(P.inc),"Türkiye ortalamasına göre",P.inc>=1?"pos":"neg","Ortalama alışveriş sepeti: yüksekse ciro yüksek")}
+       ${blk("🏠","Kira",rel(P.rentF),P.rentF>1.15?"pahalı":P.rentF<0.9?"ucuz":"ortalama",P.rentF>1.15?"neg":P.rentF<0.9?"pos":"","İşyeri kiraları, Türkiye ortalamasına göre")}
+       ${blk("💰","Açılış","≈ "+moneyK(budgetOf(p,0,1)),"250 m² ilk şube","","Merkez ilçede 250 m² şube: peşinat, demirbaş ve ilk sipariş")}
+     </div>
+     <div style="margin-top:10px">${shareBar(pr)}</div>
+     <div class="ilx">Pazar lideri <b style="color:${CHAINS[ld].col}">${CHAINS[ld].sn} ${pctS(pr[ld])}</b> · Siz <b>${pctS(pr.me)}</b> · Yerel ${pctS(pr.loc)}${bestX?` · En iyi boş yer <a data-a="subt" data-k="il" data-v="yer" style="cursor:pointer"><b>${esc(x2n(bestX))}</b></a>`:""}</div></div>`; })()}
    ${EX.ok?"":expandCard(p,EX)}
    ${branchCard(true)}
 `+subNav("il",[
@@ -3820,12 +3861,12 @@ function sideProv(){
    <div class="card dlist">${rows||`<p class="mut" style="font-size:12.5px;margin:8px">${q?"Aramaya uyan yer yok.":"Bu ilde boş yer kalmadı."}</p>`}</div>
    ${more>0?`<button class="sm wide" data-a="pvmore">${Math.min(more,10)} yer daha göster <small class="mut">(${more} kaldı)</small></button>`:""}
    ${nB?`<p class="mut ptip">🏘️ Beldede kira %${Math.round((1-BELDE_RENT)*100)} daha düşüktür ve çevre köylerden de müşteri gelir; çok küçük beldelerde şube zor kâr eder.</p>`:""}
-   <p class="mut ptip">💡 Fırsat çubuğu, rakip market başına düşen nüfusu gösterir. Büyükşehirlerde ciro yüksektir ama kira ve rekabet de yüksektir; aynı bölgedeki şubeler bir bölge deposunu paylaşır.</p>`,free],
+   <p class="mut ptip">💡 <b>Fırsat</b>: rakip market başına düşen nüfus. Büyükşehirde ciro yüksek ama kira ve rekabet de yüksek.</p>`,free],
     ...(mine.length?[["sube","🏪 Şubelerim",()=>mine.length?`<h3>Bu ildeki şubeleriniz</h3><div class="card dlist">${mine.map(s=>{ const [st,why]=storeState(s), pf=s.t.profit||0;
       return `<div class="dist2 own"><span class="dot ${st}"></span><div class="n"><b>${placeName(s.p,s.d)}</b> <span class="pill">Sv${s.lvl}</span>
         <div class="dm"><span>${why}</span>${s.st==="setup"?"":`<span class="${pf>=0?"pos":"neg"}">dün ${moneyK(pf)}</span><span style="color:${satColor(s.sat)}">😊 ${pct(s.sat)}</span>`}</div></div>
         ${s.st==="setup"?"":`<button class="sm" data-a="view" data-v="${s.id}" title="Mağazanın içine bak">${ICO("eye",16)}</button>`}<button class="sm pri" data-a="store" data-v="${s.id}">Yönet</button></div>`; }).join("")}</div>`:"",mine.length]]:[]),
-    ["pazar","📊 Pazar ve talep",()=>`${provShareBar(p)}${(()=>{ const dn=demandNote(p,dateOf(G.day).getMonth()); return dn.length?`<div class="card" style="font-size:12.5px;margin:8px 0"><b>🌤️ Bu ayki talep</b><div style="margin-top:3px;line-height:1.6">${dn.join(" · ")}</div></div>`:""; })()}`]]);
+    ["pazar","📊 Pazar ve talep",()=>`${provMarket(p,potMax)}${(()=>{ const dn=demandNote(p,dateOf(G.day).getMonth()); return dn.length?`<h3>Bu ayki talep</h3><div class="card dmd">${dn.map(t=>`<div>${t}</div>`).join("")}</div>`:""; })()}`]]);
 }
 
 function expandCard(p,EX){   // v2.22: bu ile neden açılamıyor, ne yapmalı
