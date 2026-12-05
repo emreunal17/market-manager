@@ -2405,7 +2405,7 @@ const dkey = (p,d)=>p+"-"+d;
 
 /* ========== DURUM ========== */
 let G = null;
-const APP_VER = "2.56.0";
+const APP_VER = "2.56.1";
 /* ========== SES VE MÜZİK (v2.1) ==========
    Tüm sesler Web Audio ile tarayıcıda üretilir (ses dosyası yok). Oyunun rastgele sayı üretecine (rnd) DOKUNMAZ:
    ses Math.random kullanır, böylece simülasyon sonuçları sesten etkilenmez. Ayarlar cihaza özeldir (ucharf_audio). */
@@ -3391,7 +3391,7 @@ function buildMap(){
     if(!c){tip.style.display="none";return;}
     const P=PROV[c.dataset.p];const n=provStores(P.plate).length;
     const pr=G&&mapMode==="rival"&&mapShares?mapShares[P.plate]:null, ht=G&&mapMode==="heat"?heatTip(P.plate):"";
-    tip.innerHTML=`<b>${P.plate} · ${P.name}</b><br>${fmt(P.pop)} kişi · ${REGIONS[P.reg]}<br>${n?`<span style="color:var(--ok)">${n} şubeniz var</span>`:G&&G.stores.length&&!canOpenIn(P.plate).ok?`🔒 ${canOpenIn(P.plate).nb?"Bölge deposu gerekli":"Komşu ilde şubeniz yok"}`:G&&G.stores.length?`<span style="color:var(--gem)">✅ Şube açılabilir</span>`:"Şubeniz yok"}${pr?`<br>Pay: siz ${pct(pr.me)} · ${CH_IDS.map(c=>`${c} ${pct(pr[c])}`).join(" · ")} · yerel ${pct(pr.loc)}`:""}${ht}`;
+    tip.innerHTML=`<b>${P.plate} · ${P.name}</b><br>${fmt(P.pop)} kişi · ${REGIONS[P.reg]}<br>${n?`<span style="color:var(--ok)">${n} şubeniz var</span>`:G&&G.stores.length&&!canOpenIn(P.plate).ok?`🔒 ${canOpenIn(P.plate).nb?"Bölge deposu gerekli":"Komşu ilde şubeniz yok"}`:G&&G.stores.length?`<span style="color:var(--gem)">✅ Şube açılabilir</span>`:"Şubeniz yok"}${pr?`<br>Pay: siz ${pctS(pr.me)} · ${CH_IDS.map(c=>`<span style="color:${CHAINS[c].col}">${CHAINS[c].sn}</span> ${pctS(pr[c])}`).join(" · ")} · yerel ${pctS(pr.loc)}   <!-- v2.56.1: zincir kodları yerine adları -->`:""}${ht}`;
     const r=$("#mapwrap").getBoundingClientRect();tip.style.display="block";
     let lx=e.clientX-r.left+14, ty=e.clientY-r.top+10; const tw=tip.offsetWidth, th=tip.offsetHeight;
     if(lx+tw>r.width-6) lx=Math.max(4,e.clientX-r.left-tw-14); if(ty+th>r.height-6) ty=Math.max(4,e.clientY-r.top-th-10);
