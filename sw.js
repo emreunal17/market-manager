@@ -1,9 +1,10 @@
 /* Market Manager – service worker (v2.2)
    Oyun kabuğunu önbelleğe alır, böylece oyun internetsiz de açılır.
    /api, /pay ve /payment isteklerine ASLA dokunmaz (hesap, elmas, ödeme hep canlı). */
-const CACHE = "ucharf-v2.61.0";
+const CACHE = "ucharf-v2.62.0";
 const SHELL = ["/", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png",
-               "/icons/maskable-512.png", "/icons/apple-touch-icon.png", "/icons/logo.webp"];
+               "/icons/maskable-512.png", "/icons/apple-touch-icon.png", "/icons/logo.webp",
+               "/fonts/inter-latin.woff2", "/fonts/inter-latin-ext.woff2", "/fonts/nunito-latin.woff2", "/fonts/nunito-latin-ext.woff2"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
