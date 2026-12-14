@@ -59,6 +59,12 @@ STATIC = {"/": ("index.html", "text/html; charset=utf-8"),
           "/gizlilik": ("yasal/gizlilik.html", "text/html; charset=utf-8"),
           "/kosullar": ("yasal/kosullar.html", "text/html; charset=utf-8"),
           "/hesap-sil": ("yasal/hesap-sil.html", "text/html; charset=utf-8")}
+# v2.63: hazır market logoları (logos/m01–m20.webp)
+# v2.63: resimli oyun simgeleri (icons/ui/*.webp)
+STATIC.update({f"/icons/ui/{n}.webp": (f"icons/ui/{n}.webp", "image/webp") for n in
+               ("magaza", "kasa", "araba", "sandik", "depo", "kamyon", "calisan", "musteri",
+                "cuzdan", "grafik", "indirim", "megafon", "raf", "buyut", "ayar", "gorev")})
+STATIC.update({f"/logos/m{i:02d}.webp": (f"logos/m{i:02d}.webp", "image/webp") for i in range(1, 21)})
 # Oyunun eski adresi (Market Menajer) → yeni adres. /api/health hariç her istek kalıcı olarak yönlendirilir.
 OLD_HOSTS = {"market-menajer.onrender.com"}
 NEW_ORIGIN = os.environ.get("UCHARF_NEW_ORIGIN", "https://market-manager-62ql.onrender.com").rstrip("/")
@@ -68,7 +74,7 @@ PW_MIN, PW_MAX = 6, 128
 TOKEN_TTL = 60 * 60 * 24 * 30              # 30 gün
 PBKDF2_ITER = 200_000
 SAVE_VERSIONS = {1, 2, 3}                  # istemcinin kabul edilen kayıt sürümleri
-VERSION = "2.62.0"
+VERSION = "2.63.0"
 EMAIL_RE = re.compile(r"^[^@\s]{1,64}@[^@\s]+\.[^@\s]{2,}$")
 AVATARS = 24                               # istemcideki AVATARS listesinin uzunluğu
 CLIENTLOG_MAX = 1_000_000                  # istemci hata kaydı dosyası üst sınırı (bayt), aşınca .1'e döner

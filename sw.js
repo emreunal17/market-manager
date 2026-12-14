@@ -1,10 +1,11 @@
 /* Market Manager – service worker (v2.2)
    Oyun kabuğunu önbelleğe alır, böylece oyun internetsiz de açılır.
    /api, /pay ve /payment isteklerine ASLA dokunmaz (hesap, elmas, ödeme hep canlı). */
-const CACHE = "ucharf-v2.62.0";
+const CACHE = "ucharf-v2.63.0";
 const SHELL = ["/", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png",
                "/icons/maskable-512.png", "/icons/apple-touch-icon.png", "/icons/logo.webp",
-               "/fonts/inter-latin.woff2", "/fonts/inter-latin-ext.woff2", "/fonts/nunito-latin.woff2", "/fonts/nunito-latin-ext.woff2"];
+               "/fonts/inter-latin.woff2", "/fonts/inter-latin-ext.woff2", "/fonts/nunito-latin.woff2", "/fonts/nunito-latin-ext.woff2",
+               "/icons/ui/magaza.webp", "/icons/ui/kasa.webp", "/icons/ui/araba.webp", "/icons/ui/sandik.webp", "/icons/ui/depo.webp", "/icons/ui/kamyon.webp", "/icons/ui/calisan.webp", "/icons/ui/musteri.webp", "/icons/ui/cuzdan.webp", "/icons/ui/grafik.webp", "/icons/ui/indirim.webp", "/icons/ui/megafon.webp", "/icons/ui/raf.webp", "/icons/ui/buyut.webp", "/icons/ui/ayar.webp", "/icons/ui/gorev.webp"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -24,6 +25,12 @@ self.addEventListener("fetch", e => {
       if (r.ok && url.pathname === "/") { const copy = r.clone(); caches.open(CACHE).then(c => c.put("/", copy)); }
       return r;
     }).catch(() => caches.match("/")));
+    return;
+  }
+  if (/^\/logos\/m\d\d\.webp$/.test(url.pathname)) {   // v2.63: hazır logolar ilk görülünce önbelleğe
+    e.respondWith(caches.match(url.pathname).then(hit => hit || fetch(req).then(r => {
+      if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(url.pathname, copy)); }
+      return r; })));
     return;
   }
   if (SHELL.includes(url.pathname)) {
