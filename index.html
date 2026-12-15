@@ -1537,6 +1537,50 @@ html.mob img.cattl{width:72px;height:36px}
 .f3b.sell{background:#13263f;border-color:#ffffff40;font-size:11px}
 .f3b:disabled{opacity:.5;cursor:default}
 html.mob .fxg.fxg2{grid-template-columns:repeat(auto-fill,minmax(205px,1fr))!important}
+/* v2.66: karar kartları */
+.dcc{border:1.5px solid #8f7cf0;border-radius:15px;background:linear-gradient(180deg,#1f2d57,#151f3d);padding:11px 12px;margin:8px 0;box-shadow:0 0 16px -6px #9b87ff88}
+.dch{display:flex;align-items:center;gap:9px}
+.dci{width:44px;height:44px;flex:none;border-radius:12px;display:grid;place-items:center;background:#2a2f63;box-shadow:inset 0 0 0 1.5px #8f7cf066;font-size:24px}
+.dci img{width:34px;height:34px}
+.dct{flex:1;min-width:0;display:flex;flex-direction:column}
+.dct small{font-size:10.5px;color:#b9b2ef;font-weight:700}
+.dct b{font-family:var(--fD);font-weight:900;font-size:14px;color:#fff;line-height:1.25}
+.dcl{flex:none;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:99px;background:#8f7cf033;color:#d9d2ff}
+.dcx{flex:none;width:26px;height:26px;border-radius:8px;border:1px solid #ffffff33;background:#ffffff10;color:#fff;font-size:16px;line-height:1;padding:0;cursor:pointer}
+.dcc p{margin:8px 0;font-size:12px;line-height:1.45;color:#dfe6f3}
+.dco{display:flex;flex-direction:column;gap:6px}
+.dco button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;padding:7px 10px;border-radius:10px;border:1.5px solid #6fd389;background:linear-gradient(180deg,#1e5a3a,#164530);color:#fff;cursor:pointer}
+.dco button.pas{border-color:#ffffff33;background:#ffffff0d}
+.dco button:hover{filter:brightness(1.12)}
+.dco button b{font-family:var(--fD);font-weight:900;font-size:12.5px}
+.dco button small{font-size:10.5px;color:#cfe0f0;line-height:1.3}
+.dcf{display:block;margin-top:7px;font-size:10px;color:#a9b4d6}
+#decfl{position:fixed;z-index:40;left:228px;bottom:44px;width:360px;max-width:calc(100vw - 24px)}
+#decfl .dcc{margin:0;box-shadow:0 10px 30px #000c,0 0 20px -6px #9b87ffaa;animation:dcin .35s ease-out}
+@keyframes dcin{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+#decfl.min{width:auto}
+.dcpill{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-radius:99px;border:1.5px solid #8f7cf0;background:linear-gradient(180deg,#2a2f63,#1b2148);color:#fff;font-family:var(--fD);font-weight:900;font-size:12.5px;cursor:pointer;box-shadow:0 6px 18px #000a,0 0 14px -4px #9b87ffaa}
+.dcpill b{font-size:10.5px;padding:2px 7px;border-radius:99px;background:#8f7cf044;color:#e3ddff}
+html.mob #decfl{bottom:calc(30px + env(safe-area-inset-bottom));width:330px;left:auto;right:58px}
+html.mob #decfl.min{right:58px;left:auto;transform:none}
+html.mob #decfl .dcc p{font-size:11px;margin:5px 0}html.mob #decfl .dco{flex-direction:row}html.mob #decfl .dco button{flex:1}
+/* v2.66: zincir patronları */
+img.bfc{width:16px;height:16px;border-radius:50%;vertical-align:-3px;margin-right:4px;object-fit:cover;background:#1a2440}
+img.bfc.lg{width:30px;height:30px;vertical-align:middle;margin-right:7px;box-shadow:0 0 0 2px var(--c,#fff)}
+.dci.bf{overflow:hidden;background:#fff1}.dci.bf img{width:44px;height:44px;object-fit:cover}
+.bossg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-bottom:6px}
+.bossc{border:1.5px solid color-mix(in srgb,var(--c) 70%,#fff0);border-radius:14px;background:linear-gradient(180deg,#142a48,#0f2038);padding:8px 8px 9px;display:flex;flex-direction:column;align-items:center}
+.bossc img{width:100%;max-width:230px;aspect-ratio:1.12;object-fit:contain;filter:drop-shadow(0 4px 8px #0008)}
+.bossc p{margin:6px 2px 6px;font-size:11.5px;font-style:italic;color:#e5ecf7;text-align:center;line-height:1.35;min-height:31px}
+.bossm{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}.bossm span{font-size:10.5px;padding:2px 7px;border-radius:99px;background:#ffffff12;color:#cfdbea}
+#bossmsg{position:fixed;z-index:45;left:50%;top:118px;transform:translate(-50%,-14px);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;display:flex;align-items:center;gap:10px;max-width:min(440px,calc(100vw - 24px));padding:8px 14px 8px 8px;border-radius:16px;border:2px solid var(--c);background:linear-gradient(180deg,#1b2b4d,#111c34);box-shadow:0 10px 28px #000b;cursor:pointer}
+#bossmsg.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#bossmsg img{width:58px;height:58px;border-radius:50%;flex:none;object-fit:cover;box-shadow:0 0 0 2.5px var(--c)}
+#bossmsg small{font-size:10.5px;color:#b8c6da}#bossmsg small b{color:#fff;font-family:var(--fD);font-size:12px}
+#bossmsg p{margin:2px 0 0;font-size:12.5px;font-weight:700;color:#fff;line-height:1.35}
+html.mob #bossmsg{top:calc(54px + env(safe-area-inset-top))}
+html.mob #bossmsg img{width:44px;height:44px}
+html.mob .bossg{grid-template-columns:1fr 1fr;gap:7px}html.mob .bossc{padding:6px}html.mob .bossc img{max-width:128px}html.mob .bossc p{font-size:10.5px;min-height:0;margin:4px 0}
 img.uii.hdi{vertical-align:-0.3em;margin-right:4px}
 </style>
 </head>
@@ -1674,8 +1718,43 @@ const CHAINS = {
   TAM:{n:"Ucuzcan Market",sn:"Ucuzcan",col:"#f59f00",st:"Ucuzcu",d:"Düşük fiyat, büyükşehir odaklı. Fiyat savaşına en istekli zincir.",pow:1.15,open:3,aggr:1.0,war:0.30,pref:P=>Math.pow(P.pop/1e6,0.6)},
   KAR:{n:"Mahallem Market",sn:"Mahallem",col:"#339af0",st:"Yaygın",d:"Her ilçeye küçük şube; Anadolu'da güçlü. En hızlı büyüyen zincir.",pow:1.0,open:5,aggr:0.8,war:0.12,pref:P=>1.3/P.inc},
   DEM:{n:"Gurmeland",sn:"Gurmeland",col:"#cc5de8",st:"Kaliteli",d:"Büyük, bakımlı mağazalar; yüksek gelirli iller. Nadiren fiyat kırar.",pow:1.3,open:2,aggr:0.6,war:0.05,pref:P=>Math.pow(P.inc,3)},
+  BRK:{n:"Bereket Market",sn:"Bereket",col:"#51cf66",st:"Taze",d:"Taze sebze-meyve ve yerel ürün; küçük şehirlerde ve tarım bölgelerinde güçlü.",pow:1.05,open:3,aggr:0.7,war:0.10,pref:P=>Math.pow(1e6/Math.max(P.pop,2e5),0.5)/P.inc},   // v2.66: 4. zincir
 };
 const CH_IDS = Object.keys(CHAINS);
+/* v2.66: zincir patronları — kendi sözleriyle konuşan rakipler */
+const BOSS = {
+  TAM:{n:"Vedat Ucuzcan", r:"Ucuzcan Market patronu",
+    war:["Fiyat mı? Benden ucuzu yok evlat! Bakalım kaç gün dayanacaksın.","Bu mahallenin fiyat kralı benim. Etiketlerini indir, yoksa ben indiririm!"],
+    won:["Bu sefer kazandın... ama Ucuzcan asla unutmaz!"], lost:["Gördün mü? Ucuzluğun kralı hâlâ tahtında!"],
+    open:["Senin şubenin karşısı tam bana göre bir yer. Komşu olduk!","Bir Ucuzcan daha! Müşterilerine selam söyle."],
+    sell:["Bir şubemi elden çıkarıyorum. Hem de ucuza, ne de olsa Ucuzcan'ım!"], poach:["Müdürüne güzel bir teklif yaptım. Bakalım sana ne kadar sadık?"],
+    close:["Bu şubeyi kapatıyorum ama savaş daha bitmedi!"],
+    ahead:["Türkiye'nin dört bir yanında Ucuzcan var. Sen kim oluyorsun?"], behind:["Beni geçtin mi? Daha yeni ısınıyorum!"]},
+  KAR:{n:"Huriye Abla", r:"Mahallem Market patronu",
+    war:["Evladım, mahalle benim mahallem. Biraz ucuzlatayım da gör bakalım.","Kusura bakma yavrum, mahalleliye indirim yapmam lazım."],
+    won:["Aferin sana, hakkını verdin. Ama yarın yine çay demlerim!"], lost:["Mahalleli beni bırakmaz yavrum, bunu bil."],
+    open:["Her sokağa bir Mahallem! Senin yanına da açtım, komşuluk iyidir.","Yeni şubemizin açılışına buyur, simit benden."],
+    sell:["Bir şubemi sana bırakayım, iyi bakarsın değil mi?"], poach:["Müdürün çok efendi bir çocuk, bizde daha mutlu olur bence."],
+    close:["Bu sokak bana küstü, şubeyi kapattım. Helal olsun sana."],
+    ahead:["Her mahallede bir şubem var yavrum, acele etme."], behind:["Maşallah büyümüşsün, nazar değmesin!"]},
+  DEM:{n:"Şef Levent Gurme", r:"Gurmeland patronu",
+    war:["Kalite pahalıdır ama bugün bir istisna yapacağım. Mon dieu!","Fiyat savaşı bana yakışmaz... ama sen beni zorladın."],
+    won:["Bu yenilgi damağımda acı bir tat bıraktı."], lost:["Kalite her zaman kazanır, mon ami."],
+    open:["Bu semtin damak zevkini ben yükselteceğim. Artık yan yanayız.","Peynir tezgâhımı görünce müşterilerin bana gelecek."],
+    sell:["Bir şubemi elden çıkarıyorum. Kalitesini korumanız şartıyla!"], poach:["Müdürün yetenekli. Benim mutfağımda parlayabilir."],
+    close:["Bu semt gurmeyi anlamadı. Şubeyi kapatıyorum."],
+    ahead:["Kalite sabır ister, sen de zamanla öğrenirsin."], behind:["Sayıca öndesin ama zevk bambaşka bir şey."]},
+  BRK:{n:"Hasan Bereket", r:"Bereket Market patronu",
+    war:["Tarladan rafa, ucuz ve taze! Bakalım sen bunu yapabilecek misin?","Domatesin kilosunu düşürdüm evlat. Hasat zamanı geldi!"],
+    won:["Bu yıl hasat senin oldu. Ama toprak sabırlıdır, ben de öyle."], lost:["Taze ürüne kimse hayır demez. Bereket hep kazanır!"],
+    open:["Senin yanına bir tezgâh kurdum. Buranın havası domatese iyi gelir.","Yeni şubemiz açıldı, ilk kasa elma bizden!"],
+    sell:["Bir şubemi devretmek istiyorum. Toprağı iyi, sen de iyi bakarsın."], poach:["Müdürün çalışkan biri. Bizim köy havası ona iyi gelir."],
+    close:["Bu toprakta ürün tutmadı. Şubeyi kapatıyorum, başka tarlaya!"],
+    ahead:["Anadolu'nun her kasabasında bir Bereket tezgâhı var."], behind:["Hızlı büyüyorsun ama kök salmak zaman ister evlat."]},
+  loc:{n:"Cemal Kurul", r:"Yerel Marketler Birliği başkanı",
+    ahead:["Bakkallar ve yerel marketler hâlâ bu ülkenin belkemiği."], behind:["Zincirler büyüdükçe esnafa yer kalmıyor. Bunu unutmayın."]},
+};
+const bossF = c=>`icons/ui/bossf_${c}.webp`;
 /* ========== ŞUBE MÜDÜRLERİ (v1.6) ==========
    Her şubeye bir müdür atanabilir. Müdürün tek bir uzmanlığı ve 1–5 seviyesi vardır; etkisi seviyeyle büyür.
    Deneyim: her gün +1, şube kâr ettiyse +1 daha; eğitim +45. Seviye eşikleri MGR_XP. Maaş seviyeyle artar. */
@@ -1866,6 +1945,10 @@ const decMod = (m,v,days)=>(G.tmods=G.tmods||[]).push(Object.assign(m,{v,until:G
 const decRep = v=>{ G.rep=clamp(G.rep+v,0.05,1); };
 const decMor = v=>{ G.morale=clamp((G.morale??0.6)+v,0.1,1); };
 const decSat = (c,v)=>{ const s=decSt(c); if(s) s.sat=clamp(s.sat+v,0.05,1); };
+const decLater = (c,k,days)=>(G.decQ=G.decQ||[]).push({d:G.day+days,id:c.id,k,c:Object.assign({},c)});   // v2.66: birkaç gün sonra gelen sonuç
+const decCatK = ()=>{ const L=["sut","temel","icecek","temizlik"].filter(k=>CAT[k]&&decOpen().some(s=>s.cats[k]&&s.cats[k].on)); return L.length?decPick(L):null; };
+const DEC_IMG = {sup:"anlasma",sik:"zil",fen:"megafon",bag:"okul",izn:"takvim",ari:"taze",kom:"magaza",koy:"sepet",rek:"rakip",ele:"enerji",stj:"egitim",cuz:"cuzdan",
+  zam:"calisan",skt:"stokuyari",der:"hediye",hrs:"kalkan",gaz:"belge",fes:"megafon",pos:"kasa",rmd:"rakip",pet:"memnun",gec:"takvim",ogr:"egitim"};
 function decTraf(s){ if(!G.tmods||!G.tmods.length) return 0; let v=0;
   for(const m of G.tmods) if(G.day<=m.until&&(m.s!=null?m.s===s.id:m.p!=null?m.p===s.p:true)) v+=m.v;
   return Math.max(-0.6,v); }
@@ -1932,26 +2015,104 @@ const DECS = [
    b:c=>`<b>${decSN(c)}</b> şubesinde bir kasiyer, içinde yüklü para olan cüzdanı sahibine geri verdi. Olay yerel haberlere çıktı.`,
    o:[["Kasiyeri ödüllendir",c=>`−${moneyK(c.c)} · itibar +1,5, moral +5`,c=>{ decSpend(c.c); decRep(0.015); decMor(0.05); return `👛 Dürüst kasiyer ödüllendirildi; haber ${esc(G.brand)} adını öne çıkardı.`; }],
       ["Teşekkür et",()=>"İtibar +0,8",()=>{ decRep(0.008); return `👛 Dürüst kasiyere teşekkür edildi.`; }]], def:1},
+  // ---- v2.66: yeni karar kartları (adı olan kişiler, birkaç gün sonra gelen sonuçlar) ----
+  {id:"zam", ic:"💸", from:c=>`${c.n} · ${decSN(c)} şubesi`, t:c=>`${decSN(c)}: kasiyer ${c.n} zam istiyor`,
+   ok:()=>decOpen().length>0, mk:()=>{ const s=decPick(decOpen()); return {s:s.id,n:decPick(FIRST),c:Math.max(8e3*G.infl,sRev(s)*0.6)}; },
+   b:c=>`<b>${c.n}</b> üç yıldır <b>${decSN(c)}</b> şubesinde çalışıyor ve müşteriler onu çok seviyor. Başka bir marketten teklif aldığını söyleyip zam istiyor.`,
+   o:[["Prim ver",c=>`−${moneyK(c.c)} · şube memnuniyeti +4, moral +3`,c=>{ decSpend(c.c); decSat(c,0.04); decMor(0.03); return `💸 ${c.n} prim aldı ve ${decSN(c)} şubesinde kalmaya karar verdi.`; }],
+      ["İleride söz ver",c=>`Şimdi ödeme yok · 20 gün sonra −${moneyK(c.c*1.2)}, moral +2`,c=>{ decLater(c,"soz",20); return `💸 ${c.n} için ileride zam sözü verildi.`; }],
+      ["Reddet",()=>"%45 ihtimalle istifa eder: memnuniyet −6, moral −3",c=>{ if(rand()<0.45){ decSat(c,-0.06); decMor(-0.03); return `💸 ${c.n} rakip markete geçti; ${decSN(c)} müşterileri onu soruyor.`; } return `💸 ${c.n} kaldı ama pek mutlu değil.`; }]],
+   later:{soz:c=>{ decSpend(c.c*1.2); decMor(0.02); return `💸 ${c.n} sözü hatırlattı: zammı yapıldı (−${moneyK(c.c*1.2)}). Ekip sözünü tuttuğunu gördü.`; }}, def:2},
+  {id:"skt", ic:"🏷️", from:c=>`${CAT[c.k].n} tedarikçisi`, t:c=>`Tarihi yaklaşan ${CAT[c.k].n} ürünleri yarı fiyatına`,
+   ok:()=>!!decCatK(), mk:()=>({k:decCatK(),c:decR7()*0.3}),
+   b:c=>`Tedarikçinin deposunda son kullanma tarihine 10 gün kalmış <b>${CAT[c.k].n}</b> ürünleri var. Hepsini yarı fiyatına vermek istiyor.`,
+   o:[["Al, indirimle sat",c=>`−${moneyK(c.c)} · 5 gün sonra yaklaşık +${moneyK(c.c*1.7)} · %25 ihtimalle şikâyet`,c=>{ decSpend(c.c); decLater(c,"sat",5); return `🏷️ Tarihi yaklaşan ${CAT[c.k].n} ürünleri alındı, “son fırsat” rafına dizildi.`; }],
+      ["Reddet",()=>"Değişiklik yok",()=>""]],
+   later:{sat:c=>{ decGain(c.c*1.7); if(rand()<0.25){ decRep(-0.01); return `🏷️ İndirimli ${CAT[c.k].n} ürünleri satıldı (+${moneyK(c.c*1.7)}) ama tarihi geçen bir paket şikâyete yol açtı: itibar −1.`; } return `🏷️ İndirimli ${CAT[c.k].n} ürünleri kapış kapış satıldı: +${moneyK(c.c*1.7)}.`; }}, def:1},
+  {id:"der", ic:"🤲", from:c=>`${decSN(c)} mahalle derneği`, t:c=>`${decSN(c)}: mahalle derneği yardım kolisi istiyor`,
+   ok:()=>decOpen().length>0, mk:()=>{ const s=decPick(decOpen()); return {s:s.id,c:sRev(s)*0.4}; },
+   b:c=>`<b>${decSN(c)}</b> mahalle derneği, ihtiyaç sahibi ailelere dağıtılacak gıda kolileri için destek istiyor.`,
+   o:[["Koli bağışla",c=>`−${moneyK(c.c)} · memnuniyet +3 · 7 gün sonra mahalleden ilgi`,c=>{ decSpend(c.c); decSat(c,0.03); decLater(c,"vef",7); return `🤲 ${decSN(c)}: dernekle birlikte gıda kolileri dağıtıldı.`; }],
+      ["Kibarca reddet",()=>"Değişiklik yok",()=>""]],
+   later:{vef:c=>{ decMod({s:c.s},0.06,20); return `🤲 ${decSN(c)}: dernek üyeleri alışverişlerini şubene kaydırdı. 20 gün müşteri +%6.`; }}, def:1},
+  {id:"hrs", ic:"🚨", from:c=>decSN(c)+" şubesi", t:c=>`${decSN(c)}: raflardan ürün çalınıyor`,
+   ok:()=>decOpen().length>0, mk:()=>{ const s=decPick(decOpen()); return {s:s.id,c:sRev(s)*0.5}; },
+   b:c=>`<b>${decSN(c)}</b> şubesinde sayımda eksik çıktı. Kamera kayıtlarında aynı kişinin birkaç kez çanta doldurduğu görülüyor.`,
+   o:[["Güvenlik görevlisi tut",c=>`−${moneyK(c.c)} · sorun çözülür`,c=>{ decSpend(c.c); decSat(c,0.01); return `🚨 ${decSN(c)}: kapıya güvenlik görevlisi kondu, kayıplar durdu.`; }],
+      ["Önlem alma",c=>`%55 ihtimalle 10 gün içinde −${moneyK(c.c*0.9)}`,c=>{ decLater(c,"tek",10); return `🚨 ${decSN(c)}: şimdilik ek önlem alınmadı.`; }]],
+   later:{tek:c=>{ if(rand()<0.55){ decSpend(c.c*0.9); return `🚨 ${decSN(c)}: hırsızlık tekrarlandı, −${moneyK(c.c*0.9)} ürün kaybı.`; } return `🚨 ${decSN(c)}: olay tekrarlanmadı, şanslıydın.`; }}, def:1},
+  {id:"gaz", ic:"🗞️", from:()=>"Yerel gazete", t:()=>"Yerel gazete röportaj istiyor",
+   ok:()=>G.stores.length>0, mk:()=>({}),
+   b:()=>`Bir gazeteci, <b>${esc(G.brand)}</b> zincirinin hikâyesini ve büyüme planlarını yazmak istiyor.`,
+   o:[["Röportaj ver",()=>"İtibar +1 · %25 ihtimalle yanlış alıntı (itibar −0,6)",c=>{ decRep(0.01); decLater(c,"hab",4); return `🗞️ Gazeteciyle röportaj yapıldı; haber birkaç gün içinde çıkacak.`; }],
+      ["Zamanım yok",()=>"Değişiklik yok",()=>""]],
+   later:{hab:c=>{ if(rand()<0.25){ decRep(-0.006); return `🗞️ Röportaj çıktı ama bir sözün yanlış alıntılandı: itibar biraz düştü.`; } decRep(0.004); return `🗞️ Röportaj çok okundu: ${esc(G.brand)} adı mahallelerde konuşuluyor.`; }}, def:1},
+  {id:"fes", ic:"🎪", from:c=>`${decSN(c)} belediyesi`, t:c=>`${decSN(c)}: mahalle festivali için stant teklifi`,
+   ok:()=>decOpen().length>0, mk:()=>{ const s=decPick(decOpen()); return {s:s.id,c:sRev(s)*0.6}; },
+   b:c=>`Hafta sonu <b>${decSN(c)}</b> meydanında festival var. Belediye zincirine ürün ve tadım standı açma imkânı veriyor.`,
+   o:[["Stant aç",c=>`−${moneyK(c.c)} · 4 gün sonra satış ve 10 gün müşteri +%10`,c=>{ decSpend(c.c); decLater(c,"fes",4); return `🎪 ${decSN(c)}: festival standı hazırlanıyor.`; }],
+      ["Katılma",()=>"Değişiklik yok",()=>""]],
+   later:{fes:c=>{ decGain(c.c*1.3); decMod({s:c.s},0.1,10); return `🎪 ${decSN(c)} festivali bitti: stant +${moneyK(c.c*1.3)} sattı, ziyaretçiler şubeye geliyor (10 gün müşteri +%10).`; }}, def:1},
+  {id:"pos", ic:"💳", from:c=>decSN(c)+" şubesi", t:c=>`${decSN(c)}: kartlı ödeme sistemi çöktü`,
+   ok:()=>decOpen().length>0, mk:()=>{ const s=decPick(decOpen()); return {s:s.id,c:sRev(s)*0.15}; },
+   b:c=>`<b>${decSN(c)}</b> şubesinde POS cihazları yanıt vermiyor; müşteriler yalnızca nakit ödeyebiliyor.`,
+   o:[["Acil teknisyen çağır",c=>`−${moneyK(c.c)} · aynı gün düzelir`,c=>{ decSpend(c.c); return `💳 ${decSN(c)}: teknisyen geldi, kartlı ödeme düzeldi.`; }],
+      ["Yalnız nakit al",()=>"2 gün müşteri −%25, memnuniyet −4",c=>{ decMod({s:c.s},-0.25,2); decSat(c,-0.04); return `💳 ${decSN(c)}: iki gün yalnız nakit çalışıldı, bazı müşteriler geri döndü.`; }]], def:1},
+  {id:"rmd", ic:"🕴️", from:c=>`${c.n} · ${CHAINS[c.ch].n}`, t:c=>`${CHAINS[c.ch].sn} müdürü ${c.n} sana geçmek istiyor`,
+   ok:()=>CH_IDS.length>0&&decOpen().length>0, mk:()=>{ const s=decPick(decOpen()); return {p:s.p,ch:decPick(CH_IDS),n:decPick(FIRST),c:decR7()*0.5}; },
+   b:c=>`<b>${CHAINS[c.ch].n}</b> zincirinin ${PROV[c.p].name} bölge müdürü <b>${c.n}</b> gizlice yazdı: deneyimli ekibiyle birlikte sana geçmek istiyor.`,
+   o:[["İşe al",c=>`−${moneyK(c.c)} · ${PROV[c.p].name} şubelerinde 30 gün müşteri +%6, moral +2`,c=>{ decSpend(c.c); decMod({p:c.p},0.06,30); decMor(0.02); return `🕴️ ${c.n}, ${CHAINS[c.ch].sn} zincirinden ayrılıp ${esc(G.brand)} ekibine katıldı.`; }],
+      ["Teşekkür et",()=>"Değişiklik yok",()=>""]], def:1},
+  {id:"ymb", ic:"🏪", boss:"loc", from:()=>"Cemal Kurul · Yerel Marketler Birliği", t:c=>`Yerel Marketler Birliği: ${decSN(c)} esnafı tedirgin`,
+   ok:()=>decOpen().length>0, mk:()=>{ const s=decPick(decOpen()); return {s:s.id,c:sRev(s)*0.8}; },
+   b:c=>`Birlik başkanı <b>Cemal Kurul</b> yazdı: “<b>${decSN(c)}</b>'deki bakkallar zincirinizden çekiniyor. Yerel üreticilerden ortak alım yaparsak hem esnaf hem siz kazanırsınız.”`,
+   o:[["Ortak alıma katıl",c=>`−${moneyK(c.c)} · ${decSN(c)}: memnuniyet +4, 20 gün müşteri +%5`,c=>{ decSpend(c.c); decSat(c,0.04); decMod({s:c.s},0.05,20); return `🏪 Yerel Marketler Birliği ile ortak alım anlaşması imzalandı; ${decSN(c)} esnafı seni destekliyor.`; }],
+      ["Reddet",()=>"%40 ihtimalle birlik aleyhine konuşur: itibar −0,8",c=>{ if(rand()<0.4){ decRep(-0.008); return `🏪 Cemal Kurul gazetelere “zincirler esnafı eziyor” dedi; itibarın biraz düştü.`; } return `🏪 Yerel Marketler Birliği teklifini geri çevirdin.`; }]], def:1},
+  {id:"pet", ic:"🐈", from:c=>decSN(c)+" şubesi", t:c=>`${decSN(c)}: kapının önündeki sokak kedileri`,
+   ok:()=>decOpen().length>0, mk:()=>{ const s=decPick(decOpen()); return {s:s.id,n:decPick(FIRST),c:2e3*G.infl}; },
+   b:c=>`Reyon görevlisi <b>${c.n}</b>, şubenin önünde barınan kediler için mama ve su kabı koymayı öneriyor.`,
+   o:[["Mama kabı koy",c=>`−${moneyK(c.c)} · memnuniyet +3, itibar +0,4`,c=>{ decSpend(c.c); decSat(c,0.03); decRep(0.004); return `🐈 ${decSN(c)}: kapının önüne mama kabı kondu; mahalle bu inceliği sevdi.`; }],
+      ["Gerek yok",()=>"Değişiklik yok",()=>""]], def:1},
+  {id:"gec", ic:"🌙", from:c=>decSN(c)+" müşterileri", t:c=>`${decSN(c)}: müşteriler gece de açık olmasını istiyor`,
+   ok:()=>decOpen().length>0, mk:()=>{ const s=decPick(decOpen()); return {s:s.id,c:sRev(s)*1.5}; },
+   b:c=>`<b>${decSN(c)}</b> şubesine gece vardiyasında çalışanlardan ve öğrencilerden “gece de açık olun” istekleri geliyor.`,
+   o:[["Bir ay dene",c=>`−${moneyK(c.c)} ek vardiya · 14 gün sonra sonuç: %60 ihtimalle +${moneyK(c.c*1.8)}`,c=>{ decSpend(c.c); decLater(c,"gec",14); return `🌙 ${decSN(c)}: gece vardiyası denemesi başladı.`; }],
+      ["Şimdilik hayır",()=>"Değişiklik yok",()=>""]],
+   later:{gec:c=>{ if(rand()<0.6){ decGain(c.c*1.8); decSat(c,0.02); return `🌙 ${decSN(c)} gece denemesi tuttu: +${moneyK(c.c*1.8)} ek satış.`; } return `🌙 ${decSN(c)} gece denemesi beklenen müşteriyi getirmedi; vardiya kaldırıldı.`; }}, def:1},
+  {id:"ogr", ic:"🎒", from:c=>c.n, t:c=>`Üniversite öğrencisi ${c.n} yarı zamanlı iş istiyor`,
+   ok:()=>decOpen().length>0, mk:()=>{ const s=decPick(decOpen()); return {s:s.id,n:decPick(FIRST),c:Math.max(5e3*G.infl,sRev(s)*0.2)}; },
+   b:c=>`<b>${c.n}</b>, <b>${decSN(c)}</b> şubesinin yakınında okuyor. Akşamları ve hafta sonları reyonlarda çalışmak istiyor.`,
+   o:[["İşe al",c=>`−${moneyK(c.c)} · memnuniyet +2, moral +2`,c=>{ decSpend(c.c); decSat(c,0.02); decMor(0.02); return `🎒 ${c.n}, ${decSN(c)} şubesinde yarı zamanlı başladı.`; }],
+      ["Kadro dolu",()=>"Değişiklik yok",()=>""]], def:1},
 ];
 function decTick(){
   if(G.tmods&&G.tmods.length) G.tmods=G.tmods.filter(m=>G.day<=m.until);
+  if(G.decQ&&G.decQ.length){ const due=G.decQ.filter(q=>G.day>=q.d); G.decQ=G.decQ.filter(q=>G.day<q.d);
+    for(const q of due){ const D=DECS.find(x=>x.id===q.id), f=D&&D.later&&D.later[q.k]; if(!f) continue; const r=f(q.c); if(r){ pushNews(r); toast(r); } } }
   if(G.dec&&G.day-G.dec.d>=DEC_DAYS){ const D=DECS.find(x=>x.id===G.dec.id); decide(D?D.def:0,true); }
-  if(G.dec||tutOn()||!decOpen().length) return;
+  if(G.dec||G.decOff||tutOn()||!decOpen().length) return;
   if(G.decNext==null){ G.decNext=G.day+5; return; }
   if(G.day<G.decNext) return;
   const last=G.decLast||[], L=DECS.filter(x=>!last.includes(x.id)&&x.ok()); if(!L.length){ G.decNext=G.day+5; return; }
   const D=decPick(L); G.dec=Object.assign(D.mk(),{id:D.id,d:G.day});
-  G.decLast=[D.id,...last].slice(0,4);
-  toast(`📨 Karar bekliyor: <b>${D.t(G.dec)}</b>`); SND.play("tick");
+  G.decLast=[D.id,...last].slice(0,8); G.decMin=false;
+  if(OFFLINE) G.decMin=true; else SND.play("tick");
 }
-function decide(o,auto){ const T=G.dec; if(!T) return; if(!auto) wkInc("dec"); const D=DECS.find(x=>x.id===T.id); G.dec=null; G.decNext=G.day+9+Math.floor(rand()*8);
+function decide(o,auto){ const T=G.dec; if(!T) return; DECX=false; if(!auto) wkInc("dec"); const D=DECS.find(x=>x.id===T.id); G.dec=null; G.decNext=G.day+5+Math.floor(rand()*5);   // v2.66: haftada ~1 kart
   if(!D||!D.o[o]) return;
-  const r=D.o[o][2](T); if(r) pushNews(auto?`${r} <small class="mut">(süre doldu, otomatik)</small>`:r); }
-function decCard(){ const T=G.dec; if(!T) return ""; const D=DECS.find(x=>x.id===T.id); if(!D) return ""; const left=DEC_DAYS-(G.day-T.d);
-  return `<div class="card" style="border-color:#b197fc;margin:8px 0"><b>${D.ic} Karar ver</b> <span class="pill">${left} gün</span>
-   <div style="font-size:11px;margin:6px 0">${D.b(T)}</div>
-   <div class="dopt">${D.o.map(([n,hint],i)=>`<button data-a="dec" data-v="${i}"><b>${n}</b><small>${hint(T)}</small></button>`).join("")}</div>
-   <small class="mut">Seçmezsen ${left} gün sonra “${D.o[D.def][0]}” uygulanır.</small></div>`; }
+  const r=D.o[o][2](T); if(r){ pushNews(auto?`${r} <small class="mut">(süre doldu, otomatik)</small>`:r); if(!auto) toast(r); } }
+function decCard(fl){ const T=G.dec; if(!T) return ""; const D=DECS.find(x=>x.id===T.id); if(!D) return ""; const left=DEC_DAYS-(G.day-T.d);
+  const bf=T.ch?bossF(T.ch):D.boss?bossF(D.boss):"";
+  return `<div class="dcc${fl?" fl":""}"><div class="dch"><span class="dci${bf?" bf":""}">${bf?`<img src="${bf}" alt="">`:DEC_IMG[D.id]?uiImg(DEC_IMG[D.id],34):D.ic}</span><div class="dct"><small>${D.from(T)}</small><b>${D.t(T)}</b></div><span class="dcl" title="Kalan süre">${left} gün</span>${fl?`<button class="dcx" data-a="decmin" title="Sonra karar ver" aria-label="Küçült">–</button>`:""}</div>
+   <p>${D.b(T)}</p>
+   <div class="dco">${D.o.map(([n,hint],i)=>`<button data-a="dec" data-v="${i}" class="${i===D.def?"pas":""}"><b>${n}</b><small>${hint(T)}</small></button>`).join("")}</div>
+   <small class="dcf">Seçmezsen ${left} gün sonra “${D.o[D.def][0]}” uygulanır.</small></div>`; }
+let DECX=false;
+function renderDecFloat(){ let el=$("#decfl"); if(!el){ el=document.createElement("div"); el.id="decfl"; document.body.appendChild(el); }   // v2.66: ekranda görünen karar kartı
+  const T=G&&G.dec&&!G.decOff?G.dec:null; if(!T||tutOn()){ el.innerHTML=""; el.className=""; return; }
+  const panel=isMob()?document.body.dataset.view==="panel":tab!=="il";   // menü açıkken içeriği kapatmasın: küçük düğme
+  if(G.decMin||(panel&&!DECX)){ el.className="min"; el.innerHTML=`<button class="dcpill" data-a="decopen">${DEC_IMG[T.id]?uiImg(DEC_IMG[T.id],22):"📨"}<span>Karar bekliyor</span><b>${DEC_DAYS-(G.day-T.d)} gün</b></button>`; return; }
+  el.className="open"; el.innerHTML=decCard(1); }
 /* ========== GİRİŞ SERİSİ + HAFTALIK MEYDAN OKUMA (v2.47) ==========
    Gerçek takvim günü sayılır: art arda her girişte seri büyür, bir gün atlanırsa 1'e döner. 7 günlük döngüde ödüller büyür.
    Ödüller oyun içi (kasa, geçici müşteri artışı, itibar); elmas ekonomisine dokunmaz. Haftalık meydan okuma pazartesi yenilenir. */
@@ -3094,7 +3255,7 @@ const dkey = (p,d)=>p+"-"+d;
 
 /* ========== DURUM ========== */
 let G = null;
-const APP_VER = "2.65.0";
+const APP_VER = "2.66.0";
 /* ========== SES VE MÜZİK (v2.1) ==========
    Tüm sesler Web Audio ile tarayıcıda üretilir (ses dosyası yok). Oyunun rastgele sayı üretecine (rnd) DOKUNMAZ:
    ses Math.random kullanır, böylece simülasyon sonuçları sesten etkilenmez. Ayarlar cihaza özeldir (ucharf_audio). */
@@ -3264,7 +3425,7 @@ function newGame(brand,color,logo=null){   // v2.6: şubesiz başlar; oyuncu ön
        stores:[],depots:{},rivals:{},hist:[],months:[],cur:newMonth(),ach:{},
        x8:false,aktUntil:-1,adUntil:-1,negDays:0,news:[],nextId:1,lastLogin:todayStr(),totalRev:0,over:false,
        season:null,seasonLog:[],seasonWins:0,seasonIds:{},dayCat:[],qp:{day:"",c:{}},
-       rc:{},wars:[],offer:null,shareHist:[],warsWon:0,acqs:0,cands:[],poach:null,mgrHired:0,
+       rc:{},brk:1,wars:[],offer:null,shareHist:[],warsWon:0,acqs:0,cands:[],poach:null,mgrHired:0,
        tut:{i:0,f:{},t0:0,done:false},ent:"sahis",morale:0.6,wPrem:0,wtalk:null};
   G.tax=initTax();
   if(legL("tedarik")) for(const k in G.sup) G.sup[k].bonus=0.5*legL("tedarik");
@@ -3666,7 +3827,7 @@ function mgrMonth(){
   for(const s of G.stores){ const m=s.mgr; if(!m||m.l<3) continue;
     if(rand()<0.05/Math.pow(2,m.r||0)){ const c=CH_IDS[Math.floor(rand()*CH_IDS.length)];
       G.poach={sid:s.id,c,until:G.day+10};
-      pushNews(`📞 ${chTag(c)} müdürün <b>${esc(m.n)}</b>'ye (${placeName(s.p,s.d)}) iş teklif etti! 10 gün içinde zam yapmazsan ayrılacak.`);
+      pushNews(`📞 ${chTag(c)} müdürün <b>${esc(m.n)}</b>'ye (${placeName(s.p,s.d)}) iş teklif etti! 10 gün içinde zam yapmazsan ayrılacak.`); bossSay(c,"poach");
       toast(`📞 ${CHAINS[c].n} müdürünü ayartıyor!`); return; } }
 }
 function poachTick(){
@@ -3702,7 +3863,15 @@ function mgrCard(s){
 }
 
 /* ---- rakip zincirler (v1.4) ---- */
-const chTag = c=>`<b style="color:${CHAINS[c].col}">${CHAINS[c].n}</b>`;
+const chTag = c=>`<img class="bfc" src="${bossF(c)}" alt="" width="16" height="16"><b style="color:${CHAINS[c].col}">${CHAINS[c].n}</b>`;
+let bossT=0, bossLast={};
+function bossSay(c,k,gap){ const B=BOSS[c]; if(!B||!B[k]||OFFLINE||tutOn()||!G) return;   // v2.66: patron konuşma balonu
+  if(gap&&G.day-(bossLast[c+k]??-99)<gap) return; bossLast[c+k]=G.day;
+  const q=B[k][Math.floor(Math.random()*B[k].length)], C=CHAINS[c]||{col:"#5b7690",n:"Yerel Marketler Birliği"};
+  let el=$("#bossmsg"); if(!el){ el=document.createElement("div"); el.id="bossmsg"; el.addEventListener("click",()=>{ el.className=""; }); document.body.appendChild(el); }
+  el.style.setProperty("--c",C.col);
+  el.innerHTML=`<img src="${bossF(c)}" alt="" width="58" height="58"><div><small><b>${B.n}</b> · ${C.n}</small><p>“${q}”</p></div>`;
+  el.className=""; void el.offsetWidth; el.className="on"; clearTimeout(bossT); bossT=setTimeout(()=>{ el.className=""; },7000); }
 const chainN = (c,k)=>(G.rc[k]&&G.rc[k][c])||0;
 /* v2.32: ilçe market kapasitesi. En küçük market (250 m²) ancak ilçede market başına ~4.000 kişi düşerse başa baş çıkar
    (simülasyonla ölçüldü). Yerel marketler + zincir şubeleri + senin şuben bu sınırı aşamaz. */
@@ -3745,18 +3914,18 @@ function chainMonth(nd){
       for(let q=0;q<40;q++){ const p=PLATES[Math.floor(rand()*PLATES.length)], i=Math.floor(rand()*PROV[p].districts.length), sc=chainScore(c,p,i)*(0.7+rand()*0.6);
         if(sc>bs){bs=sc;best=[p,i];} }
       const [p,i]=best; const ad=chainAdd(c,dkey(p,i),1);
-      if(ad&&storeAt(p,i)) pushNews(`🏪 ${chTag(c)} ${PROV[p].districts[i].name} şubenin yakınına yeni şube açtı.`);
+      if(ad&&storeAt(p,i)){ pushNews(`🏪 ${chTag(c)} ${PROV[p].districts[i].name} şubenin yakınına yeni şube açtı.`); bossSay(c,"open",15); }
     }
     // 2) doğrudan tepki: kârlı şubelerinin ilçesine şube aç (zincir büyüdükçe daha sık)
     if(N){ let m=0.04*N*C.aggr; while(m>0){ if(rand()<Math.min(1,m)){
         const pool=G.stores.filter(s=>s.lastProfit>0), s=(pool.length?pool:G.stores)[Math.floor(rand()*(pool.length||N))];
-        if(chainAdd(c,dkey(s.p,s.d),1)) pushNews(`🏪 ${chTag(c)} ${placeName(s.p,s.d)} şubenin karşısına şube açtı!`); }
+        if(chainAdd(c,dkey(s.p,s.d),1)){ pushNews(`🏪 ${chTag(c)} ${placeName(s.p,s.d)} şubenin karşısına şube açtı!`); bossSay(c,"open",15); } }
       m-=1; } }
     // 3) küçülme: kalabalık ilçelerde ve senin baskın olduğun yerlerde şube kapatır
     for(let q=0;q<C.open*3;q++){ const p=PLATES[Math.floor(rand()*PLATES.length)], i=Math.floor(rand()*PROV[p].districts.length), k=dkey(p,i), D=PROV[p].districts[i];
       if(chainN(c,k)>0&&(mktRoom(p,i)<0||((G.rivals[k]+chainW(k))>D.pop/8500&&rand()<0.5))) chainAdd(c,k,-1); }
     for(const s of G.stores){ const k=dkey(s.p,s.d);
-      if(chainN(c,k)>0&&s.sh>0.35&&!warAt(k)&&rand()<0.3){ chainAdd(c,k,-1); pushNews(`🎉 ${chTag(c)}, ${placeName(s.p,s.d)}'de sana dayanamadı ve şubesini kapattı.`); } }
+      if(chainN(c,k)>0&&s.sh>0.35&&!warAt(k)&&rand()<0.3){ chainAdd(c,k,-1); pushNews(`🎉 ${chTag(c)}, ${placeName(s.p,s.d)}'de sana dayanamadı ve şubesini kapattı.`); bossSay(c,"close",15); } }
     // 4) fiyat savaşı
     if(N&&!OFFLINE&&!tutLock()&&G.wars.length<MAX_WARS&&rand()<C.war*0.6*Math.min(1,N/3)){
       const cand=G.stores.filter(s=>!warAt(dkey(s.p,s.d))&&G.day-s.opened>60).sort((a,b)=>b.sh-a.sh)[0];
@@ -3777,7 +3946,7 @@ function startWar(c,s){
   if(!chainN(c,k)&&!chainAdd(c,k,1)) return false;   // ilçe dolu ve zincirin orada şubesi yok: savaş açamaz
   G.wars.push({c,k,sid:s.id,s:G.day,e:G.day+WAR_DAYS,match:0}); SND.play("war");
   pushNews(`⚔️ ${chTag(c)}, <b>${D.name}</b> şubene <b>fiyat savaşı</b> açtı! ${WAR_DAYS} gün boyunca müşteri çekişi ×${String(WAR_X).replace(".",",")}. Fiyatını "Ucuz" ya da "Çok ucuz" yapıp ${WAR_HOLD} gün dayanırsan geri çekilir.`);
-  toast(`⚔️ <b>${CHAINS[c].n}</b> ${D.name} şubene fiyat savaşı açtı!`);
+  bossSay(c,"war");
 }
 function warTick(){
   if(OFFLINE){ G.wars.forEach(w=>{w.e++;}); if(G.offer) G.offer.until++; return; }   // siz yokken savaşlar ve teklifler bekler
@@ -3787,10 +3956,10 @@ function warTick(){
     if(w.match>=WAR_HOLD){ G.wars=G.wars.filter(x=>x!==w); G.warsWon=(G.warsWon||0)+1;
       const cl=Math.min(2,chainN(w.c,w.k)); chainAdd(w.c,w.k,-cl); s.sat=Math.min(1,s.sat+0.05); G.rep=Math.min(1,G.rep+0.01);
       pushNews(`🏆 <b>Fiyat savaşını kazandın!</b> ${chTag(w.c)} ${D.name}'de geri çekildi${cl?` ve ${cl} şubesini kapattı`:""}. Memnuniyet ve itibar arttı.`);
-      toast(`🏆 ${D.name}: fiyat savaşı kazanıldı!`); }
+      toast(`🏆 ${D.name}: fiyat savaşı kazanıldı!`); bossSay(w.c,"won"); }
     else if(G.day>=w.e){ G.wars=G.wars.filter(x=>x!==w); const ad=chainAdd(w.c,w.k,2); s.sat=Math.max(0,s.sat-0.05); G.rep=Math.max(0,G.rep-0.01);
       pushNews(`😞 ${D.name}'deki fiyat savaşını ${chTag(w.c)} kazandı: ${ad?`ilçeye ${ad} şube daha açtı, `:""}itibarın biraz düştü.`);
-      toast(`😞 ${D.name}: fiyat savaşı kaybedildi`); }
+      toast(`😞 ${D.name}: fiyat savaşı kaybedildi`); bossSay(w.c,"lost"); }
   }
 }
 function makeOffer(){
@@ -3801,7 +3970,7 @@ function makeOffer(){
     if(sc>bs){bs=sc;best={p,d:i};} }
   if(!best) return;
   G.offer={c,...best,price:Math.round(openCost(best.p)*1.4/1000)*1000,until:G.day+20};
-  pushNews(`🤝 ${chTag(c)} <b>${PROV[best.p].name} / ${PROV[best.p].districts[best.d].name}</b> şubesini satıyor: ${money(G.offer.price)} (20 gün geçerli). ⚔️ Rakipler sekmesinde.`);
+  pushNews(`🤝 ${chTag(c)} <b>${PROV[best.p].name} / ${PROV[best.p].districts[best.d].name}</b> şubesini satıyor: ${money(G.offer.price)} (20 gün geçerli). ⚔️ Rakipler sekmesinde.`); bossSay(c,"sell");
 }
 function acceptOffer(){
   const O=G.offer; if(!O||storeAt(O.p,O.d)||G.cash<O.price||!canOpenIn(O.p).ok) return;
@@ -3987,6 +4156,10 @@ function migrate(){ // eski kayıtları güncel yapıya taşı
     pushNews("🆕 v1.6: <b>Şube müdürleri</b> geldi! Şube ekranından uzman bir müdür ata; deneyim kazandıkça seviye atlar. 👔"); }
   if(!G.rc){ G.rc={}; G.wars=[]; G.offer=null; G.shareHist=[]; G.warsWon=0; G.acqs=0; initChains();
     pushNews("🆕 v1.4: <b>Rakip zincirler</b> sahnede! 🟧 Ucuzcan, 🟦 Mahallem ve 🟪 Gurmeland şube açıyor, fiyat savaşı başlatıyor ve şube satıyor. ⚔️ Rakipler sekmesine bak."); }
+  if(G.rc&&!G.brk){ G.brk=1; let m=0;   // v2.66: Bereket Market eski kayıtlara da gelir (bazı yerel marketler Bereket şubesine döner)
+    allDistricts((p,i,D,k)=>{ const R=G.rivals[k]||0; if(R<2) return; const n=Math.floor(R*0.14*Math.min(2,CHAINS.BRK.pref(PROV[p]))+rand()*0.6); if(n<1) return;
+      const a=chainAdd("BRK",k,Math.min(n,R-1),true); G.rivals[k]=R-a; m+=a; });
+    if(G.stores.length) pushNews(`🆕 Yeni rakip: <b style="color:#51cf66">Bereket Market</b> (patron Hasan Bereket) ${fmt(m)} şubeyle sahnede. Taze ürünle küçük şehirlerde güçlü. ⚔️ Rakipler sekmesine bak.`); }
   if(G.rc){ const n=initNewDistricts(); if(n) pushNews(`🆕 Haritaya <b>${n} yeni yer</b> eklendi: artık 81 ilin tüm ilçelerinde ve beldelerinde şube açabilirsin. 🗺️🏘️`); }
   if(!G.seasonLog){ G.season=null; G.seasonLog=[]; G.seasonWins=0; G.seasonIds={}; G.dayCat=[];
     pushNews("🆕 v1.1: <b>Sezon etkinlikleri</b> geldi! 🌙 Ramazan, 🎒 Okula Dönüş ve 🎄 Yılbaşı. Takvim ve hedefler 🏢 İşletme sekmesinde."); }
@@ -5108,11 +5281,11 @@ function sideRivals(){
   const dlt=x=>{ if(!prev||!last) return ""; const d=(last[x]-prev[x])*100; return Math.abs(d)<0.05?"":`<small class="${d>0?"pos":"neg"}">${d>0?"▲":"▼"}${Math.abs(d).toFixed(1).replace(".",",")}</small>`; };
   const p2=pctS, rank=1+CH_IDS.filter(c=>nat[c]>nat.me).length;
   const wars=G.wars.map(W=>{const s=G.stores.find(x=>x.id===W.sid); if(!s) return ""; const D=PROV[s.p].districts[s.d], C=CHAINS[W.c];
-    return `<div class="card war" style="--c:${C.col}"><div class="row"><b>⚔️ ${D.name} <small class="mut">${PROV[s.p].name}</small></b><span class="spacer"></span><span class="pill">${W.e-G.day} gün</span></div>
+    return `<div class="card war" style="--c:${C.col}"><div class="row"><img class="bfc lg" src="${bossF(W.c)}" alt=""><b>⚔️ ${D.name} <small class="mut">${PROV[s.p].name}</small></b><span class="spacer"></span><span class="pill">${W.e-G.day} gün</span></div>
       <div class="mut" style="font-size:11px;margin:3px 0 6px"><b style="color:${C.col}">${C.n}</b> · fiyatın: ${PRICE_N[Math.round(priceMix(s,sellCats(s)).avg)]}</div>
       <div class="row"><div class="bar big"><i style="width:${Math.min(100,W.match/WAR_HOLD*100)}%;background:var(--ok)"></i></div><small class="mut" style="width:62px;text-align:right">${W.match}/${WAR_HOLD} gün</small><button class="sm pri" data-a="store" data-v="${s.id}">Şubeye git</button></div></div>`;}).join("");
   const O=G.offer;
-  const offer=O?`<div class="card war" style="--c:${CHAINS[O.c].col}"><div class="row"><b>🤝 Satılık şube: <span style="color:${CHAINS[O.c].col}">${CHAINS[O.c].n}</span></b><span class="spacer"></span><span class="pill">${O.until-G.day} gün</span></div>
+  const offer=O?`<div class="card war" style="--c:${CHAINS[O.c].col}"><div class="row"><img class="bfc lg" src="${bossF(O.c)}" alt=""><b>🤝 Satılık şube: <span style="color:${CHAINS[O.c].col}">${CHAINS[O.c].n}</span></b><span class="spacer"></span><span class="pill">${O.until-G.day} gün</span></div>
     <p style="margin:6px 0;font-size:11.5px"><b>${PROV[O.p].name} / ${PROV[O.p].districts[O.d].name}</b> · ${popS(PROV[O.p].districts[O.d].pop)} · ${rivChips(dkey(O.p,O.d))}</p>
     <p class="mut" style="font-size:11px;margin:0 0 6px">Sv2 mağaza, 7 personel, %70 memnuniyetle devralınır; rakibin oradaki bir şubesi senin olur. Sıfırdan açıp büyütmek: ${money(openCost(O.p)+LVL_COST[0]*PROV[O.p].rentF*G.infl)}.</p>
     <div class="row"><span class="spacer"></span><button class="sm" data-a="acqno">Geri çevir</button>${canOpenIn(O.p).ok?"":`<small class="neg" style="flex:1">${canOpenIn(O.p).why}</small>`}<button class="sm pri" data-a="acq" ${G.cash<O.price||storeAt(O.p,O.d)||!canOpenIn(O.p).ok?"disabled":""}>Satın al ${money(O.price)}</button></div></div>`:"";
@@ -5125,6 +5298,10 @@ function sideRivals(){
   return pageHead("⚔️","Rakipler",`<span class="pill">Türkiye pazarı</span>`)+
    `<div class="pstats">${stTile("📊","Pazar payın",p2(nat.me)+" "+dlt("me"))}${stTile("🏆","Sıralama",rank+". sıra","","Zincirler arasında")}
      ${stTile("⚔️","Fiyat savaşı",G.wars.length?G.wars.length+" sürüyor":"yok",G.wars.length?"neg":"")}${stTile("🎖️","Kazanılan savaş",G.warsWon||0)}</div>
+   <h3>Zincir patronları</h3><div class="bossg">${[...CH_IDS,"loc"].map(c=>{ const B=BOSS[c], w=G.wars.filter(x=>x.c===c).length, ah=(nat[c]||0)>nat.me;
+      const q=w?B.war[0]:ah?B.ahead[0]:B.behind[0];
+      return `<div class="bossc" style="--c:${(CHAINS[c]||{col:"#4c7bd9"}).col}"><img src="icons/ui/boss_${c}.webp" alt="${B.n}" loading="lazy"><p>“${q}”</p>
+        <div class="bossm"><span>Pay <b>${p2(nat[c]||0)}</b></span>${c==="loc"?`<span>Bağımsız dükkânlar</span>`:`<span><b>${fmt(stores[c])}</b> şube</span><span>${CHAINS[c].st}</span>`}${w?`<span class="neg">⚔️ ${w} savaş</span>`:""}</div></div>`; }).join("")}</div>
    ${wars?`<h3>Fiyat savaşları</h3>${wars}`:""}
    ${offer?`<h3>Teklif</h3>${offer}`:""}
    <h3>Zincirler</h3><div class="card">${shareBar(nat)}<div style="margin-top:8px">
@@ -5209,6 +5386,8 @@ function sideBiz(){
     ${tutOn()?"":`<div class="upg ic"><span class="cic">📘</span><div class="n"><b>Rehber</b><small>Temel adımları yeniden göster (ödülsüz).</small></div><button class="sm" data-a="tutreplay">Yeniden başlat</button></div>`}
     <div class="upg ic" style="border:0"><span class="cic">🌙</span><div class="n"><b>Arka planda ilerleme</b><small>Oyun kapalıyken her ${OFF_MIN} dakika 1 gün işlenir (en fazla ${offCap()} gün${G.manager?"":"; Bölge Müdürü ile 60"}). Dönünce "Sen yokken" özeti gelir.</small></div>
     <button class="sm ${G.offOn===false?"":"tgl"}" data-a="offtoggle">${G.offOn===false?"Kapalı":"Açık"}</button></div>
+    <div class="upg ic" style="border:0"><span class="cic">📨</span><div class="n"><b>Karar kartları</b><small>Haftada yaklaşık bir kez şubelerinden kısa bir olay gelir; iki ya da üç seçenekten birini seçersin. Kapalıyken yeni kart gelmez.</small></div>
+    <button class="sm ${G.decOff?"":"tgl"}" data-a="dectoggle">${G.decOff?"Kapalı":"Açık"}</button></div>
     <div class="upg ic" style="border:0"><span class="cic">🔔</span><div class="n"><b>Açılır bildirimler</b><small>Kapalıyken bildirimler ekranın üstünde açılmaz, kısa süre alttaki haber şeridinde görünür.</small></div>
     <button class="sm ${toastOn()?"tgl":""}" data-a="toasttoggle">${toastOn()?"Açık":"Kapalı"}</button></div>
     <div class="upg ic" style="border:0"><span class="cic">🎞️</span><div class="n"><b>Animasyonları azalt</b><small>Mağaza sahnesi, konfeti ve sayı animasyonları durur; yavaş telefonlarda pil ve işlemci tasarrufu sağlar.</small></div>
@@ -6423,7 +6602,7 @@ function showStart(msg){
      <div class="dk-h"><div><h1>Kendi market zincirini kur</h1><span class="mut">Dükkân kirala, demirbaş al, ürün sipariş et, aç ve Türkiye'nin 81 iline yayıl.</span></div></div>
      ${msg?`<div class="card" style="border-color:var(--warn);color:var(--warn);font-size:11.5px;margin-bottom:12px">${esc(msg)}</div>`:""}
      <section class="dk-c" id="stb"><header><h2>1 · Marka adı</h2><span id="bnerr" class="mut" style="font-size:11px">2–16 karakter</span></header>
-      <div class="pad"><input id="bn" class="brandin" maxlength="16" placeholder="Örn. Bereket" autocomplete="off" aria-label="Market adı"></div></section>
+      <div class="pad"><input id="bn" class="brandin" maxlength="16" placeholder="Örn. Yıldız" autocomplete="off" aria-label="Market adı"></div></section>
      <section class="dk-c" id="stl"><header><h2>2 · Tabela rengi ve logo</h2><small class="mut">Sonra Mağaza › Görünüm'den değiştirebilirsin</small></header>
       <div class="pad"><div class="row" id="sws" style="flex-wrap:wrap;gap:8px;margin-bottom:12px">${COLORS.map((c,i)=>`<span class="sw ${i?"":"on"}" data-c="${c}" style="background:${c}"></span>`).join("")}</div><div id="lgwrap"></div></div></section>
      <section class="dk-c" id="ste"><header><h2>3 · Şirket türü</h2></header>
@@ -8557,6 +8736,9 @@ document.addEventListener("click",e=>{
     case "lgref": loadLeague(true); return;
     case "wtalk": wageDecide(+v); SND.play("coin"); break;
     case "dec": decide(+v); SND.play("coin"); save(); break;
+    case "decmin": G.decMin=true; DECX=false; save(); break;
+    case "decopen": G.decMin=false; DECX=true; break;
+    case "dectoggle": G.decOff=!G.decOff; if(G.decOff&&G.dec) G.decMin=true; save(); break;
     case "crisis": e.preventDefault(); showCrisis(); return;
     case "cr": crisisDo(v); break;
     case "ipo": doIPO(); return;
@@ -8756,7 +8938,7 @@ document.addEventListener("keydown",e=>{ if(!G||modalKind==="start"||e.target.ta
   if(e.key==="Escape"&&!["over","account","conflict","ad","pay","billing","storepay","away"].includes(modalKind))closeModal(); });
 
 /* ========== DÖNGÜ ========== */
-function renderAll(){ renderHeader(); renderSide(); updateMap(); renderNews(); renderDaySum(); renderQab(); if(modalKind==="store") renderStoreModal(); if(modalKind==="view") renderViewHud();
+function renderAll(){ renderHeader(); renderSide(); updateMap(); renderNews(); renderDaySum(); renderQab(); renderDecFloat(); if(modalKind==="store") renderStoreModal(); if(modalKind==="view") renderViewHud();
   if(modalKind==="daysum") renderDaySumModal(true); if(modalKind==="qa") renderQA(); }
 let acc=0,last=performance.now(),started=false;
 function loop(now){

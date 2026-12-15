@@ -67,6 +67,7 @@ STATIC.update({f"/icons/ui/{n}.webp": (f"icons/ui/{n}.webp", "image/webp") for n
                 "sepet", "tamir", "buyume", "vip", "madalya", "takvim", "kupa", "harita", "rota", "anlasma", "kalkan", "analiz", "hediye", "sezon", "taze", "podyum", "zil", "strateji", "insaat",
                 "kurugida", "kahvalti", "sarkuteri", "icecek", "temizlik", "aktuel", "kredi", "kmh", "belge", "halkaarz", "sirket", "anahtar", "rakip", "fiyatsavasi", "pazarpayi", "tedarik", "ozelmarka", "bolgemudur", "proje", "lojistik", "genisleme", "ilan", "memnun", "stokuyari", "ramazan", "okul", "yilbasi", "elmas", "enerji", "palet",
                 "tile_temizlik", "tile_aktuel", "tile_tekel", "tile_temel", "tile_sut", "tile_et", "tile_icecek",
+                "boss_TAM", "boss_KAR", "boss_DEM", "boss_BRK", "boss_loc", "bossf_TAM", "bossf_KAR", "bossf_DEM", "bossf_BRK", "bossf_loc",
                 "fx_kasa", "fx_firin", "fx_tekel", "fx_sans", "fxi_kasa", "fxi_firin", "fxi_tekel", "fxi_sans", "para", "sikke", "hero_genel", "fx_raf", "fx_sut", "fx_et", "fx_manav", "fx_icdol", "fx_dondurucu", "fx_unlu", "fx_hazir", "fx_ofis", "fx_kamera", "fx_klima", "fxi_raf", "fxi_sut", "fxi_et", "fxi_manav", "fxi_icdol", "hero_ekipman", "auth_hero", "auth_market", "auth_bulut", "auth_cihaz", "auth_lig", "auth_elmas", "ach_c10", "ach_tut", "ach_s2", "ach_s5", "ach_s10", "ach_s25", "ach_s50", "ach_s100", "ach_p3", "ach_p10", "ach_p40", "ach_p81", "ach_dep1", "ach_dep7", "ach_lvl5", "ach_c100", "ach_y1", "ach_neg4", "ach_pl1", "ach_pl3", "ach_ss1", "ach_ss3", "ach_ss10", "ach_war1", "ach_war5", "ach_acq1", "ach_mgr1", "ach_mgr5", "ach_mgr10", "ach_lead1", "hiz", "egitim", "yatirimci", "sahis", "ltd", "anonim")})
 STATIC.update({f"/logos/m{i:02d}.webp": (f"logos/m{i:02d}.webp", "image/webp") for i in range(1, 21)})
 # Oyunun eski adresi (Market Menajer) → yeni adres. /api/health hariç her istek kalıcı olarak yönlendirilir.
@@ -78,7 +79,7 @@ PW_MIN, PW_MAX = 6, 128
 TOKEN_TTL = 60 * 60 * 24 * 30              # 30 gün
 PBKDF2_ITER = 200_000
 SAVE_VERSIONS = {1, 2, 3}                  # istemcinin kabul edilen kayıt sürümleri
-VERSION = "2.65.0"
+VERSION = "2.66.0"
 EMAIL_RE = re.compile(r"^[^@\s]{1,64}@[^@\s]+\.[^@\s]{2,}$")
 AVATARS = 24                               # istemcideki AVATARS listesinin uzunluğu
 CLIENTLOG_MAX = 1_000_000                  # istemci hata kaydı dosyası üst sınırı (bayt), aşınca .1'e döner
